@@ -1,0 +1,41 @@
+name: Recruitment Diary Auto-Sync (Zero-Quota-Waste)
+
+on:
+schedule:
+- cron: "30 0 * * *"
+- cron: "0 5 * * *"
+- cron: "0 10 * * *"
+- cron: "0 14 * * *"
+workflow_dispatch:
+
+permissions:
+contents: write
+
+jobs:
+sync-portals:
+runs-on: ubuntu-latest
+timeout-minutes: 5
+
+steps:
+  - name: Checkout Repository
+    uses: actions/checkout@v4
+
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: "20"
+
+  - name: Run Smart Change-Detection Portal Sync
+    run: node scripts/sync-portals.mjs
+
+  - name: Commit Only When New Updates or Heartbeat Exist
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "github-actions[bot]@users.noreply.github.com"
+      git add data/
+      if ! git diff --cached --quiet; then
+        git commit -m "chore(sync): auto-update recruitment feed & keep-alive timestamp"
+        git push
+      else
+        echo "No changes detected — zero-quota-waste exit."
+      fi

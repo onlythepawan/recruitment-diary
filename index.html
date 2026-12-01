@@ -1,0 +1,3487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Recruitment Diary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(199, 210, 254, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(186, 230, 253, 0.32) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(221, 214, 254, 0.25) 0px, transparent 55%);
+      background-attachment: fixed;
+    }
+    .dark body,
+    html.dark body {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(67, 56, 202, 0.18) 0px, transparent 52%),
+        radial-gradient(at 100% 0%, rgba(14, 116, 144, 0.14) 0px, transparent 52%),
+        radial-gradient(at 50% 100%, rgba(88, 28, 135, 0.14) 0px, transparent 55%);
+    }
+    .glass-surface {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F6F8FC] text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-8 transition-colors duration-300">
+
+  <!-- ==================== STICKY ROOM 1: PRIMARY TOP BAR ==================== -->
+  <header class="sticky top-0 z-40 min-h-14 bg-white/75 dark:bg-slate-900/75 glass-surface border-b border-indigo-100/80 dark:border-slate-800/80 shadow-[0_4px_24px_-8px_rgba(99,102,241,0.12)] flex items-center py-1.5">
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 flex-1 min-w-0 relative">
+        <button type="button" id="logo-portal-btn" onclick="toggleLogoPortalPopup(event)" title="Command Hub: Add Recruitment, Portals, Smart Filters & Backup" class="shrink-0 flex items-center justify-center rounded-xl hover:scale-[1.03] active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-[0_4px_14px_-2px_rgba(99,102,241,0.35)] relative">
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Recruitment Diary Command Hub">
+            <rect width="40" height="40" rx="10" fill="url(#rd_logo_grad)"/>
+            <rect x="10" y="9" width="16" height="22" rx="3" fill="white" fill-opacity="0.96"/>
+            <path d="M14 15H22M14 19.5H20M14 24H18" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="27.5" cy="26.5" r="6.5" fill="#10B981" stroke="#312E81" stroke-width="2"/>
+            <path d="M24.8 26.5L26.6 28.3L30.3 24.7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="rd_logo_grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#312E81"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span id="logo-active-filter-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900"></span>
+        </button>
+
+        <!-- ALL-IN-ONE NESTED POPOVER HUB (+ ADD RECRUITMENT + PORTAL ENGINE + SMART FILTERS + BACKUP) -->
+        <div id="logo-portal-popup" onclick="event.stopPropagation()" class="hidden absolute left-0 top-11 z-50 w-[300px] sm:w-[340px] rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 shadow-[0_22px_50px_-10px_rgba(15,23,42,0.28)] p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between px-1 pb-1.5 border-b border-indigo-100 dark:border-slate-800">
+            <div class="flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">COMMAND HUB</span>
+            </div>
+            <button type="button" onclick="closeLogoPortalPopup()" class="px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[10px] font-extrabold text-slate-600 dark:text-slate-300">✕</button>
+          </div>
+
+          <button
+            type="button"
+            onclick="closeLogoPortalPopup(); openAddModal();"
+            class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-[11px] font-extrabold uppercase tracking-wide shadow-[0_4px_14px_-3px_rgba(99,102,241,0.45)] flex items-center justify-center gap-1.5 transition"
+          >
+            <span>+ ADD RECRUITMENT</span>
+          </button>
+
+          <!-- SECTION 1: PORTAL ENGINE -->
+          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+            <button type="button" onclick="toggleHubSection('hub-sec-portals')" class="w-full px-2.5 py-2 flex items-center justify-between text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                <span class="text-indigo-500 dark:text-indigo-400">🌐</span> PORTAL ENGINE
+              </span>
+              <span id="chev-hub-sec-portals" class="text-xs font-extrabold text-slate-500 transition-transform">▸</span>
+            </button>
+            <div id="hub-sec-portals" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+              <div id="logo-popup-portals-list" class="max-h-44 overflow-y-auto space-y-1 pr-0.5"></div>
+              <button type="button" onclick="togglePopupAddForm()" class="w-full py-1.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:hover:bg-indigo-900/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[10px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-1 transition">
+                <span>+ ADD WEBSITE</span>
+              </button>
+              <div id="logo-popup-add-form" class="hidden space-y-1.5 pt-1">
+                <input id="custom-portal-name" type="text" placeholder="Website Name (e.g. ISRO Careers)" class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-slate-900 dark:text-white" />
+                <input id="custom-portal-url" type="url" placeholder="https://www.isro.gov.in/Careers.html" class="w-full px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-slate-900 dark:text-white" />
+                <button type="button" onclick="addCustomPortalSource()" class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold uppercase shadow-[0_4px_12px_-2px_rgba(99,102,241,0.45)]">SAVE PORTAL</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: SMART FILTERS -->
+          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+            <button type="button" onclick="toggleHubSection('hub-sec-filters')" class="w-full px-2.5 py-2 flex items-center justify-between text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                <span class="text-amber-500">⚡</span> SMART FILTERS
+                <span id="hub-active-filter-badge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-900 text-[9px] font-extrabold">ON</span>
+              </span>
+              <span id="chev-hub-sec-filters" class="text-xs font-extrabold text-slate-500 transition-transform">▸</span>
+            </button>
+            <div id="hub-sec-filters" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+              <div class="space-y-1.5">
+                <select id="filter-month" onchange="selectMonth(this.value)" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  <option value="ALL">MONTH: ALL MONTHS</option>
+                </select>
+
+                <select id="filter-portal" onchange="renderApp()" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  <option value="ALL">PORTAL: ALL PORTALS</option>
+                  <option value="MADE EASY">MADE EASY</option>
+                  <option value="TESTBOOK">TESTBOOK</option>
+                  <option value="SARKARI NETWORK">SARKARI NETWORK</option>
+                  <option value="ADDA247">ADDA247</option>
+                  <option value="SARKARI RESULT">SARKARI RESULT</option>
+                </select>
+
+                <select id="filter-stream" onchange="renderApp()" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  <option value="ALL">STREAM: ALL STREAMS</option>
+                  <option value="ENGG">ENGG (B.TECH CS / IT ONLY)</option>
+                  <option value="NON-TECH">NON-TECH / BANK / SSC / TEACHING</option>
+                </select>
+
+                <select id="filter-status" onchange="renderApp()" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  <option value="ALL">STATUS: ALL STATUSES</option>
+                  <option value="Pending">PENDING</option>
+                  <option value="Submitted">SUBMITTED (RESULT PENDING)</option>
+                  <option value="Qualified">QUALIFIED</option>
+                  <option value="Not Qualified">NOT QUALIFIED</option>
+                  <option value="Skipped">SKIPPED</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <button type="button" id="urgent-toggle-btn" onclick="toggleUrgentOnlyFilter()" title="Show Pending Closing Within 10 Days" class="flex-1 px-2 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wide bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition whitespace-nowrap">
+                  URGENT ≤10D
+                </button>
+                <button type="button" onclick="resetAllFilters()" class="flex-1 px-2 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wide bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap">
+                  RESET ALL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: BACKUP & RESTORE + LIVE CLOUD SYNC -->
+          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+            <button type="button" onclick="toggleHubSection('hub-sec-backup')" class="w-full px-2.5 py-2 flex items-center justify-between text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                <span class="text-emerald-500 dark:text-emerald-400">💾</span> BACKUP & CLOUD SYNC
+              </span>
+              <span id="chev-hub-sec-backup" class="text-xs font-extrabold text-slate-500 transition-transform">▸</span>
+            </button>
+            <div id="hub-sec-backup" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+              <div id="live-feed-status" class="text-[10px] font-semibold text-slate-600 dark:text-slate-300">Auto-Sync Ready • Connecting to Live Feed...</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold uppercase text-slate-800 dark:text-slate-200 transition text-center">
+                  EXPORT JSON
+                </button>
+                <label class="py-1.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold uppercase transition text-center cursor-pointer shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)]">
+                  RESTORE JSON
+                  <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+                </label>
+              </div>
+              <button type="button" onclick="fetchLiveCloudFeedSilently(true)" class="w-full py-1.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-extrabold uppercase transition">
+                ↻ SYNC LIVE PORTALS NOW
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative flex-1 min-w-0">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="global-search"
+            type="text"
+            placeholder="Search exam, post, portal..."
+            oninput="syncSearchInputs(this.value)"
+            class="w-full pl-8 sm:pl-9 pr-2.5 py-1.5 text-xs rounded-xl bg-white/80 dark:bg-slate-800/80 border border-indigo-100/90 dark:border-slate-700/80 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 shadow-[0_2px_10px_-3px_rgba(99,102,241,0.12)] transition-all"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="openRemindersDrawer()"
+          title="Deadline Reminders"
+          class="relative p-2 rounded-xl bg-amber-50/85 hover:bg-amber-100/85 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-600 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 shadow-[0_4px_14px_-4px_rgba(245,158,11,0.3)] transition shrink-0 whitespace-nowrap"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+          </svg>
+          <span id="reminder-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">0</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          title="Toggle Light / Dark Mode"
+          class="p-2 rounded-xl bg-white/80 hover:bg-indigo-50/70 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-200 border border-indigo-100/80 dark:border-slate-700 shadow-2xs transition shrink-0"
+        >
+          <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY ROOM 2: NAVIGATION TABS ONLY ==================== -->
+  <div class="sticky top-14 z-30 bg-white/65 dark:bg-slate-900/65 glass-surface border-b border-indigo-100/70 dark:border-slate-800/70 shadow-[0_4px_20px_-8px_rgba(99,102,241,0.1)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2">
+      <nav aria-label="Secondary Sticky Navigation" class="w-full">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 w-full" id="desktop-tabs">
+          <button type="button" data-tab="dashboard" onclick="navigateTo('dashboard')" class="nav-tab flex-auto px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap text-center transition">DASHBOARD</button>
+          <button type="button" data-tab="jobs" onclick="navigateTo('jobs')" class="nav-tab flex-auto px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap text-center transition">JOBS</button>
+          <button type="button" data-tab="admissions" onclick="navigateTo('admissions')" class="nav-tab flex-auto px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap text-center transition">ADMISSIONS</button>
+          <button type="button" data-tab="submitted" onclick="navigateTo('submitted')" class="nav-tab flex-auto px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap text-center transition">SUBMITTED</button>
+          <button type="button" data-tab="results" onclick="navigateTo('results')" class="nav-tab flex-auto px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap text-center transition">RESULTS</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3.5 space-y-3.5">
+
+    <!-- COMPACT CENTERED 5-CARD LUMINOUS GLASS KPI STRIP -->
+    <section aria-label="Summary Metrics" class="grid grid-cols-6 sm:grid-cols-5 gap-2">
+      <button type="button" onclick="navigateTo('dashboard')" class="col-span-3 sm:col-span-1 flex flex-col items-center justify-center text-center py-2 px-2 rounded-2xl bg-white/80 dark:bg-slate-900/75 glass-surface border border-indigo-100/90 dark:border-slate-800 hover:border-indigo-300 shadow-[0_6px_22px_-6px_rgba(99,102,241,0.18)] hover:shadow-[0_10px_28px_-6px_rgba(99,102,241,0.28)] transition-all">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500/90 dark:text-indigo-300 whitespace-nowrap">TOTAL</div>
+        <div id="kpi-total" class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white leading-tight mt-0.5">0</div>
+      </button>
+
+      <button type="button" onclick="filterByStatusShortcut('Pending')" class="col-span-3 sm:col-span-1 flex flex-col items-center justify-center text-center py-2 px-2 rounded-2xl bg-gradient-to-br from-amber-50/75 via-white/85 to-orange-50/45 dark:from-amber-950/35 dark:via-slate-900/80 dark:to-amber-900/20 glass-surface border border-amber-200/80 dark:border-amber-800/60 hover:border-amber-300 shadow-[0_6px_22px_-6px_rgba(245,158,11,0.2)] hover:shadow-[0_10px_28px_-6px_rgba(245,158,11,0.3)] transition-all">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300 whitespace-nowrap">PENDING</div>
+        <div id="kpi-pending" class="text-base sm:text-lg font-extrabold text-amber-700 dark:text-amber-200 leading-tight mt-0.5">0</div>
+      </button>
+
+      <button type="button" onclick="navigateTo('submitted')" class="col-span-2 sm:col-span-1 flex flex-col items-center justify-center text-center py-2 px-2 rounded-2xl bg-gradient-to-br from-emerald-50/75 via-white/85 to-teal-50/45 dark:from-emerald-950/35 dark:via-slate-900/80 dark:to-teal-950/20 glass-surface border border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 shadow-[0_6px_22px_-6px_rgba(16,185,129,0.2)] hover:shadow-[0_10px_28px_-6px_rgba(16,185,129,0.3)] transition-all">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 whitespace-nowrap">SUBMITTED</div>
+        <div id="kpi-submitted" class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-200 leading-tight mt-0.5">0</div>
+      </button>
+
+      <button type="button" onclick="filterByStatusShortcut('Skipped')" class="col-span-2 sm:col-span-1 flex flex-col items-center justify-center text-center py-2 px-2 rounded-2xl bg-gradient-to-br from-slate-100/75 via-white/85 to-sky-50/40 dark:from-slate-800/65 dark:via-slate-900/80 dark:to-slate-800/50 glass-surface border border-slate-200/85 dark:border-slate-700/70 hover:border-slate-300 shadow-[0_6px_20px_-6px_rgba(100,116,139,0.16)] hover:shadow-[0_10px_26px_-6px_rgba(100,116,139,0.24)] transition-all">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-300 whitespace-nowrap">SKIPPED</div>
+        <div id="kpi-skipped" class="text-base sm:text-lg font-extrabold text-slate-700 dark:text-slate-200 leading-tight mt-0.5">0</div>
+      </button>
+
+      <button type="button" onclick="navigateTo('results')" class="col-span-2 sm:col-span-1 flex flex-col items-center justify-center text-center py-2 px-2 rounded-2xl bg-gradient-to-br from-purple-50/75 via-white/85 to-violet-50/45 dark:from-purple-950/35 dark:via-slate-900/80 dark:to-violet-950/20 glass-surface border border-purple-200/80 dark:border-purple-800/60 hover:border-purple-300 shadow-[0_6px_22px_-6px_rgba(168,85,247,0.2)] hover:shadow-[0_10px_28px_-6px_rgba(168,85,247,0.3)] transition-all">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-300 whitespace-nowrap">RESULTS OUT</div>
+        <div id="kpi-results" class="text-base sm:text-lg font-extrabold text-purple-700 dark:text-purple-200 leading-tight mt-0.5">0</div>
+      </button>
+    </section>
+
+    <!-- SECTION HEADING BAR -->
+    <div class="flex items-center justify-between gap-2 px-1">
+      <div class="flex items-center gap-2.5">
+        <h2 id="section-title" class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-800 dark:text-white">
+          DASHBOARD
+        </h2>
+        <span id="visible-counter" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/80 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/60 shadow-2xs">
+          0 ITEMS
+        </span>
+      </div>
+
+      <div class="inline-flex rounded-xl bg-white/75 dark:bg-slate-800/75 glass-surface p-0.5 border border-indigo-100/80 dark:border-slate-700/80 shadow-2xs shrink-0">
+        <button type="button" id="layout-cards-btn" onclick="switchLayout('cards')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase whitespace-nowrap transition bg-indigo-50/90 dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-2xs">CARDS</button>
+        <button type="button" id="layout-table-btn" onclick="switchLayout('table')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase whitespace-nowrap transition text-slate-500 dark:text-slate-300">SHEET</button>
+      </div>
+    </div>
+
+    <!-- RECORDS OUTPUT CONTAINER -->
+    <section id="records-output" class="min-h-[280px]"></section>
+
+  </main>
+
+  <!-- ==================== TOAST / MESSAGE BANNER ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-900/90 glass-surface text-slate-800 dark:text-white text-xs font-semibold shadow-[0_12px_32px_-8px_rgba(99,102,241,0.3)] border border-indigo-100 dark:border-slate-700"></div>
+
+  <!-- ==================== REMINDERS DRAWER ==================== -->
+  <div id="reminders-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/35 backdrop-blur-xs" onclick="closeRemindersDrawer()"></div>
+    <div class="relative ml-auto w-full max-w-md h-full bg-white/90 dark:bg-slate-900/92 glass-surface border-l border-indigo-100 dark:border-slate-800 p-4 sm:p-5 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-indigo-100/70 dark:border-slate-800">
+        <h3 class="text-sm font-extrabold uppercase tracking-wide text-slate-800 dark:text-white">URGENT DEADLINE REMINDERS</h3>
+        <button type="button" onclick="closeRemindersDrawer()" class="px-2 py-1 rounded-xl bg-indigo-50/80 dark:bg-slate-800 text-indigo-600 dark:text-slate-300 text-xs font-bold">ESC</button>
+      </div>
+      <div id="reminders-list" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+      <div class="pt-3 border-t border-indigo-100/70 dark:border-slate-800 flex items-center justify-between gap-2">
+        <button type="button" onclick="enableBrowserNotifications()" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-xs font-bold uppercase shadow-[0_4px_14px_-3px_rgba(99,102,241,0.45)]">ENABLE ALERTS</button>
+        <button type="button" onclick="closeRemindersDrawer()" class="py-2 px-3 rounded-xl bg-slate-100/80 dark:bg-slate-800 text-xs font-bold uppercase">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT ENTRY MODAL ==================== -->
+  <div id="entry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onclick="closeAddModal()"></div>
+    <div class="relative w-full max-w-lg rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 p-4 sm:p-6 shadow-[0_24px_60px_-12px_rgba(15,23,42,0.38)] max-h-[90vh] overflow-y-auto text-slate-800 dark:text-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b border-indigo-100 dark:border-slate-800">
+        <h3 id="modal-title" class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">ADD RECRUITMENT / EXAM ENTRY</h3>
+        <button type="button" onclick="closeAddModal()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">✕</button>
+      </div>
+
+      <form id="entry-form" onsubmit="saveEntryForm(event)" class="mt-4 space-y-3 text-xs">
+        <input type="hidden" id="edit-record-id" />
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 dark:text-slate-200 mb-1">APPLICATION / EXAM TITLE *</label>
+          <input id="f-title" type="text" required placeholder="e.g. ISRO Scientist / Engineer CS 2027" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">MONTH *</label>
+            <select id="f-month" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">
+              <option value="JAN27">JAN27</option>
+              <option value="DEC26" selected>DEC26</option>
+              <option value="NOV26">NOV26</option>
+              <option value="OCT26">OCT26</option>
+              <option value="SEP26">SEP26</option>
+              <option value="AUG26">AUG26</option>
+              <option value="JUL26">JUL26</option>
+              <option value="MAY26">MAY26</option>
+              <option value="APR26">APR26</option>
+              <option value="MAR26">MAR26</option>
+              <option value="FEB26">FEB26</option>
+              <option value="JAN26">JAN26</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">CATEGORY *</label>
+            <select id="f-category" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">
+              <option value="JOB">JOB</option>
+              <option value="ADMISSION">ADMISSION</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">STREAM *</label>
+            <select id="f-stream" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">
+              <option value="ENGG">ENGG (CS / IT)</option>
+              <option value="NON-TECH">NON-TECH</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">EXAM DATE</label>
+            <input id="f-exam" type="text" placeholder="DD/MM/YYYY or SOON" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">RESULT DATE</label>
+            <input id="f-resultDate" type="text" placeholder="DD/MM/YYYY or Expected / Awaited" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">START DATE</label>
+            <input id="f-start" type="text" placeholder="DD/MM/YYYY" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">DEADLINE</label>
+            <input id="f-deadline" type="text" placeholder="DD/MM/YYYY (11:59 PM)" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">VACANCY</label>
+            <input id="f-vacancy" type="text" placeholder="e.g. 120" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">FEES (GEN / SC)</label>
+            <input id="f-fees" type="text" placeholder="₹500 / ₹0" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">SELECTION</label>
+            <select id="f-selection" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">
+              <option value="VIA CBT">VIA CBT</option>
+              <option value="VIA GATE">VIA GATE</option>
+              <option value="VIA GATE & CBT">VIA GATE & CBT</option>
+              <option value="VIA INTERVIEW">VIA INTERVIEW</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">PRIORITY PORTAL *</label>
+            <select id="f-portal" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">
+              <option value="MADE EASY">MADE EASY</option>
+              <option value="TESTBOOK">TESTBOOK</option>
+              <option value="SARKARI NETWORK">SARKARI NETWORK</option>
+              <option value="ADDA247">ADDA247</option>
+              <option value="SARKARI RESULT">SARKARI RESULT</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">STATUS *</label>
+            <select id="f-status" class="w-full px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">
+              <option value="Pending">PENDING</option>
+              <option value="Submitted">SUBMITTED (RESULT PENDING)</option>
+              <option value="Qualified">QUALIFIED</option>
+              <option value="Not Qualified">NOT QUALIFIED</option>
+              <option value="Skipped">SKIPPED</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">PRIORITY PORTAL NOTIFICATION URL *</label>
+          <input id="f-detailsUrl" type="url" required placeholder="https://www.madeeasy.in/blog/..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">DIRECT OFFICIAL APPLY ONLINE URL *</label>
+          <input id="f-applyUrl" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">VERIFIED YOUTUBE VIDEO GUIDE URL</label>
+          <input id="f-videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">REMARKS / ADVT DETAILS</label>
+          <input id="f-remarks" type="text" placeholder="Advt No., Branch eligibility, Notes..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800 text-slate-600 dark:text-slate-200 font-bold uppercase">CANCEL</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white font-bold uppercase shadow-[0_4px_14px_-3px_rgba(99,102,241,0.45)]">SAVE ENTRY</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    function getLiveTodayDate() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+    const ALL_MONTHS = ["ALL", "JAN27", "DEC26", "NOV26", "OCT26", "SEP26", "AUG26", "JUL26", "MAY26", "APR26", "MAR26", "FEB26", "JAN26"];
+
+    const MASTER_RECORDS = [
+      {
+        id: "jan27-01",
+        title: "AAI Junior Executive Recruitment 2027",
+        month: "JAN27",
+        category: "JOB",
+        stream: "ENGG",
+        start: "SOON",
+        deadline: "SOON",
+        deadlineTime: "SOON",
+        exam: "SOON",
+        resultDate: "SOON",
+        fees: "₹1000 / ₹0",
+        vacancy: "SOON",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=AAI+Junior+Executive+Recruitment+2027+Notification+Form+Fill+Up",
+        detailsUrl: "https://www.adda247.com/engineering-jobs/aai-recruitment-2026-out/",
+        applyUrl: "https://www.aai.aero/en/careers/recruitment",
+        remarks: "Upcoming 2027 cycle; application start, deadline & exam schedule coming soon on aai.aero"
+      },
+      {
+        id: "jan27-02",
+        title: "MeitY Scientist B Recruitment 2026",
+        month: "JAN27",
+        category: "JOB",
+        stream: "ENGG",
+        start: "28/11/2026",
+        deadline: "SOON",
+        deadlineTime: "SOON",
+        exam: "SOON",
+        fees: "₹800 / ₹0",
+        vacancy: "20",
+        selection: "VIA GATE",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=wl-ojVUqkes",
+        detailsUrl: "https://sarkarinetwork.com/meity-scientist-b-recruitment-2026/",
+        applyUrl: "https://www.meity.gov.in/vacancies",
+        remarks: "Advt MeitY/2026/1 (Out 28/11/2026) — CS/IT (10) & ECE (10) via GATE 2024/25/26"
+      },
+      {
+        id: "dec26-01",
+        title: "IFFCO Trainee (B.Sc / Diploma / ITI) Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "30/10/2026",
+        deadline: "02/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹0 / ₹0",
+        vacancy: "8",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/watch?v=3KJG0hJ-g0s",
+        detailsUrl: "https://www.adda247.com/engineering-jobs/iffco-recruitment/",
+        applyUrl: "https://www.iffco.in/en/corporate/careers",
+        remarks: "Closes 02/12/2026 at 11:59 PM — Advt PA/02/Estt/Rect/2026 (8 Trainee Posts)"
+      },
+      {
+        id: "dec26-02",
+        title: "Bank of Baroda WMS Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "04/11/2026",
+        deadline: "07/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹850 / ₹175",
+        vacancy: "837",
+        selection: "VIA INTERVIEW",
+        status: "Pending",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/watch?v=mE-i5C-whQw",
+        detailsUrl: "https://www.bankersadda.com/bank-of-baroda-recruitment-2026/",
+        applyUrl: "https://www.bankofbaroda.in/career/current-opportunities",
+        remarks: "Extended to 07/12/2026 (11:59 PM) — Advt BOB/HRM/REC/ADVT/2026/20 (837 Posts)"
+      },
+      {
+        id: "dec26-04",
+        title: "SBI SCO Data Scientist Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "20/11/2026",
+        deadline: "10/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "Dec 2026 / Jan 2027 (Tentative)",
+        resultDate: "Awaited (Post-Exam)",
+        fees: "₹750 / ₹0",
+        vacancy: "20",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=MEjiZlxNbWs",
+        detailsUrl: "https://sarkarinetwork.com/sbi-specialist-officer-recruitment-2026/",
+        applyUrl: "https://sbi.co.in/web/careers/current-openings",
+        remarks: "Closes 10/12/2026 (11:59 PM) | Exam: Dec 2026 / Jan 2027 — Advt CRPD/SCO/2026-27/31"
+      },
+      {
+        id: "nov26-12",
+        title: "Delhi University Assistant Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "30/10/2026",
+        deadline: "10/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        resultDate: "SOON",
+        fees: "₹1000 / ₹600",
+        vacancy: "215",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=bbeGO3InPFg",
+        detailsUrl: "https://sarkarinetwork.com/delhi-university-du-assistant-recruitment-2026/",
+        applyUrl: "https://www.du.ac.in/index.php?page=work-with-du",
+        remarks: "Extended from 30/11 to 10/12/2026 (11:59 PM) — Advt R&P/325/2026 (215 Posts)"
+      },
+      {
+        id: "dec26-05",
+        title: "Indian Air Force AFCAT 01/2027 Batch",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "12/11/2026",
+        deadline: "11/12/2026",
+        deadlineTime: "11:30 PM",
+        exam: "31/01/2027",
+        resultDate: "Mar 2027 (Expected)",
+        fees: "₹550 / ₹550",
+        vacancy: "304",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=tb_fS52WxHE",
+        detailsUrl: "https://sarkarinetwork.com/air-force-afcat-1-2027/",
+        applyUrl: "https://afcat.cdac.in/AFCAT/",
+        remarks: "Closes 11/12/2026 at 11:30 PM | Admit Card 27/01/2027 | Exam 31/01/2027"
+      },
+      {
+        id: "dec26-07",
+        title: "SIDBI Assistant Manager Grade A & B (IT/Systems) 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "21/11/2026",
+        deadline: "11/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "27/12/2026",
+        resultDate: "Jan 2027 (Expected)",
+        fees: "₹1100 / ₹175",
+        vacancy: "68",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=K5cyveuDtzg",
+        detailsUrl: "https://sarkarinetwork.com/sidbi-assistant-manager-manager-recruitment-2026/",
+        applyUrl: "https://www.sidbi.in/en/careers",
+        remarks: "Closes 11/12/2026 (11:59 PM) | Phase I & II Exam: 27/12/2026 (Advt 8/2026-27)"
+      },
+      {
+        id: "dec26-08",
+        title: "Exim Bank MT & Manager Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "27/11/2026",
+        deadline: "11/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "Jan 2027 (Tentative)",
+        resultDate: "SOON",
+        fees: "₹600 / ₹100",
+        vacancy: "120",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=ydEDc2cJ6ic",
+        detailsUrl: "https://sarkarinetwork.com/exim-bank-mt-recruitment-2026/",
+        applyUrl: "https://www.eximbankindia.in/careers",
+        remarks: "Closes 11/12/2026 (11:59 PM) — Advt HRM/MT/M/2026-27/05 (90 MT + 30 Mgr)"
+      },
+      {
+        id: "dec26-09",
+        title: "ECIL Graduate Apprentice (CSE / IT) 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "24/11/2026",
+        deadline: "13/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "17/12/2026 (DV)",
+        resultDate: "28/12/2026 (Joining 01/01/2027)",
+        fees: "₹0 / ₹0",
+        vacancy: "242",
+        selection: "VIA INTERVIEW",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=zJ8PwYfmY0I",
+        detailsUrl: "https://sarkarinetwork.com/hyderabad-ecil-apprentice-recruitment-2026/",
+        applyUrl: "https://www.ecil.co.in/jobs.html",
+        remarks: "Closes 13/12/2026 (11:59 PM) | DV: 17-19/12/2026 | Joining: 01/01/2027"
+      },
+      {
+        id: "dec26-10",
+        title: "NSIC Assistant Manager & Manager (CS / IT) 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "21/11/2026",
+        deadline: "14/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        resultDate: "SOON",
+        fees: "₹1500 / ₹0",
+        vacancy: "83",
+        selection: "VIA GATE & CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=z4kryFS_znM",
+        detailsUrl: "https://sarkarinetwork.com/nsic-recruitment-2026/",
+        applyUrl: "https://www.nsic.co.in/Career/Career.aspx",
+        remarks: "Online 14/12 (11:59 PM); Hard Copy 21/12 (06:00 PM) — Advt NSIC/HR/01-02/2026"
+      },
+      {
+        id: "dec26-12",
+        title: "ASRB ICAR Technical Assistant (T-3/T-4) 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "18/11/2026",
+        deadline: "17/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "Feb 2027 (Prelims CBT)",
+        resultDate: "SOON",
+        fees: "₹300 / ₹0",
+        vacancy: "1393",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI RESULT",
+        videoUrl: "https://www.youtube.com/watch?v=_MueV0dm4NA",
+        detailsUrl: "https://www.sarkariresult.com/2026/asrb-icar-technical-assistant-nov26/",
+        applyUrl: "https://www.asrb.org.in/vacancies",
+        remarks: "Closes 17/12/2026 (11:59 PM) | Correction 18-20/12/2026 | Prelims Feb 2027"
+      },
+      {
+        id: "dec26-14",
+        title: "NLC India Executive Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "20/11/2026",
+        deadline: "19/12/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        resultDate: "SOON",
+        fees: "₹854 / ₹354",
+        vacancy: "145",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=aSf25YQhzFE",
+        detailsUrl: "https://sarkarinetwork.com/nlc-india-executive-recruitment-2026/",
+        applyUrl: "https://www.nlcindia.in/new_website/careers/CAREER.htm",
+        remarks: "Reg Closes 19/12 (05:00 PM), Fee 11:45 PM, Final Submit 22/12 (05:00 PM)"
+      },
+      {
+        id: "dec26-15",
+        title: "NTA CMAT 2027 Admission Form",
+        month: "DEC26",
+        category: "ADMISSION",
+        stream: "NON-TECH",
+        start: "23/11/2026",
+        deadline: "20/12/2026",
+        deadlineTime: "11:50 PM",
+        exam: "11/02/2027",
+        resultDate: "25/02/2027",
+        fees: "₹2500 / ₹1250",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI RESULT",
+        videoUrl: "https://www.youtube.com/watch?v=ZP1J4hYbSyU",
+        detailsUrl: "https://www.sarkariresult.com/2027/nta-cmat-nov26/",
+        applyUrl: "https://exams.nta.ac.in/CMAT/",
+        remarks: "Closes 20/12/2026 (11:50 PM) | Admit Card 04/02 | Exam 11/02 | Result 25/02/2027"
+      },
+      {
+        id: "dec26-16",
+        title: "Coconut Development Board Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "25/11/2026",
+        deadline: "21/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹300 / ₹0",
+        vacancy: "35",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=LY_icCWcOdM",
+        detailsUrl: "https://sarkarinetwork.com/coconut-development-board-recruitment-2026/",
+        applyUrl: "https://coconutboard.gov.in/Vacancy.aspx",
+        remarks: "Closes 21/12/2026 (11:59 PM) — Advt 02/2026 (LDC, DEO, Field Officer, AO)"
+      },
+      {
+        id: "dec26-17",
+        title: "UPPSC Civil Judge (PCS J) Recruitment 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "20/11/2026",
+        deadline: "21/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹125 / ₹65",
+        vacancy: "365",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=KE-IpMipGQY",
+        detailsUrl: "https://sarkarinetwork.com/uppsc-civil-judge-pcs-j-recruitment-2026/",
+        applyUrl: "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+        remarks: "Closes 21/12/2026 (11:59 PM) | Correction 28/12/2026 — Advt A-6/E-1/2026"
+      },
+      {
+        id: "dec26-21",
+        title: "BHEL Engineer & Supervisor Trainee (CS / IT) 2026",
+        month: "DEC26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "25/11/2026",
+        deadline: "28/12/2026",
+        deadlineTime: "11:45 PM",
+        exam: "27/01/2027",
+        resultDate: "Feb 2027 (Expected)",
+        fees: "₹1072 / ₹472",
+        vacancy: "415",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=SYhWyeqrrmo",
+        detailsUrl: "https://sarkarinetwork.com/bhel-engineer-trainee-and-supervisor-trainee-recruitment-2026/",
+        applyUrl: "https://careers.bhel.in/",
+        remarks: "Closes 28/12/2026 (11:45 PM) | CBT Exam: 27/01/2027 — Advt 02 & 03/2026"
+      },
+      {
+        id: "dec26-22",
+        title: "BPSC AEDO Recruitment 2026-27",
+        month: "DEC26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "01/12/2026",
+        deadline: "31/12/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON (Advt 16/2026)",
+        resultDate: "SOON",
+        fees: "₹100 / ₹100",
+        vacancy: "935",
+        selection: "VIA CBT",
+        status: "Pending",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/watch?v=CEMC4a5aHB8",
+        detailsUrl: "https://sarkarinetwork.com/bpsc-aedo-recruitment-2026/",
+        applyUrl: "https://bpsconline.bihar.gov.in/",
+        remarks: "Closes 31/12/2026 (11:59 PM); Fee 30/12/2026 — Advt 16/2026 (+₹200 if no Aadhaar)"
+      },
+      {
+        id: "nov26-01",
+        title: "RRB NTPC Graduate Level Recruitment 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "08/10/2026",
+        deadline: "08/11/2026",
+        deadlineTime: "11:59 PM",
+        exam: "21/12/2026 (CBT-1)",
+        resultDate: "Feb 2027 (Expected)",
+        fees: "₹500 / ₹250",
+        vacancy: "3548",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "SARKARI RESULT",
+        videoUrl: "https://www.youtube.com/watch?v=hRLecsDigzw",
+        detailsUrl: "https://www.sarkariresult.com/2026/rrb-ntpc-graduate-cen-06-2026/",
+        applyUrl: "https://www.rrbapply.gov.in/",
+        remarks: "CEN 06/2026 Application Status Out (30/11) — CBT-1 from 4th Week Dec 2026"
+      },
+      {
+        id: "nov26-02",
+        title: "RRB NTPC Undergraduate Level Recruitment 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "15/10/2026",
+        deadline: "15/11/2026",
+        deadlineTime: "11:59 PM",
+        exam: "04/01/2027 (CBT-1)",
+        resultDate: "SOON",
+        fees: "₹500 / ₹250",
+        vacancy: "1688",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/watch?v=V0I2U51grT4",
+        detailsUrl: "https://www.adda247.com/exams/railway/rrb-ntpc-vacancy-2026/",
+        applyUrl: "https://www.rrbapply.gov.in/",
+        remarks: "CEN 07/2026 (10+2 Level) — CBT-1 Tentative 1st Week Jan 2027"
+      },
+      {
+        id: "nov26-04",
+        title: "CWC Junior Executive Recruitment 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "16/10/2026",
+        deadline: "14/11/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON (Admit Card 21d prior)",
+        resultDate: "Awaited",
+        fees: "₹1350 / ₹500",
+        vacancy: "78",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=CWC+Junior+Executive+Recruitment+2026+Form+Fill+Up",
+        detailsUrl: "https://cewacor.nic.in/masterpage/career",
+        applyUrl: "https://cewacor.nic.in/masterpage/career",
+        remarks: "Advt CWC/I-Manpower/DR/Rectt/2026/01 — CBT Date To Be Notified"
+      },
+      {
+        id: "nov26-06",
+        title: "BECIL AIIMS CAPFIMS DEO Recruitment 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "02/10/2026",
+        deadline: "16/11/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        fees: "₹295 / ₹0",
+        vacancy: "23",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=BECIL+AIIMS+DEO+Recruitment+2026+Form+Fill+Up",
+        detailsUrl: "https://www.becil.com/vacancies",
+        applyUrl: "https://www.becil.com/vacancies",
+        remarks: "Data Entry Operator Posts"
+      },
+      {
+        id: "nov26-07",
+        title: "DRRMLIMS Programmer (B.Tech CS / IT) Recruitment 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "19/10/2026",
+        deadline: "19/11/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹1180 / ₹708",
+        vacancy: "2",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=DRRMLIMS+Programmer+Recruitment+2026",
+        detailsUrl: "https://drrmlims.ac.in/recruitment.php",
+        applyUrl: "https://drrmlims.ac.in/recruitment.php",
+        remarks: "Dr. Ram Manohar Lohia Institute — B.Tech CS/IT/MCA Eligible"
+      },
+      {
+        id: "nov26-08",
+        title: "RRB Station Master Recruitment 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "27/10/2026",
+        deadline: "24/11/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹500 / ₹250",
+        vacancy: "1265",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/watch?v=4mQmZdL-O48",
+        detailsUrl: "https://www.rrbapply.gov.in/",
+        applyUrl: "https://www.rrbapply.gov.in/",
+        remarks: "CEN 08/2026 Railway Station Master (Correction Window Closed)"
+      },
+      {
+        id: "nov26-10",
+        title: "PGCIL POWERTEL Engineer Trainee (CS / IT) 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "13/11/2026",
+        deadline: "27/11/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        fees: "₹500 / ₹0",
+        vacancy: "33",
+        selection: "VIA GATE",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/watch?v=Vdk2DrU4eLU",
+        detailsUrl: "https://www.madeeasy.in/blog/pgcil-recruitment",
+        applyUrl: "https://careers.powergrid.in/recruitment-nextgen/h/login.aspx",
+        remarks: "Advt CC/04/2026 — B.Tech Computer Science via GATE CS"
+      },
+      {
+        id: "nov26-11",
+        title: "C-DOT Engineer (CSE / IT) Recruitment 2026",
+        month: "NOV26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "19/11/2026",
+        deadline: "30/11/2026",
+        deadlineTime: "05:30 PM",
+        exam: "SOON",
+        fees: "₹0 / ₹0",
+        vacancy: "25",
+        selection: "VIA INTERVIEW",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/watch?v=Dy950vlNhfU",
+        detailsUrl: "https://www.cdot.in/cdotweb/web/careers.php",
+        applyUrl: "https://www.cdot.in/cdotweb/web/careers.php",
+        remarks: "B.Tech CSE/IT Paid Internship-2027 & Young Professionals"
+      },
+      {
+        id: "oct26-01",
+        title: "TCS NQT Recruitment 2026",
+        month: "OCT26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "04/09/2026",
+        deadline: "06/10/2026",
+        deadlineTime: "11:59 PM",
+        exam: "19/10/2026",
+        fees: "₹0 / ₹0",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=TCS+NQT+Recruitment+2026+Registration+Process",
+        detailsUrl: "https://www.tcs.com/careers/india",
+        applyUrl: "https://www.tcs.com/careers/india",
+        remarks: "TCS National Qualifier Test (B.Tech CS/IT & All Graduates)"
+      },
+      {
+        id: "oct26-02",
+        title: "SSC CHSL Recruitment 2026",
+        month: "OCT26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "07/09/2026",
+        deadline: "06/10/2026",
+        deadlineTime: "11:00 PM",
+        exam: "SOON",
+        fees: "₹100 / ₹0",
+        vacancy: "2536",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=SSC+CHSL+2026+Form+Fill+Up+Step+by+Step",
+        detailsUrl: "https://ssc.gov.in/",
+        applyUrl: "https://ssc.gov.in/",
+        remarks: "Combined Higher Secondary Level (10+2)"
+      },
+      {
+        id: "oct26-04",
+        title: "BPSC TRE 4.0 (Computer Science Teacher) 2026",
+        month: "OCT26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "25/09/2026",
+        deadline: "03/11/2026",
+        deadlineTime: "11:59 PM",
+        exam: "Dec 2026 – Jan 2027 (Expected)",
+        resultDate: "Awaited",
+        fees: "₹100 / ₹100",
+        vacancy: "33320",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "SARKARI RESULT",
+        videoUrl: "https://www.youtube.com/watch?v=zk1846w4tlQ",
+        detailsUrl: "https://www.sarkariresult.com/bihar/bpsc-tre-4-2026/",
+        applyUrl: "https://bpsconline.bihar.gov.in/",
+        remarks: "Advt 15/2026 — Exam Expected Dec 2026 – Jan 2027 (Submitted)"
+      },
+      {
+        id: "sep26-02",
+        title: "AAI Junior Executive (ATC / IT) Recruitment 2026",
+        month: "SEP26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "08/08/2026",
+        deadline: "07/09/2026",
+        deadlineTime: "11:59 PM",
+        exam: "26/10/2026 (Held)",
+        resultDate: "Dec 2026 (Expected)",
+        fees: "₹1000 / ₹0",
+        vacancy: "389",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=AAI+Junior+Executive+Recruitment+2026+Exam+Result",
+        detailsUrl: "https://www.adda247.com/engineering-jobs/aai-recruitment-2026-out/",
+        applyUrl: "https://www.aai.aero/en/careers/recruitment",
+        remarks: "Advt 12/2026/CHQ — CBT Held 26 Oct 2026 (Result Awaited on aai.aero)",
+        resultFlag: false
+      },
+      {
+        id: "sep26-04",
+        title: "RRB Junior Engineer (IT / DMS / CMA) 2026",
+        month: "SEP26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "14/08/2026",
+        deadline: "12/09/2026",
+        deadlineTime: "11:59 PM",
+        exam: "27/09/2026 (Held)",
+        resultDate: "Dec 2026 (CBT-1 Expected)",
+        fees: "₹500 / ₹250",
+        vacancy: "4098",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/watch?v=LQhivLDB5r4",
+        detailsUrl: "https://www.madeeasy.in/blog/rrb-je-recruitment-junior-engineer-posts",
+        applyUrl: "https://www.rrbapply.gov.in/",
+        remarks: "CEN 04/2026 — Official Answer Key Out; CBT-1 Result & Cut-Off Awaited",
+        answerKeyFlag: true,
+        resultFlag: false
+      },
+      {
+        id: "sep26-08",
+        title: "GATE Examination 2027 (CS / DA)",
+        month: "SEP26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "02/09/2026",
+        deadline: "26/09/2026",
+        deadlineTime: "11:59 PM",
+        exam: "06/02/2027 (06-21 Feb)",
+        resultDate: "19/03/2027 (Official)",
+        fees: "₹2000 / ₹1000",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/watch?v=Vn129YXmTB0",
+        detailsUrl: "https://www.madeeasy.in/blog/gate-notification-application-form-dates-fees",
+        applyUrl: "https://gate2027.iitm.ac.in/",
+        remarks: "City Slip 04/01/2027 | Exam 06–21 Feb 2027 | Official Result: 19/03/2027"
+      },
+      {
+        id: "sep26-09",
+        title: "IBPS CRP RRBs XV Recruitment 2026",
+        month: "SEP26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "01/09/2026",
+        deadline: "26/09/2026",
+        deadlineTime: "11:59 PM",
+        exam: "06/12/2026 (06, 12, 13 Dec)",
+        resultDate: "Jan 2027 (Mains 30/01/2027)",
+        fees: "₹850 / ₹125",
+        vacancy: "13706",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "SARKARI RESULT",
+        videoUrl: "https://www.youtube.com/results?search_query=IBPS+RRB+XV+Admit+Card+2026+Download",
+        detailsUrl: "https://www.sarkariresult.com/2026/ibps-rrb-15th-august26/",
+        applyUrl: "https://www.ibps.in/index.php/rural-bank-xv/",
+        remarks: "Prelims Admit Card Out — Exam on 06, 12 & 13 Dec 2026 (Mains: 30/01/2027)",
+        admitCardFlag: true
+      },
+      {
+        id: "sep26-10",
+        title: "UIIC Administrative Officer (AO) Recruitment 2026",
+        month: "SEP26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "08/09/2026",
+        deadline: "27/09/2026",
+        deadlineTime: "11:59 PM",
+        exam: "22/10/2026",
+        fees: "₹1000 / ₹250",
+        vacancy: "220",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=UIIC+AO+Recruitment+2026+Notification",
+        detailsUrl: "https://uiic.co.in/en/careers/recruitment",
+        applyUrl: "https://uiic.co.in/en/careers/recruitment",
+        remarks: "United India Insurance AO Scale-I"
+      },
+      {
+        id: "sep26-12",
+        title: "UIICL Administrative Officer Recruitment 2026",
+        month: "SEP26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "08/09/2026",
+        deadline: "28/09/2026",
+        deadlineTime: "11:59 PM",
+        exam: "22/10/2026",
+        fees: "₹1000 / ₹250",
+        vacancy: "225",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=UIICL+AO+Recruitment+2026+Notification",
+        detailsUrl: "https://uiic.co.in/en/careers/recruitment",
+        applyUrl: "https://uiic.co.in/en/careers/recruitment",
+        remarks: "Generalist & Specialist Officers"
+      },
+      {
+        id: "sep26-13",
+        title: "NIC Scientific Technical Assistant (CS / IT) 2026",
+        month: "SEP26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "01/09/2026",
+        deadline: "30/09/2026",
+        deadlineTime: "05:30 PM",
+        exam: "15/11/2026 (GATE Shortlist)",
+        resultDate: "Dec 2026 (DV Merit List)",
+        fees: "₹800 / ₹0",
+        vacancy: "376",
+        selection: "VIA GATE",
+        status: "Submitted",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/watch?v=X1ZpNcImTh8",
+        detailsUrl: "https://www.madeeasy.in/blog/nic-recruitment-notification",
+        applyUrl: "https://www.calicut.nielit.in/nic26/",
+        remarks: "Advt NIC/STA/2026/2 — Answer Key / Response Sheet Out; Merit List Awaited",
+        answerKeyFlag: true,
+        resultFlag: false
+      },
+      {
+        id: "aug26-01",
+        title: "Indian Navy SSC Officer (IT / Tech) Recruitment 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "25/06/2026",
+        deadline: "03/08/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹0 / ₹0",
+        vacancy: "275",
+        selection: "VIA INTERVIEW",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=Indian+Navy+SSC+Officer+Recruitment+2026",
+        detailsUrl: "https://www.madeeasy.in/blog/indian-navy-ssc-officer-recruitment",
+        applyUrl: "https://www.joinindiannavy.gov.in/",
+        remarks: "SSC Executive IT & Tech Entry (B.Tech CS/IT Eligible)"
+      },
+      {
+        id: "aug26-02",
+        title: "UPPSC PCS Pre Online Form 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "25/06/2026",
+        deadline: "03/08/2026",
+        deadlineTime: "11:59 PM",
+        exam: "16/12/2026",
+        fees: "₹125 / ₹65",
+        vacancy: "511",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI RESULT",
+        videoUrl: "https://www.youtube.com/results?search_query=UPPSC+PCS+Pre+2026+Admit+Card+Exam+Date",
+        detailsUrl: "https://www.sarkariresult.com/uppscall/",
+        applyUrl: "https://uppsc.up.nic.in/",
+        remarks: "Admit Card Out — PCS Prelims Exam on 16/12/2026",
+        admitCardFlag: true
+      },
+      {
+        id: "aug26-03",
+        title: "Indian Army SSC Technical 68th (CSE / IT) 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "09/07/2026",
+        deadline: "07/08/2026",
+        deadlineTime: "03:00 PM",
+        exam: "SOON",
+        fees: "₹0 / ₹0",
+        vacancy: "350",
+        selection: "VIA INTERVIEW",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=Indian+Army+SSC+Tech+68+Recruitment+2026",
+        detailsUrl: "https://www.madeeasy.in/blog/indian-army-ssc-tech-recruitment",
+        applyUrl: "https://joinindianarmy.nic.in/",
+        remarks: "Short Service Commission Tech (B.Tech CSE/IT Eligible)"
+      },
+      {
+        id: "aug26-04",
+        title: "National Insurance NICL Assistant Recruitment 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "18/07/2026",
+        deadline: "07/08/2026",
+        deadlineTime: "11:59 PM",
+        exam: "27/08/2026",
+        fees: "₹850 / ₹0",
+        vacancy: "500",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=NICL+Assistant+Recruitment+2026+Notification",
+        detailsUrl: "https://nationalinsurance.nic.co.in/recruitment",
+        applyUrl: "https://nationalinsurance.nic.co.in/recruitment",
+        remarks: "NICL Class-III Assistant Posts"
+      },
+      {
+        id: "aug26-05",
+        title: "PNB Bank Local Bank Officer Recruitment 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "20/07/2026",
+        deadline: "09/08/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹1180 / ₹59",
+        vacancy: "545",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=PNB+Local+Bank+Officer+Recruitment+2026",
+        detailsUrl: "https://www.pnbindia.in/Recruitments.aspx",
+        applyUrl: "https://www.pnbindia.in/Recruitments.aspx",
+        remarks: "Punjab National Bank LBO Recruitment"
+      },
+      {
+        id: "aug26-06",
+        title: "HARTRON Junior Programmer (B.Tech CS / IT) 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "01/07/2026",
+        deadline: "09/07/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        fees: "₹354 / ₹354",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=HARTRON+Junior+Programmer+Recruitment+2026",
+        detailsUrl: "https://www.hartron.org.in/",
+        applyUrl: "https://www.hartron.org.in/",
+        remarks: "Haryana State Electronics — B.Tech CS/IT/MCA Eligible"
+      },
+      {
+        id: "aug26-10",
+        title: "RRB Section Controller Recruitment 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "15/07/2026",
+        deadline: "14/08/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹500 / ₹250",
+        vacancy: "119",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=RRB+Section+Controller+Recruitment+2026",
+        detailsUrl: "https://www.rrbapply.gov.in/",
+        applyUrl: "https://www.rrbapply.gov.in/",
+        remarks: "Railway Section Controller CEN"
+      },
+      {
+        id: "aug26-11",
+        title: "ISRO Junior Personal Assistant Recruitment 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "27/07/2026",
+        deadline: "16/08/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        fees: "₹500 / ₹500",
+        vacancy: "150",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=ISRO+Junior+Personal+Assistant+Recruitment+2026",
+        detailsUrl: "https://www.isro.gov.in/Careers.html",
+        applyUrl: "https://www.isro.gov.in/Careers.html",
+        remarks: "ISRO Centralised Recruitment Board (ICRB)"
+      },
+      {
+        id: "aug26-14",
+        title: "IBPS Clerk Recruitment 2026",
+        month: "AUG26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "01/08/2026",
+        deadline: "21/08/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹850 / ₹175",
+        vacancy: "11403",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=IBPS+Clerk+2026+Form+Fill+Up+Notification",
+        detailsUrl: "https://www.ibps.in/",
+        applyUrl: "https://www.ibps.in/",
+        remarks: "IBPS CRP Clerks-XVI Recruitment"
+      },
+      {
+        id: "jul26-01",
+        title: "DSSSB TGT Computer Science Recruitment 2026",
+        month: "JUL26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "16/06/2026",
+        deadline: "15/07/2026",
+        deadlineTime: "11:59 PM",
+        exam: "01/12/2026 (27 Nov – 04 Dec)",
+        resultDate: "Jan 2027 (Expected)",
+        fees: "₹100 / ₹0",
+        vacancy: "675",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/watch?v=0-OYqapGcg8",
+        detailsUrl: "https://www.adda247.com/teaching-jobs-exam/dsssb-tgt-exam-date-2026/",
+        applyUrl: "https://dsssbonline.nic.in/",
+        remarks: "Post Code 41/26 CBT Exam Held 27 Nov – 04 Dec 2026 — Admit Card Active",
+        admitCardFlag: true
+      },
+      {
+        id: "jul26-02",
+        title: "IBPS IT Officer (B.Tech CS / IT) Recruitment 2026",
+        month: "JUL26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "01/07/2026",
+        deadline: "26/07/2026",
+        deadlineTime: "11:59 PM",
+        exam: "29/08/2026 (Held)",
+        resultDate: "Declared (Prelims Out)",
+        fees: "₹850 / ₹175",
+        vacancy: "376",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=IBPS+SO+IT+Officer+2026+Result+Cut+Off",
+        detailsUrl: "https://www.ibps.in/",
+        applyUrl: "https://www.ibps.in/",
+        remarks: "Specialist Officer IT Scale-I (B.Tech CS/IT) - Prelims Result Declared",
+        resultFlag: true
+      },
+      {
+        id: "may26-01",
+        title: "UP Teacher Eligibility Test 2026",
+        month: "MAY26",
+        category: "ADMISSION",
+        stream: "NON-TECH",
+        start: "27/03/2026",
+        deadline: "03/05/2026",
+        deadlineTime: "11:59 PM",
+        exam: "02/07/2026",
+        fees: "₹1000 / ₹500",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=UPTET+2026+Notification+Form+Fill+Up",
+        detailsUrl: "https://updeled.gov.in/",
+        applyUrl: "https://updeled.gov.in/",
+        remarks: "UPTET Primary & Upper Primary Eligibility"
+      },
+      {
+        id: "may26-04",
+        title: "Patna HC Computer Operator Recruitment 2026",
+        month: "MAY26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "17/04/2026",
+        deadline: "16/05/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹1100 / ₹550",
+        vacancy: "48",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=Patna+High+Court+Computer+Operator+Recruitment+2026",
+        detailsUrl: "https://patnahighcourt.gov.in/",
+        applyUrl: "https://patnahighcourt.gov.in/",
+        remarks: "Patna High Court Computer Operator (B.Tech CS/IT & Graduates)"
+      },
+      {
+        id: "may26-05",
+        title: "SSC Selection Post Phase-XIV Recruitment 2026",
+        month: "MAY26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "13/04/2026",
+        deadline: "04/05/2026",
+        deadlineTime: "11:00 PM",
+        exam: "SOON",
+        fees: "₹100 / ₹0",
+        vacancy: "3003",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=SSC+Selection+Post+Phase+14+2026+Notification",
+        detailsUrl: "https://ssc.gov.in/",
+        applyUrl: "https://ssc.gov.in/",
+        remarks: "Matric, Inter & Graduate Level Selection Posts"
+      },
+      {
+        id: "apr26-01",
+        title: "UP B.Ed Admission 2026",
+        month: "APR26",
+        category: "ADMISSION",
+        stream: "NON-TECH",
+        start: "10/02/2026",
+        deadline: "30/04/2026",
+        deadlineTime: "11:59 PM",
+        exam: "31/05/2026 (Held)",
+        resultDate: "Declared (Scorecard Out)",
+        fees: "₹1650 / ₹850",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=UP+BEd+Entrance+Exam+2026+Result+Counselling",
+        detailsUrl: "https://www.bujhansi.ac.in/",
+        applyUrl: "https://www.bujhansi.ac.in/",
+        remarks: "Entrance Exam Completed 31/05/2026 - Result Declared",
+        resultFlag: true
+      },
+      {
+        id: "apr26-02",
+        title: "UGC Computer Science Teacher Eligibility Test 2026",
+        month: "APR26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "01/04/2026",
+        deadline: "30/04/2026",
+        deadlineTime: "11:50 PM",
+        exam: "SOON",
+        fees: "₹1150 / ₹325",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=UGC+NET+Computer+Science+2026+Notification",
+        detailsUrl: "https://ugcnet.nta.ac.in/",
+        applyUrl: "https://ugcnet.nta.ac.in/",
+        remarks: "UGC NET Computer Science & Applications"
+      },
+      {
+        id: "apr26-03",
+        title: "LIC HFL Junior Assistant Recruitment 2026",
+        month: "APR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "16/04/2026",
+        deadline: "30/04/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹800 / ₹800",
+        vacancy: "200",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=LIC+HFL+Junior+Assistant+Recruitment+2026",
+        detailsUrl: "https://www.lichousing.com/job-opportunities",
+        applyUrl: "https://www.lichousing.com/job-opportunities",
+        remarks: "LIC Housing Finance Limited Junior Assistant"
+      },
+      {
+        id: "mar26-02",
+        title: "RRB Group D Recruitment 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "31/01/2026",
+        deadline: "09/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "03/08/2026 (Held)",
+        resultDate: "Dec 2026 (Expected)",
+        fees: "₹400 / ₹250",
+        vacancy: "22195",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=RRB+Group+D+2026+Result+Cut+Off",
+        detailsUrl: "https://www.rrbapply.gov.in/",
+        applyUrl: "https://www.rrbapply.gov.in/",
+        remarks: "CBT Completed 03/08/2026 - Official Answer Key Released; Result Awaited",
+        answerKeyFlag: true,
+        resultFlag: false
+      },
+      {
+        id: "mar26-03",
+        title: "RBI Assistant Recruitment 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "16/02/2026",
+        deadline: "09/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "14/04/2026",
+        fees: "₹450 / ₹50",
+        vacancy: "650",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=RBI+Assistant+Recruitment+2026+Notification",
+        detailsUrl: "https://opportunities.rbi.org.in/",
+        applyUrl: "https://opportunities.rbi.org.in/",
+        remarks: "Reserve Bank of India Assistant"
+      },
+      {
+        id: "mar26-04",
+        title: "JPSC Jharkhand Civil Services 2025",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "26/02/2026",
+        deadline: "09/03/2026",
+        deadlineTime: "05:00 PM",
+        exam: "12/04/2026",
+        fees: "₹100 / ₹50",
+        vacancy: "103",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=JPSC+Jharkhand+Civil+Services+Exam+2026",
+        detailsUrl: "https://www.jpsc.gov.in/",
+        applyUrl: "https://www.jpsc.gov.in/",
+        remarks: "Combined Civil Services Examination"
+      },
+      {
+        id: "mar26-05",
+        title: "HPSC PGT Computer Science Recruitment 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "16/02/2026",
+        deadline: "09/03/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        fees: "₹1000 / ₹250",
+        vacancy: "1672",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=HPSC+PGT+Computer+Science+Recruitment+2026",
+        detailsUrl: "https://hpsc.gov.in/en-us/",
+        applyUrl: "https://hpsc.gov.in/en-us/",
+        remarks: "Haryana Public Service Commission PGT CS (B.Tech CS/IT)"
+      },
+      {
+        id: "mar26-06",
+        title: "NTA National Common Entrance Test 2026",
+        month: "MAR26",
+        category: "ADMISSION",
+        stream: "NON-TECH",
+        start: "12/02/2026",
+        deadline: "10/03/2026",
+        deadlineTime: "11:50 PM",
+        exam: "SOON",
+        fees: "₹1000 / ₹650",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=NTA+NCET+2026+Application+Form",
+        detailsUrl: "https://ncet.samarth.ac.in/",
+        applyUrl: "https://ncet.samarth.ac.in/",
+        remarks: "4-Year Integrated Teacher Education Programme (ITEP)"
+      },
+      {
+        id: "mar26-08",
+        title: "JPSC Polytechnic Lecturer (Computer Science) 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "13/02/2026",
+        deadline: "12/03/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        fees: "₹600 / ₹600",
+        vacancy: "66",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=JPSC+Polytechnic+Lecturer+Recruitment+2026",
+        detailsUrl: "https://www.jpsc.gov.in/",
+        applyUrl: "https://www.jpsc.gov.in/",
+        remarks: "Jharkhand Government Polytechnic Lecturer (B.Tech CS/IT)"
+      },
+      {
+        id: "mar26-09",
+        title: "UPSC Assistant Commandant Examination 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "20/02/2026",
+        deadline: "12/03/2026",
+        deadlineTime: "06:00 PM",
+        exam: "19/07/2026",
+        fees: "₹200 / ₹0",
+        vacancy: "349",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=UPSC+CAPF+AC+2026+Notification",
+        detailsUrl: "https://upsconline.nic.in/",
+        applyUrl: "https://upsconline.nic.in/",
+        remarks: "UPSC CAPF (ACs) Examination 2026"
+      },
+      {
+        id: "mar26-10",
+        title: "IDBI Jr Assistant Manager Recruitment 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "06/03/2026",
+        deadline: "19/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "12/04/2026",
+        fees: "₹1050 / ₹250",
+        vacancy: "1100",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=IDBI+Junior+Assistant+Manager+JAM+2026",
+        detailsUrl: "https://www.idbibank.in/idbi-bank-careers-current-openings.aspx",
+        applyUrl: "https://www.idbibank.in/idbi-bank-careers-current-openings.aspx",
+        remarks: "IDBI Bank JAM Grade 'O' Recruitment"
+      },
+      {
+        id: "mar26-11",
+        title: "Jr Assistant Manager (JAM) Grade ‘O’",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "18/02/2026",
+        deadline: "20/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹0 / ₹0",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=IDBI+JAM+Grade+O+2026+Notification",
+        detailsUrl: "https://www.idbibank.in/idbi-bank-careers-current-openings.aspx",
+        applyUrl: "https://www.idbibank.in/idbi-bank-careers-current-openings.aspx",
+        remarks: "PGDBF / JAM Grade O Batch"
+      },
+      {
+        id: "mar26-12",
+        title: "IIIT Hyderabad PGEE Admissions (M.Tech CSE) 2026",
+        month: "MAR26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "20/02/2026",
+        deadline: "21/03/2026",
+        deadlineTime: "05:00 PM",
+        exam: "18/04/2026",
+        fees: "₹3100 / ₹3100",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=IIIT+Hyderabad+PGEE+2026+MTech+Admission",
+        detailsUrl: "https://pgadmissions.iiit.ac.in/pgee/",
+        applyUrl: "https://pgadmissions.iiit.ac.in/pgee/",
+        remarks: "M.Tech CSE / CSIS Postgraduate Entrance Exam"
+      },
+      {
+        id: "mar26-13",
+        title: "IISc Bengaluru M.Tech (CSA / AI) Admission 2026",
+        month: "MAR26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "11/02/2026",
+        deadline: "23/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹800 / ₹400",
+        vacancy: "-",
+        selection: "VIA GATE",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=IISc+Bangalore+MTech+Admission+2026+GATE",
+        detailsUrl: "https://admissions.iisc.ac.in/",
+        applyUrl: "https://admissions.iisc.ac.in/",
+        remarks: "IISc Bangalore M.Tech Computer Science via COAP / GATE"
+      },
+      {
+        id: "mar26-14",
+        title: "IISc Bengaluru M.Tech AI Research Admission 2026",
+        month: "MAR26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "11/03/2026",
+        deadline: "23/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹800 / ₹400",
+        vacancy: "-",
+        selection: "VIA GATE",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=IISc+Bangalore+MTech+Artificial+Intelligence+2026",
+        detailsUrl: "https://admissions.iisc.ac.in/",
+        applyUrl: "https://admissions.iisc.ac.in/",
+        remarks: "M.Tech Artificial Intelligence Programme (B.Tech CS/IT)"
+      },
+      {
+        id: "mar26-15",
+        title: "NFSU Non Teaching Recruitment 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "23/02/2026",
+        deadline: "23/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹500 / ₹0",
+        vacancy: "51",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=NFSU+Non+Teaching+Recruitment+2026",
+        detailsUrl: "https://www.nfsu.ac.in/career",
+        applyUrl: "https://www.nfsu.ac.in/career",
+        remarks: "National Forensic Sciences University"
+      },
+      {
+        id: "mar26-16",
+        title: "IIT Gandhi Nagar M.Tech (CSE / AI) Admission 2026",
+        month: "MAR26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "11/02/2026",
+        deadline: "25/03/2026",
+        deadlineTime: "05:00 PM",
+        exam: "SOON",
+        fees: "₹300 / ₹150",
+        vacancy: "-",
+        selection: "VIA GATE & CBT",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=IIT+Gandhinagar+MTech+Admission+2026",
+        detailsUrl: "https://admissions.iitgn.ac.in/pgadmission/",
+        applyUrl: "https://admissions.iitgn.ac.in/pgadmission/",
+        remarks: "IITGN M.Tech Computer Science & Engineering"
+      },
+      {
+        id: "mar26-17",
+        title: "HPCL Information Systems (CS / IT) Officer 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "25/02/2026",
+        deadline: "25/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹1180 / ₹0",
+        vacancy: "20",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=HPCL+Officer+Recruitment+2026+Notification",
+        detailsUrl: "https://www.madeeasy.in/blog/hpcl-career-hindustan-petroleum-corporation-limited",
+        applyUrl: "https://jobs.hpcl.co.in/Recruit_New/",
+        remarks: "HPCL IS Officer (B.Tech Computer Science / IT Eligible)"
+      },
+      {
+        id: "mar26-18",
+        title: "ISI Kolkata M.Tech CS Admissions 2026",
+        month: "MAR26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "12/02/2026",
+        deadline: "26/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "10/05/2026",
+        fees: "₹1500 / ₹750",
+        vacancy: "-",
+        selection: "VIA GATE & CBT",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=ISI+Kolkata+MTech+CS+Admission+2026",
+        detailsUrl: "https://www.isical.ac.in/~admission/",
+        applyUrl: "https://www.isical.ac.in/~admission/",
+        remarks: "M.Tech Computer Science (B.Tech CS/IT Eligible)"
+      },
+      {
+        id: "mar26-19",
+        title: "CDAC Project Engineer (CS / IT) Recruitment 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "01/03/2026",
+        deadline: "26/03/2026",
+        deadlineTime: "06:00 PM",
+        exam: "SOON",
+        fees: "₹0 / ₹0",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=CDAC+Project+Engineer+Recruitment+2026",
+        detailsUrl: "https://www.cdac.in/index.aspx?id=current_jobs",
+        applyUrl: "https://www.cdac.in/index.aspx?id=current_jobs",
+        remarks: "Centre for Development of Advanced Computing (B.Tech CS/IT)"
+      },
+      {
+        id: "mar26-21",
+        title: "Bihar Police Constable Operator Vacancy 2026",
+        month: "MAR26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "01/03/2026",
+        deadline: "31/03/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON",
+        fees: "₹100 / ₹100",
+        vacancy: "993",
+        selection: "VIA CBT",
+        status: "Skipped",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=Bihar+Police+Constable+Operator+2026",
+        detailsUrl: "https://csbc.bihar.gov.in/",
+        applyUrl: "https://csbc.bihar.gov.in/",
+        remarks: "CSBC Bihar Police Radio / Operator Posts"
+      },
+      {
+        id: "feb26-01",
+        title: "BSSC Inter Level Recruitment 2025",
+        month: "FEB26",
+        category: "JOB",
+        stream: "NON-TECH",
+        start: "15/10/2025",
+        deadline: "16/02/2026",
+        deadlineTime: "11:59 PM",
+        exam: "SOON (CBT Agency Selection)",
+        resultDate: "Awaited",
+        fees: "₹100 / ₹100",
+        vacancy: "26426",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "SARKARI NETWORK",
+        videoUrl: "https://www.youtube.com/results?search_query=BSSC+Inter+Level+Exam+Date+2026+Latest+Update",
+        detailsUrl: "https://sarkarinetwork.com/bihar-bssc-inter-level-recruitment-2025/",
+        applyUrl: "https://bssc.bihar.gov.in/",
+        remarks: "Advt 02/23(A) — Application Submitted (Prelims Date Awaited on bssc.bihar.gov.in)"
+      },
+      {
+        id: "feb26-03",
+        title: "C-DAC Technical (CS / IT) Recruitment 2026",
+        month: "FEB26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "05/02/2026",
+        deadline: "26/02/2026",
+        deadlineTime: "06:00 PM",
+        exam: "SOON",
+        fees: "₹0 / ₹0",
+        vacancy: "45",
+        selection: "VIA INTERVIEW",
+        status: "Skipped",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=CDAC+Technical+Recruitment+2026",
+        detailsUrl: "https://www.cdac.in/index.aspx?id=current_jobs",
+        applyUrl: "https://www.cdac.in/index.aspx?id=current_jobs",
+        remarks: "Project Engineer & Project Technician (B.Tech CS/IT)"
+      },
+      {
+        id: "jan26-01",
+        title: "GATE 2026 Examination (CS / IT)",
+        month: "JAN26",
+        category: "ADMISSION",
+        stream: "ENGG",
+        start: "28/08/2025",
+        deadline: "07/10/2025",
+        deadlineTime: "11:59 PM",
+        exam: "07/02/2026 (Held)",
+        resultDate: "19/03/2026 (Declared)",
+        fees: "₹1800 / ₹900",
+        vacancy: "-",
+        selection: "VIA CBT",
+        status: "Qualified",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=GATE+2026+Scorecard+COAP+CCMT+Counselling",
+        detailsUrl: "https://gate2026.iitg.ac.in/",
+        applyUrl: "https://gate2026.iitg.ac.in/",
+        remarks: "GATE 2026 CS Scorecard Issued — Qualified",
+        resultFlag: true
+      },
+      {
+        id: "jan26-02",
+        title: "DRDO CEPTAM-11 STA-B (Computer Science) 2026",
+        month: "JAN26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "10/12/2025",
+        deadline: "15/01/2026",
+        deadlineTime: "05:00 PM",
+        exam: "15/06/2026 (Tier-2 Held)",
+        resultDate: "16/11/2026 (Declared)",
+        fees: "₹100 / ₹0",
+        vacancy: "764",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "MADE EASY",
+        videoUrl: "https://www.youtube.com/results?search_query=DRDO+CEPTAM+11+STA+B+2026+Result",
+        detailsUrl: "https://www.drdo.gov.in/drdo/ceptam-advertisement",
+        applyUrl: "https://www.drdo.gov.in/drdo/ceptam-advertisement",
+        remarks: "STA-B Computer Science Final / Tier-2 Result Declared on 16/11/2026",
+        resultFlag: true
+      },
+      {
+        id: "jan26-03",
+        title: "BEL Probationary Engineer (CS / IT) 2026",
+        month: "JAN26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "20/12/2025",
+        deadline: "22/01/2026",
+        deadlineTime: "11:59 PM",
+        exam: "22/02/2026 (Held)",
+        resultDate: "Declared (Interview List)",
+        fees: "₹1180 / ₹0",
+        vacancy: "232",
+        selection: "VIA CBT",
+        status: "Submitted",
+        portal: "TESTBOOK",
+        videoUrl: "https://www.youtube.com/results?search_query=BEL+Probationary+Engineer+2026+Result",
+        detailsUrl: "https://bel-india.in/results/",
+        applyUrl: "https://bel-india.in/careers/",
+        remarks: "Computer Science CBT Shortlist / Result Published on bel-india.in/results",
+        resultFlag: true
+      },
+      {
+        id: "jan26-04",
+        title: "IBPS SO (IT Officer — B.Tech CS / IT) 2025-26",
+        month: "JAN26",
+        category: "JOB",
+        stream: "ENGG",
+        start: "01/08/2025",
+        deadline: "28/08/2025",
+        deadlineTime: "11:59 PM",
+        exam: "18/01/2026 (Held)",
+        resultDate: "01/04/2026 (Final Out)",
+        fees: "₹850 / ₹175",
+        vacancy: "896",
+        selection: "VIA CBT",
+        status: "Not Qualified",
+        portal: "ADDA247",
+        videoUrl: "https://www.youtube.com/results?search_query=IBPS+SO+IT+Officer+Final+Result+2026",
+        detailsUrl: "https://www.ibps.in/",
+        applyUrl: "https://www.ibps.in/",
+        remarks: "IT Officer Scale-I Final Result Declared",
+        resultFlag: true
+      }
+    ];
+
+    let records = [];
+    let currentTab = "dashboard";
+    let currentMonth = "ALL";
+    let currentLayout = "cards";
+    let urgentOnlyFilter = false;
+    let silentSyncTimerId = null;
+    let cloudPollTimerId = null;
+    let deferredInstallPrompt = null;
+    let customPortalSources = [];
+
+    const DEFAULT_PORTAL_SOURCES = [
+      { name: "MADE EASY", url: "https://www.madeeasy.in/latest-govt-engineering-jobs", locked: true },
+      { name: "TESTBOOK", url: "https://testbook.com/news/sarkari-job-alerts/", locked: true },
+      { name: "ADDA247", url: "https://www.adda247.com/jobs/latest-post/", locked: true },
+      { name: "SARKARI NETWORK", url: "https://sarkarinetwork.com/todays-updates/", locked: true },
+      { name: "SARKARI RESULT", url: "https://www.sarkariresult.com/", locked: true }
+    ];
+
+    function generatePngAppIcon(size) {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return null;
+
+        const r = Math.round(size * 0.22);
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, "#4F46E5");
+        grad.addColorStop(1, "#1E1B4B");
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(size * 0.24, size * 0.22, size * 0.40, size * 0.56);
+
+        ctx.strokeStyle = "#4F46E5";
+        ctx.lineWidth = Math.max(2, size * 0.045);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(size * 0.32, size * 0.36);
+        ctx.lineTo(size * 0.56, size * 0.36);
+        ctx.moveTo(size * 0.32, size * 0.48);
+        ctx.lineTo(size * 0.50, size * 0.48);
+        ctx.moveTo(size * 0.32, size * 0.60);
+        ctx.lineTo(size * 0.45, size * 0.60);
+        ctx.stroke();
+
+        ctx.fillStyle = "#10B981";
+        ctx.beginPath();
+        ctx.arc(size * 0.70, size * 0.68, size * 0.17, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = Math.max(2, size * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(size * 0.62, size * 0.68);
+        ctx.lineTo(size * 0.68, size * 0.74);
+        ctx.lineTo(size * 0.78, size * 0.62);
+        ctx.stroke();
+
+        return canvas.toDataURL("image/png");
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function setupDesktopPwaSupport() {
+      try {
+        const png192 = generatePngAppIcon(192);
+        const png512 = generatePngAppIcon(512);
+        const fallbackSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#4F46E5"/><rect x="46" y="42" width="76" height="106" rx="14" fill="#FFFFFF"/><circle cx="132" cy="128" r="32" fill="#10B981"/></svg>`
+        );
+
+        const icon192 = png192 || fallbackSvg;
+        const icon512 = png512 || icon192;
+
+        const linkIcon = document.createElement("link");
+        linkIcon.rel = "icon";
+        linkIcon.type = png192 ? "image/png" : "image/svg+xml";
+        linkIcon.href = icon192;
+        document.head.appendChild(linkIcon);
+
+        const appleIcon = document.createElement("link");
+        appleIcon.rel = "apple-touch-icon";
+        appleIcon.href = icon192;
+        document.head.appendChild(appleIcon);
+
+        const iconsList = [
+          { src: icon192, sizes: "192x192", type: png192 ? "image/png" : "image/svg+xml", purpose: "any maskable" },
+          { src: icon512, sizes: "512x512", type: png512 ? "image/png" : "image/svg+xml", purpose: "any maskable" }
+        ];
+
+        const manifest = {
+          name: "RECRUITMENT DIARY PRO",
+          short_name: "RECRUITMENT",
+          description: "Verified Sarkari & Engineering Recruitment Tracker (2026-2027)",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          orientation: "any",
+          background_color: "#F8FAFC",
+          theme_color: "#4F46E5",
+          icons: iconsList
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+
+        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+          const swCode = `
+            const CACHE_NAME = 'rd-pro-offline-v2';
+            self.addEventListener('install', (e) => { self.skipWaiting(); });
+            self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              if (e.request.url.includes('live-records.json')) {
+                e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
+                return;
+              }
+              e.respondWith(
+                fetch(e.request).then((res) => {
+                  const clone = res.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone)).catch(() => {});
+                  return res;
+                }).catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (e) {
+        console.warn("PWA init safe fallback:", e);
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+    }
+
+    function parseIndianDate(dateStr) {
+      if (!dateStr || typeof dateStr !== "string") return null;
+      const clean = dateStr.trim().split(" ")[0];
+      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(clean)) return null;
+      const parts = clean.split("/");
+      const day = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1;
+      const year = parseInt(parts[2], 10);
+      const d = new Date(year, month, day);
+      if (d.getFullYear() !== year || d.getMonth() !== month || d.getDate() !== day) return null;
+      return d;
+    }
+
+    function parseDeadlineDateTime(dateStr, timeStr) {
+      const baseDate = parseIndianDate(dateStr);
+      if (!baseDate) return null;
+      let hours = 23;
+      let minutes = 59;
+      if (timeStr && typeof timeStr === "string") {
+        const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+        if (match) {
+          let h = parseInt(match[1], 10);
+          const m = parseInt(match[2], 10);
+          const meridiem = match[3].toUpperCase();
+          if (meridiem === "PM" && h < 12) h += 12;
+          if (meridiem === "AM" && h === 12) h = 0;
+          hours = h;
+          minutes = m;
+        }
+      }
+      return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), hours, minutes, 59);
+    }
+
+    function isDeadlineExpiredExact(rec) {
+      if (!rec || !rec.deadline) return false;
+      const exactEnd = parseDeadlineDateTime(rec.deadline, rec.deadlineTime);
+      if (!exactEnd) return false;
+      return Date.now() > exactEnd.getTime();
+    }
+
+    function formatDeadlineWithTime(rec) {
+      if (!rec || !rec.deadline || rec.deadline === "TBA" || rec.deadline === "SOON") return "SOON";
+      const t = rec.deadlineTime && rec.deadlineTime !== "TBA" && rec.deadlineTime !== "SOON" ? ` • ${rec.deadlineTime}` : "";
+      return `${rec.deadline}${t}`;
+    }
+
+    function getDaysRemaining(dateStr) {
+      const target = parseIndianDate(dateStr);
+      if (!target) return null;
+      const today = getLiveTodayDate();
+      const diffMs = target.getTime() - today.getTime();
+      return Math.round(diffMs / (1000 * 60 * 60 * 24));
+    }
+
+    function isSubmittedLike(status) {
+      return status === "Submitted" || status === "Qualified" || status === "Not Qualified";
+    }
+
+    function hasAdmitCardReleased(rec) {
+      if (!isSubmittedLike(rec.status)) return false;
+      if (rec.admitCardFlag) return true;
+      const text = `${rec.remarks || ""} ${rec.title || ""}`.toLowerCase();
+      if (text.includes("admit card") || text.includes("hall ticket") || text.includes("call letter")) return true;
+      const days = getDaysRemaining(rec.exam);
+      return days !== null && days >= -3 && days <= 25;
+    }
+
+    function hasAnswerKeyReleased(rec) {
+      if (!isSubmittedLike(rec.status)) return false;
+      if (rec.answerKeyFlag) return true;
+      const text = `${rec.remarks || ""} ${rec.title || ""}`.toLowerCase();
+      return text.includes("answer key") || text.includes("response sheet");
+    }
+
+    function hasResultReleased(rec) {
+      if (!isSubmittedLike(rec.status)) return false;
+      if (rec.status === "Qualified" || rec.status === "Not Qualified") return true;
+      if (rec.resultFlag) return true;
+      const rDate = `${rec.resultDate || ""}`.toLowerCase();
+      if (rDate.includes("declared") || rDate.includes("out")) return true;
+      const text = `${rec.remarks || ""}`.toLowerCase();
+      return text.includes("result issued") || text.includes("result declared") || text.includes("scorecard issued");
+    }
+
+    function getUnifiedUpdateMessageBox(rec) {
+      let statusLabel = "LIVE NOTIFICATION";
+      let dotColor = "bg-amber-500";
+      let textColor = "text-amber-800 dark:text-amber-300";
+      let borderAccent = "border-amber-200/80 dark:border-amber-800/60";
+      const remarksLower = `${rec.remarks || ""}`.toLowerCase();
+      const days = getDaysRemaining(rec.deadline);
+
+      if (rec.status === "Qualified") {
+        statusLabel = "SUBMITTED • QUALIFIED";
+        dotColor = "bg-teal-500";
+        textColor = "text-teal-700 dark:text-teal-300";
+        borderAccent = "border-teal-200/80 dark:border-teal-800/60";
+      } else if (rec.status === "Not Qualified") {
+        statusLabel = "SUBMITTED • NOT QUALIFIED";
+        dotColor = "bg-rose-500";
+        textColor = "text-rose-700 dark:text-rose-300";
+        borderAccent = "border-rose-200/80 dark:border-rose-800/60";
+      } else if (hasResultReleased(rec)) {
+        statusLabel = "SUBMITTED • RESULT DECLARED";
+        dotColor = "bg-purple-500";
+        textColor = "text-purple-700 dark:text-purple-300";
+        borderAccent = "border-purple-200/80 dark:border-purple-800/60";
+      } else if (hasAnswerKeyReleased(rec)) {
+        statusLabel = "SUBMITTED • ANSWER KEY OUT";
+        dotColor = "bg-indigo-500";
+        textColor = "text-indigo-700 dark:text-indigo-300";
+        borderAccent = "border-indigo-200/80 dark:border-indigo-800/60";
+      } else if (hasAdmitCardReleased(rec)) {
+        statusLabel = "SUBMITTED • ADMIT CARD OUT";
+        dotColor = "bg-sky-500";
+        textColor = "text-sky-700 dark:text-sky-300";
+        borderAccent = "border-sky-200/80 dark:border-sky-800/60";
+      } else if (rec.status === "Submitted") {
+        statusLabel = "SUBMITTED • APPLICATION ACTIVE";
+        dotColor = "bg-emerald-500";
+        textColor = "text-emerald-700 dark:text-emerald-300";
+        borderAccent = "border-emerald-200/80 dark:border-emerald-800/60";
+      } else if (rec.status === "Skipped") {
+        statusLabel = "WINDOW CLOSED • ARCHIVED";
+        dotColor = "bg-slate-400";
+        textColor = "text-slate-600 dark:text-slate-300";
+        borderAccent = "border-slate-200/80 dark:border-slate-700/70";
+      } else {
+        if (remarksLower.includes("extended")) {
+          statusLabel = "PENDING • DEADLINE EXTENDED";
+          dotColor = "bg-indigo-500 animate-pulse";
+          textColor = "text-indigo-700 dark:text-indigo-300";
+          borderAccent = "border-indigo-200/80 dark:border-indigo-800/60";
+        } else if (days !== null && days >= 0 && days <= 7) {
+          statusLabel = "PENDING • CLOSING SOON";
+          dotColor = "bg-rose-500 animate-pulse";
+          textColor = "text-rose-700 dark:text-rose-300";
+          borderAccent = "border-rose-200/80 dark:border-rose-800/60";
+        } else {
+          statusLabel = "PENDING • LIVE NOTIFICATION";
+          dotColor = "bg-amber-500 animate-pulse";
+          textColor = "text-amber-800 dark:text-amber-300";
+        }
+      }
+
+      let windowLine = "";
+      if (rec.status === "Pending") {
+        if (!rec.deadline || rec.deadline === "TBA" || rec.deadline === "SOON") {
+          windowLine = `Start: ${rec.start || "SOON"} • Closing Date: Coming Soon`;
+        } else if (isDeadlineExpiredExact(rec) || (days !== null && days < 0)) {
+          windowLine = `Application Window Closed on ${formatDeadlineWithTime(rec)}`;
+        } else if (days === 0) {
+          const exactEnd = parseDeadlineDateTime(rec.deadline, rec.deadlineTime);
+          const hrsLeft = exactEnd ? Math.max(1, Math.ceil((exactEnd.getTime() - Date.now()) / (1000 * 60 * 60))) : 1;
+          windowLine = `Closes Today (${rec.deadlineTime || "11:59 PM"}) — Only ${hrsLeft}h Remaining`;
+        } else if (days === 1) {
+          windowLine = `Closes Tomorrow (${formatDeadlineWithTime(rec)}) — 1 Day Left`;
+        } else {
+          const prefix = remarksLower.includes("extended") ? "Extended Deadline:" : "Apply Before:";
+          windowLine = `${prefix} ${formatDeadlineWithTime(rec)} (${days} Days Left)`;
+        }
+      } else if (isSubmittedLike(rec.status)) {
+        const examDays = getDaysRemaining(rec.exam);
+        if (examDays !== null && examDays > 0) {
+          windowLine = `Exam Scheduled: ${rec.exam} (In ${examDays} Days)`;
+        } else if (examDays === 0) {
+          windowLine = `Exam Day Today: ${rec.exam}`;
+        } else {
+          windowLine = `Exam: ${rec.exam || "SOON"} • Result: ${rec.resultDate || "Awaited"}`;
+        }
+      } else {
+        windowLine = `Closed on ${formatDeadlineWithTime(rec)} • Exam: ${rec.exam || "SOON"}`;
+      }
+
+      const cleanNote = (rec.remarks || "")
+        .replace(/^Closes\s+\d{2}\/\d{2}(?:\/\d{4})?\s*(?:at\s*)?(?:\(\d{1,2}:\d{2}\s*(?:AM|PM)\)|\d{1,2}:\d{2}\s*(?:AM|PM))?\s*[—|-]?\s*/i, "")
+        .replace(/^Extended\s+(?:from\s+[\d/]+\s+)?to\s+\d{2}\/\d{2}\/\d{4}\s*(?:\(\d{1,2}:\d{2}\s*(?:AM|PM)\))?\s*[—|-]?\s*/i, "")
+        .trim();
+
+      const structuredNotice = cleanNote.length > 0
+        ? cleanNote
+        : `${rec.category} (${rec.stream}) via ${rec.portal}`;
+
+      return `
+        <div class="mb-3 px-2.5 py-2 rounded-xl bg-white/95 dark:bg-slate-900/85 border ${borderAccent} shadow-2xs space-y-1">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full ${dotColor} shrink-0"></span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${textColor} truncate">${statusLabel}</span>
+            </div>
+            <span class="text-[9px] font-bold uppercase text-slate-400 shrink-0">${escapeHtml(rec.month)}</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-snug">
+            ${escapeHtml(windowLine)}
+          </div>
+          <div class="text-[10.5px] font-medium text-slate-600 dark:text-slate-300 leading-snug border-t border-slate-100 dark:border-slate-800 pt-1">
+            ${escapeHtml(structuredNotice)}
+          </div>
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._hideTimer);
+      box._hideTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function autoExpireClosedPendingRecords() {
+      let changed = false;
+      records.forEach(rec => {
+        if (rec.status === "Pending" && isDeadlineExpiredExact(rec)) {
+          rec.status = "Skipped";
+          changed = true;
+        }
+      });
+      if (changed) {
+        persistData();
+      }
+      return changed;
+    }
+
+    function loadInitialData() {
+      const STORAGE_KEY = "rd_pro_records_v12_exam_result_dates";
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const masterMap = new Map(MASTER_RECORDS.map(item => [item.id, item]));
+            const merged = MASTER_RECORDS.map(m => {
+              const existing = parsed.find(p => p.id === m.id);
+              if (!existing) return { ...m };
+              if (existing.userEdited) {
+                return { ...m, ...existing };
+              }
+              const resolvedStatus = (existing.status === "Skipped" && m.status === "Pending" && !isDeadlineExpiredExact(m))
+                ? "Pending"
+                : existing.status;
+              return { ...m, status: resolvedStatus };
+            });
+            parsed.forEach(p => {
+              if (!masterMap.has(p.id)) merged.push(p);
+            });
+            records = merged;
+            autoExpireClosedPendingRecords();
+            persistData();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Storage fallback:", e);
+      }
+      records = MASTER_RECORDS.map(r => ({ ...r }));
+      autoExpireClosedPendingRecords();
+      persistData();
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
+      } catch (e) {
+        console.warn("Unable to save to localStorage:", e);
+      }
+    }
+
+    function loadPortalSources() {
+      try {
+        const saved = localStorage.getItem("rd_pro_custom_portals_v1");
+        const parsed = saved ? JSON.parse(saved) : [];
+        customPortalSources = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        customPortalSources = [];
+      }
+      renderCustomPortalList();
+    }
+
+    function persistPortalSources() {
+      try {
+        localStorage.setItem("rd_pro_custom_portals_v1", JSON.stringify(customPortalSources));
+      } catch (e) {}
+    }
+
+    function toggleLogoPortalPopup(event) {
+      if (event) event.stopPropagation();
+      const popup = document.getElementById("logo-portal-popup");
+      if (!popup) return;
+      renderCustomPortalList();
+      renderMonthPills();
+      popup.classList.toggle("hidden");
+    }
+
+    function closeLogoPortalPopup() {
+      const popup = document.getElementById("logo-portal-popup");
+      if (popup) popup.classList.add("hidden");
+    }
+
+    function toggleHubSection(sectionId) {
+      const allSections = ["hub-sec-portals", "hub-sec-filters", "hub-sec-backup"];
+      allSections.forEach(id => {
+        const el = document.getElementById(id);
+        const chev = document.getElementById(`chev-${id}`);
+        if (!el) return;
+        if (id === sectionId) {
+          const isOpening = el.classList.contains("hidden");
+          el.classList.toggle("hidden");
+          if (chev) chev.style.transform = isOpening ? "rotate(90deg)" : "rotate(0deg)";
+        } else {
+          el.classList.add("hidden");
+          if (chev) chev.style.transform = "rotate(0deg)";
+        }
+      });
+    }
+
+    function togglePopupAddForm() {
+      const form = document.getElementById("logo-popup-add-form");
+      if (form) form.classList.toggle("hidden");
+    }
+
+    function addCustomPortalSource() {
+      const nameEl = document.getElementById("custom-portal-name");
+      const urlEl = document.getElementById("custom-portal-url");
+      const name = (nameEl?.value || "").trim().toUpperCase();
+      const url = (urlEl?.value || "").trim();
+      if (!name || !url || !/^https?:\/\//i.test(url)) {
+        showToast("Please enter a valid Website Name and URL (https://...)");
+        return;
+      }
+      if (customPortalSources.some(p => p.url === url)) {
+        showToast("Website already added.");
+        return;
+      }
+      customPortalSources.push({ name, url, locked: false });
+      persistPortalSources();
+      renderCustomPortalList();
+      if (nameEl) nameEl.value = "";
+      if (urlEl) urlEl.value = "";
+      const form = document.getElementById("logo-popup-add-form");
+      if (form) form.classList.add("hidden");
+      showToast(`${name} added to Portal Engine.`);
+    }
+
+    function removeCustomPortalSource(idx) {
+      customPortalSources.splice(idx, 1);
+      persistPortalSources();
+      renderCustomPortalList();
+      showToast("Custom website removed.");
+    }
+
+    function renderCustomPortalList() {
+      const container = document.getElementById("logo-popup-portals-list");
+      if (!container) return;
+      const allSources = [...DEFAULT_PORTAL_SOURCES, ...customPortalSources];
+      container.innerHTML = allSources.map((src, i) => {
+        const customIdx = i - DEFAULT_PORTAL_SOURCES.length;
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50/70 dark:bg-slate-900/90 dark:hover:bg-indigo-950/40 border border-slate-200/80 dark:border-slate-700/80 transition">
+            <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-[11px] font-extrabold uppercase text-slate-800 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-300 truncate flex items-center justify-between">
+              <span class="truncate">${escapeHtml(src.name)}</span>
+              <span class="text-[11px] text-indigo-600 dark:text-indigo-400 ml-1.5">↗</span>
+            </a>
+            ${src.locked ? "" : `<button type="button" onclick="removeCustomPortalSource(${customIdx})" class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold" title="Remove">✕</button>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateFilterActiveIndicators() {
+      const portalVal = document.getElementById("filter-portal")?.value || "ALL";
+      const streamVal = document.getElementById("filter-stream")?.value || "ALL";
+      const statusVal = document.getElementById("filter-status")?.value || "ALL";
+      const isAnyActive = currentMonth !== "ALL" || portalVal !== "ALL" || streamVal !== "ALL" || statusVal !== "ALL" || urgentOnlyFilter;
+
+      const dot = document.getElementById("logo-active-filter-dot");
+      const badge = document.getElementById("hub-active-filter-badge");
+      if (dot) dot.classList.toggle("hidden", !isAnyActive);
+      if (badge) badge.classList.toggle("hidden", !isAnyActive);
+    }
+
+    async function fetchLiveCloudFeedSilently(manualTrigger = false) {
+      const statusEl = document.getElementById("live-feed-status");
+      try {
+        const res = await fetch(`./data/live-records.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) {
+          if (statusEl) statusEl.textContent = "Local Mode Active • Ready for GitHub Cloud Feed";
+          if (manualTrigger) showToast("Waiting for first GitHub Actions sync run.");
+          return;
+        }
+        const payload = await res.json();
+        const incoming = Array.isArray(payload) ? payload : (Array.isArray(payload.records) ? payload.records : []);
+
+        let newCount = 0;
+        let updatedCount = 0;
+        const existingMap = new Map(records.map(r => [r.id, r]));
+
+        incoming.forEach(item => {
+          if (!item || !item.id || !item.title) return;
+          const prev = existingMap.get(item.id);
+          if (!prev) {
+            records.unshift({ ...item });
+            newCount++;
+          } else if (!prev.userEdited) {
+            const nextStatus = isSubmittedLike(prev.status) ? prev.status : (item.status || prev.status);
+            if (prev.exam !== item.exam || prev.resultDate !== item.resultDate || prev.remarks !== item.remarks || prev.status !== nextStatus) {
+              Object.assign(prev, item, { status: nextStatus });
+              updatedCount++;
+            }
+          }
+        });
+
+        if (statusEl) {
+          statusEl.textContent = payload.updatedAt
+            ? `Cloud Synced: ${payload.updatedAt}`
+            : `Live Feed Connected (${incoming.length} items)`;
+        }
+
+        if (newCount > 0 || updatedCount > 0) {
+          autoExpireClosedPendingRecords();
+          persistData();
+          renderMonthPills();
+          renderApp();
+          showToast(`Live Sync: +${newCount} new, ${updatedCount} updated.`);
+        } else if (manualTrigger) {
+          showToast("All portal feeds are already up to date.");
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "Offline / Local Mode • Auto-saved locally";
+        if (manualTrigger) showToast("Offline mode: using local storage records.");
+      }
+    }
+
+    function sortRecordsSmart(list) {
+      const getGroupRank = (status) => {
+        if (status === "Pending") return 0;
+        if (isSubmittedLike(status)) return 1;
+        return 2;
+      };
+
+      return [...list].sort((a, b) => {
+        const rankA = getGroupRank(a.status);
+        const rankB = getGroupRank(b.status);
+        if (rankA !== rankB) return rankA - rankB;
+
+        if (rankA === 0) {
+          const daysA = getDaysRemaining(a.deadline);
+          const daysB = getDaysRemaining(b.deadline);
+          const valA = daysA === null ? 99999 : daysA;
+          const valB = daysB === null ? 99999 : daysB;
+          if (valA !== valB) return valA - valB;
+        }
+
+        const dA = parseIndianDate(a.deadline) || parseIndianDate(a.start) || new Date(1970, 0, 1);
+        const dB = parseIndianDate(b.deadline) || parseIndianDate(b.start) || new Date(1970, 0, 1);
+        return dB.getTime() - dA.getTime();
+      });
+    }
+
+    function updateKpiCounts() {
+      const total = records.length;
+      const pending = records.filter(r => r.status === "Pending").length;
+      const submitted = records.filter(r => isSubmittedLike(r.status)).length;
+      const skipped = records.filter(r => r.status === "Skipped").length;
+      const resultsDeclared = records.filter(r => hasResultReleased(r)).length;
+
+      document.getElementById("kpi-total").textContent = total;
+      document.getElementById("kpi-pending").textContent = pending;
+      document.getElementById("kpi-submitted").textContent = submitted;
+      const skippedEl = document.getElementById("kpi-skipped");
+      if (skippedEl) skippedEl.textContent = skipped;
+      document.getElementById("kpi-results").textContent = resultsDeclared;
+
+      const urgentCount = records.filter(r => {
+        if (r.status !== "Pending") return false;
+        const d = getDaysRemaining(r.deadline);
+        return d !== null && d >= 0 && d <= 14;
+      }).length;
+      document.getElementById("reminder-badge").textContent = urgentCount;
+    }
+
+    function filterByStatusShortcut(statusValue) {
+      currentTab = "dashboard";
+      const statusSelect = document.getElementById("filter-status");
+      if (statusSelect) statusSelect.value = statusValue;
+      navigateTo("dashboard");
+    }
+
+    function getFilteredRecords() {
+      const searchVal = (document.getElementById("global-search")?.value || "").trim().toLowerCase();
+      const portalVal = document.getElementById("filter-portal")?.value || "ALL";
+      const streamVal = document.getElementById("filter-stream")?.value || "ALL";
+      const statusVal = document.getElementById("filter-status")?.value || "ALL";
+
+      const filtered = records.filter(rec => {
+        if (currentTab === "jobs" && rec.category !== "JOB") return false;
+        if (currentTab === "admissions" && rec.category !== "ADMISSION") return false;
+        if (currentTab === "submitted" && !isSubmittedLike(rec.status)) return false;
+        if (currentTab === "results" && !hasResultReleased(rec)) return false;
+
+        if (currentMonth !== "ALL" && rec.month !== currentMonth) return false;
+
+        if (urgentOnlyFilter) {
+          if (rec.status !== "Pending") return false;
+          const d = getDaysRemaining(rec.deadline);
+          if (d === null || d < 0 || d > 10) return false;
+        }
+
+        if (portalVal !== "ALL" && rec.portal !== portalVal) return false;
+        if (streamVal !== "ALL" && rec.stream !== streamVal) return false;
+        if (statusVal !== "ALL" && rec.status !== statusVal) return false;
+
+        if (searchVal) {
+          const hay = `${rec.title} ${rec.remarks} ${rec.portal} ${rec.month} ${rec.selection}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      return sortRecordsSmart(filtered);
+    }
+
+    function navigateTo(tabKey) {
+      currentTab = tabKey;
+
+      const titles = {
+        dashboard: "DASHBOARD (ALL APPLICATIONS)",
+        jobs: "JOBS",
+        admissions: "ADMISSIONS",
+        submitted: "SUBMITTED APPLICATIONS",
+        results: "RESULTS DECLARED (SUBMITTED)"
+      };
+      document.getElementById("section-title").textContent = titles[tabKey] || "DASHBOARD";
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const tabName = btn.getAttribute("data-tab");
+        const active = tabName === tabKey;
+        btn.className = active
+          ? "nav-tab flex-auto px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap text-center transition bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_4px_14px_-3px_rgba(99,102,241,0.45)]"
+          : "nav-tab flex-auto px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wide whitespace-nowrap text-center transition bg-white/80 dark:bg-slate-800/80 border border-indigo-100/80 dark:border-slate-700/80 text-slate-600 dark:text-slate-200 hover:bg-indigo-50/70 dark:hover:bg-slate-700";
+      });
+
+      renderApp();
+    }
+
+    function renderMonthPills() {
+      const monthSelect = document.getElementById("filter-month");
+      if (!monthSelect) return;
+      monthSelect.innerHTML = ALL_MONTHS.map(m => {
+        const count = m === "ALL" ? records.length : records.filter(r => r.month === m).length;
+        const label = m === "ALL" ? `MONTH: ALL MONTHS (${count})` : `MONTH: ${m} (${count})`;
+        return `<option value="${m}" ${currentMonth === m ? "selected" : ""}>${label}</option>`;
+      }).join("");
+      monthSelect.value = currentMonth;
+    }
+
+    function selectMonth(m) {
+      currentMonth = m || "ALL";
+      renderMonthPills();
+      renderApp();
+    }
+
+    function syncSearchInputs(val) {
+      const searchInput = document.getElementById("global-search");
+      if (searchInput && searchInput.value !== val) searchInput.value = val;
+      renderApp();
+    }
+
+    function toggleUrgentOnlyFilter() {
+      urgentOnlyFilter = !urgentOnlyFilter;
+      const btn = document.getElementById("urgent-toggle-btn");
+      if (btn) {
+        btn.className = urgentOnlyFilter
+          ? "flex-1 px-2 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wide bg-amber-500 text-slate-950 border border-amber-600 transition whitespace-nowrap shadow-2xs"
+          : "flex-1 px-2 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wide bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition whitespace-nowrap";
+      }
+      renderApp();
+    }
+
+    function resetAllFilters() {
+      currentMonth = "ALL";
+      urgentOnlyFilter = false;
+      const urgentBtn = document.getElementById("urgent-toggle-btn");
+      if (urgentBtn) {
+        urgentBtn.className = "flex-1 px-2 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wide bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition whitespace-nowrap";
+      }
+      const monthSelect = document.getElementById("filter-month");
+      if (monthSelect) monthSelect.value = "ALL";
+      document.getElementById("filter-portal").value = "ALL";
+      document.getElementById("filter-stream").value = "ALL";
+      document.getElementById("filter-status").value = "ALL";
+      syncSearchInputs("");
+      renderMonthPills();
+      renderApp();
+      showToast("All filters reset.");
+    }
+
+    function switchLayout(mode) {
+      currentLayout = mode;
+      const cardsBtn = document.getElementById("layout-cards-btn");
+      const tableBtn = document.getElementById("layout-table-btn");
+
+      if (cardsBtn && tableBtn) {
+        if (mode === "cards") {
+          cardsBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase whitespace-nowrap transition bg-indigo-50/90 dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-2xs";
+          tableBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase whitespace-nowrap transition text-slate-500 dark:text-slate-300";
+        } else {
+          tableBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase whitespace-nowrap transition bg-indigo-50/90 dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-2xs";
+          cardsBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase whitespace-nowrap transition text-slate-500 dark:text-slate-300";
+        }
+      }
+      renderApp();
+    }
+
+    function getStatusTheme(status) {
+      switch (status) {
+        case "Submitted":
+          return {
+            cardBg: "bg-gradient-to-br from-emerald-50/55 via-white/85 to-teal-50/40 dark:from-emerald-950/35 dark:via-slate-900/85 dark:to-teal-950/25",
+            cardBorder: "border-emerald-200/75 dark:border-emerald-700/55 border-l-4 border-l-emerald-400 shadow-[0_8px_28px_-6px_rgba(16,185,129,0.18)] hover:shadow-[0_12px_34px_-6px_rgba(16,185,129,0.28)]"
+          };
+        case "Qualified":
+          return {
+            cardBg: "bg-gradient-to-br from-teal-50/60 via-white/85 to-cyan-50/45 dark:from-teal-950/40 dark:via-slate-900/85 dark:to-cyan-950/25",
+            cardBorder: "border-teal-200/75 dark:border-teal-700/55 border-l-4 border-l-teal-400 shadow-[0_8px_28px_-6px_rgba(20,184,166,0.2)] hover:shadow-[0_12px_34px_-6px_rgba(20,184,166,0.3)]"
+          };
+        case "Not Qualified":
+          return {
+            cardBg: "bg-gradient-to-br from-rose-50/50 via-white/85 to-pink-50/35 dark:from-rose-950/30 dark:via-slate-900/85 dark:to-pink-950/20",
+            cardBorder: "border-rose-200/70 dark:border-rose-800/55 border-l-4 border-l-rose-300 shadow-[0_8px_24px_-6px_rgba(244,63,94,0.14)] hover:shadow-[0_12px_30px_-6px_rgba(244,63,94,0.22)]"
+          };
+        case "Skipped":
+          return {
+            cardBg: "bg-gradient-to-br from-slate-50/75 via-white/85 to-indigo-50/25 dark:from-slate-900/75 dark:via-slate-900/85 dark:to-slate-800/60",
+            cardBorder: "border-slate-200/75 dark:border-slate-700/60 border-l-4 border-l-slate-300 shadow-[0_6px_22px_-6px_rgba(100,116,139,0.12)] hover:shadow-[0_10px_28px_-6px_rgba(100,116,139,0.2)]"
+          };
+        default:
+          return {
+            cardBg: "bg-gradient-to-br from-amber-50/50 via-white/85 to-indigo-50/35 dark:from-amber-950/25 dark:via-slate-900/85 dark:to-indigo-950/25",
+            cardBorder: "border-amber-200/75 dark:border-amber-700/55 border-l-4 border-l-amber-300 shadow-[0_8px_28px_-6px_rgba(245,158,11,0.16)] hover:shadow-[0_14px_34px_-6px_rgba(99,102,241,0.24)]"
+          };
+      }
+    }
+
+    function renderDeadlinePill(rec) {
+      if (rec.status !== "Pending") {
+        const examDays = getDaysRemaining(rec.exam);
+        if (isSubmittedLike(rec.status) && examDays !== null && examDays >= 0) {
+          return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-200">EXAM IN ${examDays}D</span>`;
+        }
+        return "";
+      }
+
+      const days = getDaysRemaining(rec.deadline);
+      if (days === null) {
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">DATES SOON</span>`;
+      }
+      if (isDeadlineExpiredExact(rec) || days < 0) {
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-200">CLOSED</span>`;
+      }
+      if (days === 0) {
+        const exactEnd = parseDeadlineDateTime(rec.deadline, rec.deadlineTime);
+        const hrsLeft = exactEnd ? Math.max(1, Math.ceil((exactEnd.getTime() - Date.now()) / (1000 * 60 * 60))) : 1;
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-600 text-white animate-pulse">TODAY (${hrsLeft}H LEFT)</span>`;
+      }
+      if (days === 1) {
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-200">1 DAY LEFT</span>`;
+      }
+      if (days <= 7) {
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-200">${days} DAYS LEFT</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">${days} DAYS LEFT</span>`;
+    }
+
+    function toggleCardQuickMenu(event, id) {
+      if (event) event.stopPropagation();
+      const targetMenu = document.getElementById(`card-quick-menu-${id}`);
+      const isCurrentlyHidden = targetMenu ? targetMenu.classList.contains("hidden") : true;
+      closeAllCardQuickMenus();
+      if (targetMenu && isCurrentlyHidden) {
+        targetMenu.classList.remove("hidden");
+      }
+    }
+
+    function closeAllCardQuickMenus() {
+      document.querySelectorAll(".card-quick-menu").forEach(el => el.classList.add("hidden"));
+    }
+
+    function renderRecordCard(rec) {
+      const theme = getStatusTheme(rec.status);
+      const portalLabel = (rec.portal || "").toUpperCase();
+      const videoHref = rec.videoUrl && rec.videoUrl.trim().length > 0
+        ? rec.videoUrl.trim()
+        : `https://www.youtube.com/results?search_query=${encodeURIComponent(rec.title + " notification form fill up")}`;
+      const applyHref = rec.applyUrl && rec.applyUrl.trim().length > 0
+        ? rec.applyUrl.trim()
+        : rec.detailsUrl;
+      const topRightTimer = renderDeadlinePill(rec);
+
+      const quickStatusChoices = [
+        { val: "Pending", label: "Pending", dot: "bg-amber-500" },
+        { val: "Submitted", label: "Submitted", dot: "bg-emerald-500" },
+        { val: "Qualified", label: "Qualified", dot: "bg-teal-500" },
+        { val: "Not Qualified", label: "Not Qualified", dot: "bg-rose-500" },
+        { val: "Skipped", label: "Skipped", dot: "bg-slate-400" }
+      ];
+
+      return `
+        <article class="rounded-2xl border ${theme.cardBorder} ${theme.cardBg} glass-surface p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
+          <div>
+            <div class="flex items-center justify-between gap-1.5 mb-2 min-h-[22px]">
+              <div class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-tight bg-indigo-50/75 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50">${escapeHtml(rec.category)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-tight bg-sky-50/75 dark:bg-sky-950/45 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">${escapeHtml(rec.stream)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-tight bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200/65 dark:border-slate-700/60">${escapeHtml(rec.selection)}</span>
+              </div>
+              <div class="shrink-0">
+                ${topRightTimer}
+              </div>
+            </div>
+
+            <div class="mb-2.5">
+              <h3 class="w-full text-[14.5px] font-extrabold text-slate-800 dark:text-slate-50 leading-snug tracking-tight">
+                ${escapeHtml(rec.title)}
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px] bg-white/75 dark:bg-slate-900/60 rounded-xl p-2.5 border border-indigo-100/60 dark:border-slate-800/70 shadow-2xs mb-2.5">
+              <div>
+                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">VACANCY • FEES</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 text-[10.5px] font-extrabold tracking-tight">${escapeHtml(rec.vacancy && rec.vacancy !== "-" ? `${rec.vacancy} Posts` : "N/A")}</span>
+                  <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300">${escapeHtml(rec.fees || "-")}</span>
+                </div>
+              </div>
+              <div>
+                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">DEADLINE</span>
+                <span class="font-extrabold text-slate-700 dark:text-slate-100">${escapeHtml(formatDeadlineWithTime(rec))}</span>
+              </div>
+              <div>
+                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">EXAM DATE</span>
+                <span class="font-extrabold text-slate-700 dark:text-slate-100">${escapeHtml(rec.exam || "SOON")}</span>
+              </div>
+              <div>
+                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">RESULT DATE</span>
+                <span class="font-extrabold ${hasResultReleased(rec) ? "text-purple-600 dark:text-purple-300" : "text-slate-700 dark:text-slate-100"}">${escapeHtml(rec.resultDate || "SOON")}</span>
+              </div>
+            </div>
+
+            ${getUnifiedUpdateMessageBox(rec)}
+          </div>
+
+          <div class="pt-2.5 border-t border-indigo-100/50 dark:border-slate-800/60">
+            <div class="flex items-center gap-1.5">
+              <div class="grid grid-cols-3 gap-1.5 flex-1 min-w-0">
+                <a href="${escapeHtml(videoHref)}" target="_blank" rel="noopener noreferrer" title="Watch Verified YouTube Form-Fill & Notification Guide" class="py-1.5 px-2 rounded-xl bg-rose-50/55 hover:bg-rose-100/65 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/55 dark:border-rose-800/45 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate">
+                  <span class="text-rose-400 text-[9px]">▶</span>
+                  <span class="truncate">VIDEO</span>
+                </a>
+                <a href="${escapeHtml(rec.detailsUrl)}" target="_blank" rel="noopener noreferrer" title="Detailed Notification on ${escapeHtml(portalLabel)}" class="py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate">
+                  <span class="truncate">${escapeHtml(portalLabel)}</span>
+                  <span class="opacity-70 shrink-0">↗</span>
+                </a>
+                <a href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer" title="Official Online Application Portal" class="py-1.5 px-2 rounded-xl bg-gradient-to-r from-indigo-50/90 via-violet-50/85 to-purple-50/80 hover:from-indigo-100/90 hover:via-violet-100/85 hover:to-purple-100/80 dark:from-indigo-950/55 dark:via-violet-950/50 dark:to-purple-950/45 dark:hover:from-indigo-900/65 dark:hover:to-violet-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-700/65 text-[10px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate shadow-[0_3px_12px_-3px_rgba(99,102,241,0.22)] hover:shadow-[0_5px_16px_-3px_rgba(99,102,241,0.32)]">
+                  <span class="truncate">APPLY</span>
+                  <span class="text-indigo-400 dark:text-indigo-300 shrink-0">↗</span>
+                </a>
+              </div>
+
+              <div class="relative shrink-0" onclick="event.stopPropagation()">
+                <button
+                  type="button"
+                  onclick="toggleCardQuickMenu(event, '${rec.id}')"
+                  title="Quick Status & Edit (${escapeHtml(rec.status)})"
+                  aria-label="Quick actions for ${escapeHtml(rec.title)}"
+                  class="w-7 h-7 rounded-xl bg-white/80 hover:bg-indigo-50/70 dark:bg-slate-800/80 dark:hover:bg-slate-700 border border-indigo-100/80 dark:border-slate-700 text-slate-400 hover:text-indigo-500 dark:text-slate-300 flex items-center justify-center transition shadow-2xs"
+                >
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                    <circle cx="10" cy="4" r="1.6"></circle>
+                    <circle cx="10" cy="10" r="1.6"></circle>
+                    <circle cx="10" cy="16" r="1.6"></circle>
+                  </svg>
+                </button>
+
+                <div
+                  id="card-quick-menu-${rec.id}"
+                  class="card-quick-menu hidden absolute right-0 bottom-9 z-40 w-44 rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 shadow-[0_14px_34px_-8px_rgba(99,102,241,0.28)] p-1.5 space-y-0.5"
+                >
+                  <div class="px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-indigo-100/60 dark:border-slate-800">
+                    QUICK STATUS
+                  </div>
+                  ${quickStatusChoices.map(opt => {
+                    const active = rec.status === opt.val;
+                    return `
+                      <button
+                        type="button"
+                        onclick="changeRecordStatus('${rec.id}', '${opt.val}'); closeAllCardQuickMenus();"
+                        class="w-full px-2 py-1.5 rounded-xl text-left text-[10px] font-extrabold uppercase flex items-center justify-between transition ${
+                          active
+                            ? "bg-indigo-50/90 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300"
+                            : "text-slate-600 dark:text-slate-200 hover:bg-indigo-50/50 dark:hover:bg-slate-800"
+                        }"
+                      >
+                        <span class="flex items-center gap-1.5">
+                          <span class="w-1.5 h-1.5 rounded-full ${opt.dot}"></span>
+                          ${opt.label}
+                        </span>
+                        ${active ? `<span>✓</span>` : ""}
+                      </button>
+                    `;
+                  }).join("")}
+                  <div class="pt-1 mt-1 border-t border-indigo-100/60 dark:border-slate-800">
+                    <button
+                      type="button"
+                      onclick="closeAllCardQuickMenus(); openEditModal('${rec.id}');"
+                      class="w-full px-2 py-1.5 rounded-xl text-left text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 flex items-center justify-between transition"
+                    >
+                      <span>✎ EDIT ENTRY</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDiaryTable(list) {
+      const rows = list.map((rec, idx) => {
+        const theme = getStatusTheme(rec.status);
+        const portalLabel = (rec.portal || "").toUpperCase();
+        const applyHref = rec.applyUrl && rec.applyUrl.trim().length > 0 ? rec.applyUrl.trim() : rec.detailsUrl;
+        const videoHref = rec.videoUrl && rec.videoUrl.trim().length > 0
+          ? rec.videoUrl.trim()
+          : `https://www.youtube.com/results?search_query=${encodeURIComponent(rec.title + " notification form fill up")}`;
+        return `
+          <tr class="border-b border-slate-200 dark:border-slate-800 ${theme.cardBg}">
+            <td class="px-3 py-2.5 text-xs font-bold text-slate-500">${idx + 1}</td>
+            <td class="px-3 py-2.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(rec.title)}</span>
+                ${renderDeadlinePill(rec)}
+              </div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(rec.remarks || "")}</div>
+            </td>
+            <td class="px-3 py-2.5 text-xs font-bold uppercase whitespace-nowrap">${escapeHtml(rec.month)}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 text-[10.5px] font-extrabold">${escapeHtml(rec.vacancy && rec.vacancy !== "-" ? `${rec.vacancy} Posts` : "N/A")}</span>
+                <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300">${escapeHtml(rec.fees || "-")}</span>
+              </div>
+            </td>
+            <td class="px-3 py-2.5 text-xs font-extrabold whitespace-nowrap">${escapeHtml(formatDeadlineWithTime(rec))}</td>
+            <td class="px-3 py-2.5 text-xs font-bold whitespace-nowrap">${escapeHtml(rec.exam || "SOON")}</td>
+            <td class="px-3 py-2.5 text-xs font-extrabold whitespace-nowrap ${hasResultReleased(rec) ? "text-purple-700 dark:text-purple-300" : "text-slate-700 dark:text-slate-200"}">${escapeHtml(rec.resultDate || "SOON")}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <select
+                aria-label="Change status for ${escapeHtml(rec.title)}"
+                onchange="changeRecordStatus('${rec.id}', this.value)"
+                class="px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase bg-white/95 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="Pending" ${rec.status === "Pending" ? "selected" : ""}>PENDING</option>
+                <option value="Submitted" ${rec.status === "Submitted" ? "selected" : ""}>SUBMITTED</option>
+                <option value="Qualified" ${rec.status === "Qualified" ? "selected" : ""}>QUALIFIED</option>
+                <option value="Not Qualified" ${rec.status === "Not Qualified" ? "selected" : ""}>NOT QUALIFIED</option>
+                <option value="Skipped" ${rec.status === "Skipped" ? "selected" : ""}>SKIPPED</option>
+              </select>
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <a href="${escapeHtml(videoHref)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold uppercase">
+                  ▶ VIDEO
+                </a>
+                <a href="${escapeHtml(rec.detailsUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold uppercase">
+                  ${escapeHtml(portalLabel)} ↗
+                </a>
+                <a href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-gradient-to-r from-indigo-50 to-violet-50 hover:from-indigo-100 hover:to-violet-100 dark:from-indigo-950/60 dark:to-violet-950/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-700/60 text-[10px] font-extrabold uppercase shadow-2xs">
+                  APPLY ↗
+                </a>
+                <button type="button" onclick="openEditModal('${rec.id}')" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[10px] font-extrabold uppercase text-slate-700 dark:text-slate-200">
+                  EDIT
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-2xs">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <th class="px-3 py-2.5">#</th>
+                <th class="px-3 py-2.5">APPLICATION / EXAM</th>
+                <th class="px-3 py-2.5">MONTH</th>
+                <th class="px-3 py-2.5">VACANCY • FEES</th>
+                <th class="px-3 py-2.5">DEADLINE</th>
+                <th class="px-3 py-2.5">EXAM DATE</th>
+                <th class="px-3 py-2.5">RESULT DATE</th>
+                <th class="px-3 py-2.5">STATUS</th>
+                <th class="px-3 py-2.5">OFFICIAL LINK</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderApp() {
+      updateKpiCounts();
+      updateFilterActiveIndicators();
+      const filtered = getFilteredRecords();
+      const counter = document.getElementById("visible-counter");
+      if (counter) counter.textContent = `${filtered.length} ITEMS`;
+
+      const output = document.getElementById("records-output");
+      if (!output) return;
+
+      if (filtered.length === 0) {
+        output.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <p class="text-sm font-extrabold uppercase text-slate-700 dark:text-slate-200">NO MATCHING APPLICATIONS FOUND</p>
+            <button type="button" onclick="resetAllFilters()" class="mt-3 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold uppercase">RESET ALL FILTERS</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentLayout === "cards") {
+        output.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">${filtered.map(renderRecordCard).join("")}</div>`;
+      } else {
+        output.innerHTML = renderDiaryTable(filtered);
+      }
+    }
+
+    function changeRecordStatus(id, newStatus) {
+      const idx = records.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      records[idx].status = newStatus;
+      persistData();
+      renderApp();
+      showToast(`Status updated to ${newStatus.toUpperCase()}`);
+    }
+
+    function getRealtimeStateFingerprint() {
+      const todayKey = getLiveTodayDate().getTime();
+      const nowHour = new Date().getHours();
+      const statusSignature = records.map(r => `${r.id}:${r.status}:${r.deadline}:${r.deadlineTime}`).join("|");
+      return `${todayKey}::${nowHour}::${statusSignature}`;
+    }
+
+    function startSilentRealtimeSync() {
+      if (silentSyncTimerId) clearInterval(silentSyncTimerId);
+      if (cloudPollTimerId) clearInterval(cloudPollTimerId);
+      let lastFingerprint = getRealtimeStateFingerprint();
+
+      silentSyncTimerId = setInterval(() => {
+        const expiredChanged = autoExpireClosedPendingRecords();
+        const currentFingerprint = getRealtimeStateFingerprint();
+        if (expiredChanged || currentFingerprint !== lastFingerprint) {
+          lastFingerprint = currentFingerprint;
+          renderMonthPills();
+          renderApp();
+        }
+      }, 1000);
+
+      cloudPollTimerId = setInterval(() => {
+        if (!document.hidden) {
+          fetchLiveCloudFeedSilently(false);
+        }
+      }, 5 * 60 * 1000);
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "rd_pro_records_v12_exam_result_dates") {
+          loadInitialData();
+          lastFingerprint = getRealtimeStateFingerprint();
+          renderMonthPills();
+          renderApp();
+        } else if (e.key === "rd_pro_theme_v6") {
+          if (e.newValue === "dark") {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        }
+      });
+
+      window.addEventListener("online", () => {
+        fetchLiveCloudFeedSilently(false);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          const expiredChanged = autoExpireClosedPendingRecords();
+          const currentFingerprint = getRealtimeStateFingerprint();
+          if (expiredChanged || currentFingerprint !== lastFingerprint) {
+            lastFingerprint = currentFingerprint;
+            renderMonthPills();
+            renderApp();
+          }
+          fetchLiveCloudFeedSilently(false);
+        }
+      });
+    }
+
+    function openRemindersDrawer() {
+      const listEl = document.getElementById("reminders-list");
+      const urgent = sortRecordsSmart(
+        records.filter(r => r.status === "Pending" && getDaysRemaining(r.deadline) !== null && getDaysRemaining(r.deadline) >= 0)
+      );
+
+      if (listEl) {
+        listEl.innerHTML = urgent.length
+          ? urgent.map(r => {
+              const days = getDaysRemaining(r.deadline);
+              return `
+                <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">${days === 0 ? "CLOSES TODAY" : `${days} DAYS LEFT`}</span>
+                    <span class="text-[11px] font-bold text-slate-500">${escapeHtml(r.deadline)}</span>
+                  </div>
+                  <div class="text-xs font-extrabold text-slate-900 dark:text-white mb-2">${escapeHtml(r.title)}</div>
+                  <a href="${escapeHtml(r.detailsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-1 rounded bg-indigo-600 text-white text-[11px] font-bold uppercase">OPEN APPLICATION ↗</a>
+                </div>
+              `;
+            }).join("")
+          : `<p class="text-xs text-slate-500">No upcoming pending deadlines.</p>`;
+      }
+
+      document.getElementById("reminders-drawer").classList.remove("hidden");
+    }
+
+    function closeRemindersDrawer() {
+      document.getElementById("reminders-drawer").classList.add("hidden");
+    }
+
+    function enableBrowserNotifications() {
+      if (!("Notification" in window)) {
+        showToast("Browser notifications not supported in this preview frame.");
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          new Notification("RECRUITMENT DIARY PRO", {
+            body: "Deadline alerts activated for Made Easy, Testbook, Sarkari Network, Adda247 & Sarkari Result."
+          });
+          showToast("Push notifications enabled!");
+        } else {
+          showToast("Notification permission dismissed.");
+        }
+      });
+    }
+
+    function openAddModal() {
+      document.getElementById("modal-title").textContent = "ADD RECRUITMENT / EXAM ENTRY";
+      document.getElementById("edit-record-id").value = "";
+      document.getElementById("entry-form").reset();
+      document.getElementById("entry-modal").classList.remove("hidden");
+    }
+
+    function openEditModal(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      document.getElementById("modal-title").textContent = "EDIT ENTRY";
+      document.getElementById("edit-record-id").value = rec.id;
+      document.getElementById("f-title").value = rec.title;
+      document.getElementById("f-month").value = rec.month;
+      document.getElementById("f-category").value = rec.category;
+      document.getElementById("f-stream").value = rec.stream;
+      document.getElementById("f-start").value = rec.start || "";
+      document.getElementById("f-deadline").value = rec.deadlineTime && rec.deadlineTime !== "TBA" && rec.deadlineTime !== "SOON" ? `${rec.deadline} (${rec.deadlineTime})` : (rec.deadline || "");
+      document.getElementById("f-exam").value = rec.exam || "";
+      document.getElementById("f-resultDate").value = rec.resultDate || "";
+      document.getElementById("f-vacancy").value = rec.vacancy || "";
+      document.getElementById("f-fees").value = rec.fees || "";
+      document.getElementById("f-selection").value = rec.selection || "VIA CBT";
+      document.getElementById("f-portal").value = rec.portal || "SARKARI NETWORK";
+      document.getElementById("f-status").value = rec.status || "Pending";
+      document.getElementById("f-detailsUrl").value = rec.detailsUrl || "";
+      document.getElementById("f-applyUrl").value = rec.applyUrl || rec.detailsUrl || "";
+      document.getElementById("f-videoUrl").value = rec.videoUrl || "";
+      document.getElementById("f-remarks").value = rec.remarks || "";
+      document.getElementById("entry-modal").classList.remove("hidden");
+    }
+
+    function closeAddModal() {
+      document.getElementById("entry-modal").classList.add("hidden");
+    }
+
+    function saveEntryForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-record-id").value;
+      const now = new Date();
+      const todayFormatted = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+      const rawDeadline = document.getElementById("f-deadline").value.trim() || "SOON";
+      const timeMatch = rawDeadline.match(/(\d{1,2}:\d{2}\s*(?:AM|PM))/i);
+      const cleanDate = rawDeadline.split("(")[0].trim() || "SOON";
+      const extractedTime = timeMatch ? timeMatch[1].toUpperCase() : (cleanDate === "TBA" || cleanDate === "SOON" ? "SOON" : "11:59 PM");
+
+      const entryObj = {
+        id: editId || "custom-" + Date.now(),
+        userEdited: true,
+        title: document.getElementById("f-title").value.trim(),
+        month: document.getElementById("f-month").value,
+        category: document.getElementById("f-category").value,
+        stream: document.getElementById("f-stream").value,
+        start: document.getElementById("f-start").value.trim() || todayFormatted,
+        deadline: cleanDate,
+        deadlineTime: extractedTime,
+        exam: document.getElementById("f-exam").value.trim() || "SOON",
+        resultDate: document.getElementById("f-resultDate").value.trim() || "SOON",
+        vacancy: document.getElementById("f-vacancy").value.trim() || "-",
+        fees: document.getElementById("f-fees").value.trim() || "SOON",
+        selection: document.getElementById("f-selection").value,
+        portal: document.getElementById("f-portal").value,
+        status: document.getElementById("f-status").value,
+        detailsUrl: document.getElementById("f-detailsUrl").value.trim(),
+        applyUrl: document.getElementById("f-applyUrl").value.trim(),
+        videoUrl: document.getElementById("f-videoUrl").value.trim(),
+        remarks: document.getElementById("f-remarks").value.trim()
+      };
+
+      if (editId) {
+        const idx = records.findIndex(r => r.id === editId);
+        if (idx !== -1) records[idx] = { ...records[idx], ...entryObj };
+        showToast("Entry updated & protected.");
+      } else {
+        records.unshift(entryObj);
+        showToast("New recruitment entry added.");
+      }
+
+      autoExpireClosedPendingRecords();
+      persistData();
+      renderMonthPills();
+      renderApp();
+      closeAddModal();
+    }
+
+    function exportBackupJson() {
+      try {
+        const payload = JSON.stringify(records, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const stamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `recruitment-diary-backup-${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON downloaded.");
+      } catch (e) {
+        showToast("Unable to export backup.");
+      }
+    }
+
+    function importBackupJson(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            showToast("Invalid backup file.");
+            return;
+          }
+          records = parsed.map(item => ({ ...item, userEdited: true }));
+          autoExpireClosedPendingRecords();
+          persistData();
+          renderMonthPills();
+          renderApp();
+          showToast(`Restored ${records.length} records from backup.`);
+        } catch (err) {
+          showToast("Failed to parse JSON backup.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const drawer = document.getElementById("reminders-drawer");
+          const modal = document.getElementById("entry-modal");
+          const logoPopup = document.getElementById("logo-portal-popup");
+          if (drawer && !drawer.classList.contains("hidden")) closeRemindersDrawer();
+          if (modal && !modal.classList.contains("hidden")) closeAddModal();
+          if (logoPopup && !logoPopup.classList.contains("hidden")) closeLogoPortalPopup();
+          closeAllCardQuickMenus();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const popup = document.getElementById("logo-portal-popup");
+        const logoBtn = document.getElementById("logo-portal-btn");
+        if (popup && !popup.classList.contains("hidden") && !popup.contains(e.target) && (!logoBtn || !logoBtn.contains(e.target))) {
+          closeLogoPortalPopup();
+        }
+        closeAllCardQuickMenus();
+      });
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem("rd_pro_theme_v6", isDark ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    function init() {
+      setupDesktopPwaSupport();
+      setupKeyboardShortcuts();
+
+      try {
+        const savedTheme = localStorage.getItem("rd_pro_theme_v6");
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+
+      loadInitialData();
+      loadPortalSources();
+      renderMonthPills();
+      startSilentRealtimeSync();
+      fetchLiveCloudFeedSilently(false);
+      navigateTo("dashboard");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>

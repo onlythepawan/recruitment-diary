@@ -24,56 +24,52 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #f4f7fc;
+      background-color: #f8fafc;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(165, 180, 252, 0.34) 0%, transparent 46%),
-        radial-gradient(circle at 88% 12%, rgba(153, 246, 228, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 50% 52%, rgba(221, 214, 254, 0.24) 0%, transparent 56%),
-        radial-gradient(circle at 84% 90%, rgba(186, 230, 253, 0.30) 0%, transparent 48%);
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(79, 70, 229, 0.08) 0%, transparent 65%),
+        radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.04) 0%, transparent 45%);
       background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
     }
     .dark body,
     html.dark body {
-      background-color: #070b19;
+      background-color: #090d16;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.22) 0%, transparent 48%),
-        radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 50% 55%, rgba(139, 92, 246, 0.15) 0%, transparent 56%),
-        radial-gradient(circle at 85% 92%, rgba(56, 189, 248, 0.16) 0%, transparent 48%);
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.14) 0%, transparent 65%),
+        radial-gradient(circle at 90% 10%, rgba(20, 184, 166, 0.06) 0%, transparent 45%);
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     }
     .glass-surface {
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
     }
     .soft-glow-card {
       box-shadow:
-        0 10px 30px -10px rgba(99, 102, 241, 0.14),
-        0 4px 16px -4px rgba(148, 163, 184, 0.10),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+        0 1px 2px 0 rgba(15, 23, 42, 0.04),
+        0 6px 18px -8px rgba(15, 23, 42, 0.08);
     }
     .dark .soft-glow-card {
       box-shadow:
-        0 12px 32px -10px rgba(79, 70, 229, 0.24),
-        0 4px 16px -4px rgba(2, 6, 23, 0.55),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        0 1px 3px 0 rgba(0, 0, 0, 0.35),
+        0 10px 26px -10px rgba(2, 6, 23, 0.65);
     }
     .soft-glow-card:hover {
       box-shadow:
-        0 16px 38px -10px rgba(99, 102, 241, 0.24),
-        0 6px 20px -4px rgba(45, 212, 191, 0.14),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+        0 4px 10px -2px rgba(15, 23, 42, 0.06),
+        0 14px 30px -10px rgba(79, 70, 229, 0.14);
     }
     .dark .soft-glow-card:hover {
       box-shadow:
-        0 18px 42px -10px rgba(99, 102, 241, 0.34),
-        0 6px 22px -4px rgba(20, 184, 166, 0.18),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        0 6px 16px -2px rgba(0, 0, 0, 0.45),
+        0 16px 34px -10px rgba(79, 70, 229, 0.22);
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -86,17 +82,17 @@
       position: fixed;
       z-index: 99999;
       pointer-events: none;
-      background-color: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 9999px;
-      padding: 4px 11px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.25;
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
       white-space: nowrap;
-      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.25);
       opacity: 0;
       transform: translateY(3px) scale(0.97);
       transition: opacity 0.14s ease, transform 0.14s ease;
@@ -107,112 +103,119 @@
     }
   </style>
 </head>
-<body class="bg-[#F4F7FC] text-slate-800 dark:bg-[#070B19] dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
+<body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#090D16] dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
 
   <!-- ==================== STICKY ROOM 1: PRIMARY TOP BAR ==================== -->
-  <header class="sticky top-0 z-40 min-h-14 bg-white/75 dark:bg-slate-900/75 glass-surface border-b border-indigo-100/80 dark:border-indigo-500/20 shadow-[0_6px_30px_-8px_rgba(99,102,241,0.16)] flex items-center py-1.5">
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
-      <div class="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0 relative">
-        <button type="button" id="logo-portal-btn" onclick="toggleLogoPortalPopup(event)" data-tip="Command Hub" aria-label="Recruitment Diary Command Hub" class="shrink-0 flex items-center rounded-xl hover:scale-[1.02] active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-indigo-400 relative">
-          <div class="relative shrink-0 shadow-[0_4px_14px_-2px_rgba(99,102,241,0.35)] rounded-xl">
+  <header class="sticky top-0 z-40 h-14 bg-white/85 dark:bg-slate-950/80 glass-surface border-b border-slate-200/80 dark:border-slate-800/80 flex items-center">
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-4">
+      <div class="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 relative">
+        <button type="button" id="logo-portal-btn" onclick="toggleLogoPortalPopup(event)" data-tip="Command Hub & Backup" aria-label="Recruitment Diary Command Hub" class="shrink-0 flex items-center gap-2.5 rounded-xl pr-1 sm:pr-2 py-0.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 active:scale-[0.98] transition focus:outline-none focus:ring-2 focus:ring-indigo-500/50 relative">
+          <div class="relative shrink-0 shadow-xs rounded-xl">
             <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Recruitment Diary">
               <rect width="40" height="40" rx="10" fill="url(#rd_logo_grad)"/>
               <rect x="10" y="9" width="16" height="22" rx="3" fill="white" fill-opacity="0.96"/>
-              <path d="M14 15H22M14 19.5H20M14 24H18" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="27.5" cy="26.5" r="6.5" fill="#10B981" stroke="#312E81" stroke-width="2"/>
+              <path d="M14 15H22M14 19.5H20M14 24H18" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="27.5" cy="26.5" r="6.5" fill="#10B981" stroke="#1E1B4B" stroke-width="2"/>
               <path d="M24.8 26.5L26.6 28.3L30.3 24.7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <defs>
                 <linearGradient id="rd_logo_grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#6366F1"/>
-                  <stop offset="1" stop-color="#312E81"/>
+                  <stop stop-color="#4F46E5"/>
+                  <stop offset="1" stop-color="#1E1B4B"/>
                 </linearGradient>
               </defs>
             </svg>
-            <span id="logo-active-filter-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900"></span>
+            <span id="logo-active-filter-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-950"></span>
+          </div>
+          <div class="hidden sm:flex flex-col text-left leading-none">
+            <span class="font-display text-[13.5px] font-bold tracking-tight text-slate-900 dark:text-white">Recruitment Diary</span>
+            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>Verified Hub</span>
+            </span>
           </div>
         </button>
 
         <!-- ALL-IN-ONE NESTED POPOVER HUB -->
-        <div id="logo-portal-popup" onclick="event.stopPropagation()" class="hidden absolute left-0 top-11 z-50 w-max min-w-[235px] max-w-[92vw] rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 shadow-[0_22px_50px_-10px_rgba(15,23,42,0.28)] p-2.5 space-y-1.5">
-          <div class="flex items-center justify-between gap-3 px-1 pb-1.5 border-b border-indigo-100 dark:border-slate-800 whitespace-nowrap">
-            <div class="flex items-center gap-1.5">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">SMART COMMAND HUB</span>
+        <div id="logo-portal-popup" onclick="event.stopPropagation()" class="hidden absolute left-0 top-12 z-50 w-[265px] max-w-[92vw] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.22)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-3 px-1 pb-2 border-b border-slate-100 dark:border-slate-800 whitespace-nowrap">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="font-display text-[11px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">Command Hub</span>
             </div>
-            <button type="button" onclick="closeLogoPortalPopup()" data-tip="Close" aria-label="Close" class="px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[10px] font-extrabold text-slate-600 dark:text-slate-300">✕</button>
+            <button type="button" onclick="closeLogoPortalPopup()" data-tip="Close" aria-label="Close" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-500 dark:text-slate-300 flex items-center justify-center transition">✕</button>
           </div>
 
           <!-- ADD NEW RECRUITMENT -->
-          <button type="button" onclick="closeLogoPortalPopup(); openAddModal();" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-[11px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-[0_4px_14px_-2px_rgba(99,102,241,0.4)] transition whitespace-nowrap">
+          <button type="button" onclick="closeLogoPortalPopup(); openAddModal();" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold tracking-wide flex items-center justify-center gap-1.5 shadow-xs transition whitespace-nowrap">
             <span>＋</span>
-            <span>ADD NEW RECRUITMENT</span>
+            <span>Add New Recruitment</span>
           </button>
 
           <!-- SECTION 1: PORTAL SOURCES -->
-          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-            <button type="button" onclick="toggleHubSection('hub-sec-portals')" class="w-full px-2.5 py-2 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition whitespace-nowrap">
-              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span class="text-indigo-500 dark:text-indigo-400">🌐</span> PORTAL SOURCES
+          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 overflow-hidden">
+            <button type="button" onclick="toggleHubSection('hub-sec-portals')" class="w-full px-3 py-2 flex items-center justify-between gap-3 text-left hover:bg-slate-100/80 dark:hover:bg-slate-800 transition whitespace-nowrap">
+              <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Portal Sources
               </span>
-              <span id="chev-hub-sec-portals" class="text-xs font-extrabold text-slate-500 transition-transform">▸</span>
+              <span id="chev-hub-sec-portals" class="text-xs font-bold text-slate-400 transition-transform">▸</span>
             </button>
-            <div id="hub-sec-portals" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-sec-portals" class="hidden px-2.5 pb-2.5 pt-2 bg-white dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
               <div id="logo-popup-portals-list" class="max-h-40 overflow-y-auto space-y-1"></div>
-              <button type="button" onclick="togglePopupAddForm()" class="w-full py-1.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 text-[10px] font-extrabold uppercase text-indigo-700 dark:text-indigo-300 flex items-center justify-center gap-1 transition whitespace-nowrap">
-                <span>＋</span> ADD CUSTOM WEBSITE
+              <button type="button" onclick="togglePopupAddForm()" class="w-full py-1.5 px-2.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 border border-indigo-200/80 dark:border-indigo-800 text-[10.5px] font-semibold text-indigo-700 dark:text-indigo-300 flex items-center justify-center gap-1 transition whitespace-nowrap">
+                <span>＋</span> Add Custom Website
               </button>
               <div id="logo-popup-add-form" class="hidden pt-1 space-y-1.5">
-                <input id="custom-portal-name" type="text" placeholder="Website Name (e.g. ISRO Careers)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-                <input id="custom-portal-url" type="url" placeholder="https://www.isro.gov.in/Careers.html" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-                <button type="button" onclick="addCustomPortalSource()" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-[10.5px] font-extrabold uppercase tracking-wide shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)] transition">SAVE WEBSITE</button>
+                <input id="custom-portal-name" type="text" placeholder="Website Name (e.g. ISRO Careers)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                <input id="custom-portal-url" type="url" placeholder="https://www.isro.gov.in/Careers.html" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                <button type="button" onclick="addCustomPortalSource()" class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10.5px] font-semibold transition">Save Website</button>
               </div>
             </div>
           </div>
 
           <!-- SECTION 2: BACKUP & RESTORE -->
-          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-            <button type="button" onclick="toggleHubSection('hub-sec-backup')" class="w-full px-2.5 py-2 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition whitespace-nowrap">
-              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span class="text-emerald-500 dark:text-emerald-400">💾</span> BACKUP & RESTORE
+          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 overflow-hidden">
+            <button type="button" onclick="toggleHubSection('hub-sec-backup')" class="w-full px-3 py-2 flex items-center justify-between gap-3 text-left hover:bg-slate-100/80 dark:hover:bg-slate-800 transition whitespace-nowrap">
+              <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Backup & Storage
               </span>
-              <span id="chev-hub-sec-backup" class="text-xs font-extrabold text-slate-500 transition-transform">▸</span>
+              <span id="chev-hub-sec-backup" class="text-xs font-bold text-slate-400 transition-transform">▸</span>
             </button>
-            <div id="hub-sec-backup" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-sec-backup" class="hidden px-2.5 pb-2.5 pt-2 bg-white dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
               <!-- 500 MB STORAGE CAPACITY & REMAINING SPACE INDICATOR -->
-              <div class="p-2 rounded-xl bg-indigo-50/75 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/60 space-y-1.5">
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
                 <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 flex items-center gap-1">
-                    <span>🗄️</span> STORAGE (500 MB CAP)
+                  <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Storage (500 MB Cap)
                   </span>
-                  <span id="hub-storage-used-text" class="text-[9px] font-extrabold tabular-nums text-indigo-700 dark:text-indigo-200">0.00 MB used</span>
+                  <span id="hub-storage-used-text" class="text-[10px] font-bold tabular-nums text-indigo-600 dark:text-indigo-300">0.00 MB used</span>
                 </div>
-                <div class="w-full h-2 rounded-full bg-slate-200/90 dark:bg-slate-800 overflow-hidden">
-                  <div id="hub-storage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-indigo-500 transition-all duration-300" style="width: 1%;"></div>
+                <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div id="hub-storage-progress-bar" class="h-full rounded-full bg-indigo-600 transition-all duration-300" style="width: 1%;"></div>
                 </div>
-                <div class="flex items-center justify-between gap-1.5 text-[8.5px] font-bold">
-                  <span id="hub-storage-remaining-text" class="text-emerald-700 dark:text-emerald-300 tabular-nums">500.00 MB left</span>
+                <div class="flex items-center justify-between gap-1.5 text-[9.5px] font-medium">
+                  <span id="hub-storage-remaining-text" class="text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">500.00 MB left</span>
                   <span id="hub-storage-breakdown-text" class="text-slate-500 dark:text-slate-400 truncate">0C • 0T • 0N</span>
                 </div>
               </div>
 
               <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold uppercase text-slate-800 dark:text-slate-200 transition text-center whitespace-nowrap">
-                  EXPORT JSON
+                <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-700 dark:text-slate-200 transition text-center whitespace-nowrap">
+                  Export JSON
                 </button>
-                <label class="py-1.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold uppercase transition text-center cursor-pointer shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)] whitespace-nowrap">
-                  RESTORE JSON
+                <label class="py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold transition text-center cursor-pointer whitespace-nowrap">
+                  Restore JSON
                   <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
                 </label>
               </div>
 
               <!-- AUTOMATIC BACKUP CONTROL STRIP -->
-              <div class="p-2 rounded-xl bg-emerald-50/75 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+              <div class="p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
                 <div class="flex items-center justify-between gap-1.5">
                   <div class="min-w-0">
-                    <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
-                      <span>⚡</span> AUTO-BACKUP
+                    <div class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                      Auto-Backup
                     </div>
-                    <div id="hub-autobackup-status-text" class="text-[8.5px] font-bold text-slate-600 dark:text-slate-400 truncate">
+                    <div id="hub-autobackup-status-text" class="text-[9px] font-medium text-slate-600 dark:text-slate-400 truncate">
                       Active • Ready
                     </div>
                   </div>
@@ -220,7 +223,7 @@
                     type="button"
                     id="hub-autobackup-toggle-btn"
                     onclick="toggleAutoBackupSetting()"
-                    class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[9px] font-extrabold uppercase tracking-wide shadow-2xs transition shrink-0"
+                    class="px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[9.5px] font-bold uppercase tracking-wide transition shrink-0"
                   >
                     ON
                   </button>
@@ -229,34 +232,34 @@
                   <button
                     type="button"
                     onclick="runAutoBackupNow(true)"
-                    class="py-1 px-2 rounded-lg bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-emerald-200/80 dark:border-slate-700 text-[9px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300 transition text-center whitespace-nowrap"
+                    class="py-1 px-2 rounded-lg bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-emerald-200/80 dark:border-slate-700 text-[9.5px] font-semibold text-emerald-700 dark:text-emerald-300 transition text-center whitespace-nowrap"
                   >
-                    SAVE AUTO NOW
+                    Save Now
                   </button>
                   <button
                     type="button"
                     onclick="restoreFromAutoBackupVault()"
-                    class="py-1 px-2 rounded-lg bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-indigo-200/80 dark:border-slate-700 text-[9px] font-extrabold uppercase text-indigo-700 dark:text-indigo-300 transition text-center whitespace-nowrap"
+                    class="py-1 px-2 rounded-lg bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[9.5px] font-semibold text-indigo-700 dark:text-indigo-300 transition text-center whitespace-nowrap"
                   >
-                    LOAD AUTO VAULT
+                    Load Vault
                   </button>
                 </div>
               </div>
 
               <!-- TIME-VERSION CONTROL PANEL -->
-              <div class="pt-1.5 border-t border-indigo-100/80 dark:border-slate-800 space-y-1.5">
+              <div class="pt-1.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
                 <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                    <span>🕒</span> CHANGE VERSIONS
+                  <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Version History
                   </span>
-                  <span id="hub-version-pointer-label" class="px-1.5 py-0.2 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-[9px] font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums">v0/0</span>
+                  <span id="hub-version-pointer-label" class="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9px] font-bold text-slate-700 dark:text-slate-300 tabular-nums">v0/0</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" id="hub-version-prev-btn" onclick="stepTimeVersion(-1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[9.5px] font-extrabold uppercase text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center whitespace-nowrap">
-                    ◀ PREV
+                  <button type="button" id="hub-version-prev-btn" onclick="stepTimeVersion(-1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[9.5px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center whitespace-nowrap">
+                    ◀ Prev
                   </button>
-                  <button type="button" id="hub-version-next-btn" onclick="stepTimeVersion(1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[9.5px] font-extrabold uppercase text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center whitespace-nowrap">
-                    NEXT ▶
+                  <button type="button" id="hub-version-next-btn" onclick="stepTimeVersion(1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[9.5px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center whitespace-nowrap">
+                    Next ▶
                   </button>
                 </div>
                 <div id="hub-time-versions-list" class="max-h-36 overflow-y-auto space-y-1"></div>
@@ -265,34 +268,34 @@
           </div>
 
           <!-- SECTION 3: TRASH BIN (RECOVER / PERMANENT DELETE) -->
-          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-            <button type="button" onclick="toggleHubSection('hub-sec-trash')" class="w-full px-2.5 py-2 flex items-center justify-between gap-3 text-left hover:bg-rose-50/70 dark:hover:bg-slate-800 transition whitespace-nowrap">
-              <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span class="text-rose-500 dark:text-rose-400">🗑️</span>
-                <span>TRASH BIN</span>
-                <span id="hub-trash-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[9px] font-extrabold tabular-nums">0</span>
+          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 overflow-hidden">
+            <button type="button" onclick="toggleHubSection('hub-sec-trash')" class="w-full px-3 py-2 flex items-center justify-between gap-3 text-left hover:bg-rose-50/60 dark:hover:bg-slate-800 transition whitespace-nowrap">
+              <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span>Trash Bin</span>
+                <span id="hub-trash-count-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-bold tabular-nums">0</span>
               </span>
-              <span id="chev-hub-sec-trash" class="text-xs font-extrabold text-slate-500 transition-transform">▸</span>
+              <span id="chev-hub-sec-trash" class="text-xs font-bold text-slate-400 transition-transform">▸</span>
             </button>
-            <div id="hub-sec-trash" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-sec-trash" class="hidden px-2.5 pb-2.5 pt-2 bg-white dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
               <div id="hub-trash-list" class="max-h-44 overflow-y-auto space-y-1.5"></div>
-              <button type="button" id="hub-empty-trash-btn" onclick="emptyTrashPermanently()" class="hidden w-full py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 text-[9.5px] font-extrabold uppercase text-rose-700 dark:text-rose-300 transition text-center whitespace-nowrap">
-                EMPTY TRASH FOREVER
+              <button type="button" id="hub-empty-trash-btn" onclick="emptyTrashPermanently()" class="hidden w-full py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 text-[10px] font-semibold text-rose-700 dark:text-rose-300 transition text-center whitespace-nowrap">
+                Empty Trash Forever
               </button>
             </div>
           </div>
         </div>
 
-        <div class="relative flex-1 min-w-0">
-          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="relative flex-1 min-w-0 max-w-md ml-auto sm:ml-2">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
           </svg>
           <input
             id="global-search"
             type="text"
-            placeholder="Search exam, post, portal..."
+            placeholder="Search exams, posts, or portals..."
             oninput="syncSearchInputs(this.value)"
-            class="w-full pl-8 sm:pl-9 pr-2.5 py-1.5 text-xs rounded-xl bg-white/80 dark:bg-slate-800/80 border border-indigo-100/90 dark:border-slate-700/80 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 shadow-[0_2px_10px_-3px_rgba(99,102,241,0.12)] transition-all"
+            class="w-full h-9 pl-9 pr-3 text-xs font-medium rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/35 focus:border-indigo-400 transition-all"
           />
         </div>
       </div>
@@ -303,12 +306,12 @@
           onclick="openRemindersDrawer()"
           data-tip="Notifications"
           aria-label="Notifications"
-          class="relative p-2 rounded-xl bg-amber-50/85 hover:bg-amber-100/85 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-600 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 shadow-[0_4px_14px_-4px_rgba(245,158,11,0.3)] transition shrink-0 whitespace-nowrap"
+          class="relative w-9 h-9 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 shadow-2xs transition flex items-center justify-center shrink-0"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
           </svg>
-          <span id="reminder-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">0</span>
+          <span id="reminder-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-slate-950">0</span>
         </button>
 
         <button
@@ -316,7 +319,7 @@
           onclick="toggleTheme()"
           data-tip="Switch Theme"
           aria-label="Switch Theme"
-          class="p-2 rounded-xl bg-white/80 hover:bg-indigo-50/70 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-200 border border-indigo-100/80 dark:border-slate-700 shadow-2xs transition shrink-0"
+          class="w-9 h-9 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 shadow-2xs transition flex items-center justify-center shrink-0"
         >
           <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
@@ -332,48 +335,49 @@
             type="button"
             id="top-live-fetch-btn"
             onclick="toggleCalendarFetchDropdown(event)"
-            data-tip="Calendar Sync"
+            data-tip="Live Portal Sync"
             aria-label="Smart Calendar & Live Portal Sync"
-            class="relative p-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 dark:bg-emerald-950/70 dark:hover:bg-emerald-900/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-700/70 shadow-2xs transition flex items-center justify-center"
+            class="relative h-9 px-2.5 sm:px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 shadow-xs transition flex items-center justify-center gap-1.5 text-xs font-semibold"
           >
-            <svg id="top-fetch-spinner" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="top-fetch-spinner" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="18" rx="3"></rect>
               <path d="M16 2v4M8 2v4M3 10h18"></path>
               <path d="M9 15l2 2 4-4"></path>
             </svg>
-            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
+            <span class="hidden sm:inline">Sync</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 shrink-0"></span>
           </button>
 
           <!-- CALENDAR & LIVE FETCH DROPDOWN POPOVER -->
           <div
             id="calendar-fetch-dropdown"
             onclick="event.stopPropagation()"
-            class="hidden absolute right-0 top-11 z-50 w-[290px] sm:w-[310px] rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-emerald-200 dark:border-slate-700 shadow-[0_22px_50px_-10px_rgba(15,23,42,0.28)] p-2.5 space-y-2"
+            class="hidden absolute right-0 top-11 z-50 w-[290px] sm:w-[310px] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.25)] p-3 space-y-2.5"
           >
-            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
-              <div class="flex items-center gap-1.5 min-w-0">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 truncate">SMART CALENDAR SYNC</span>
+                <span class="font-display text-[11px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 truncate">Smart Calendar Sync</span>
               </div>
-              <button type="button" onclick="closeCalendarFetchDropdown()" data-tip="Close" aria-label="Close" class="px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[10px] font-extrabold text-slate-600 dark:text-slate-300 shrink-0">✕</button>
+              <button type="button" onclick="closeCalendarFetchDropdown()" data-tip="Close" aria-label="Close" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0">✕</button>
             </div>
 
             <!-- Live Calendar Date & Real-Time Clock -->
-            <div class="p-2 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase">
-                <span id="live-calendar-date" class="text-indigo-700 dark:text-indigo-300 truncate">📅 --/--/----</span>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[10.5px] font-semibold">
+                <span id="live-calendar-date" class="text-indigo-600 dark:text-indigo-300 truncate">--/--/----</span>
                 <span id="live-realtime-clock" class="font-mono text-slate-800 dark:text-slate-100 shrink-0">--:--:--</span>
               </div>
-              <div id="calendar-slots-grid" class="grid grid-cols-2 gap-1 text-[9.5px] font-bold"></div>
+              <div id="calendar-slots-grid" class="grid grid-cols-2 gap-1 text-[9.5px] font-semibold"></div>
             </div>
 
             <!-- Per-Portal Fetch Status List (Fetch / Stop / Pause Controls) -->
-            <div class="rounded-xl bg-slate-50/90 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/80 p-1.5 space-y-1">
-              <div class="flex items-center justify-between gap-2 text-[9px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">
-                <span class="truncate">PORTAL SYNC</span>
-                <span id="portal-health-summary" class="text-slate-600 dark:text-slate-300 shrink-0">READY</span>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 p-2 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[9.5px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">
+                <span class="truncate">Portal Sync</span>
+                <span id="portal-health-summary" class="text-slate-700 dark:text-slate-300 shrink-0">READY</span>
               </div>
-              <div id="portal-fetch-status-list" class="max-h-36 overflow-y-auto space-y-1 text-[9.5px] font-bold"></div>
+              <div id="portal-fetch-status-list" class="max-h-36 overflow-y-auto space-y-1 text-[9.5px] font-semibold"></div>
             </div>
 
             <div class="space-y-1.5">
@@ -381,28 +385,28 @@
                 type="button"
                 id="retry-failed-portals-btn"
                 onclick="retryFailedPortalsOnly()"
-                class="hidden w-full py-1.5 px-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wide shadow-[0_4px_14px_-3px_rgba(244,63,94,0.45)] flex items-center justify-center gap-1.5 transition"
+                class="hidden w-full py-1.5 px-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10.5px] font-semibold flex items-center justify-center gap-1.5 transition"
               >
                 <span>⚠</span>
-                <span id="retry-failed-portals-label" class="truncate">RETRY FAILED PORTALS</span>
+                <span id="retry-failed-portals-label" class="truncate">Retry Failed Portals</span>
               </button>
 
               <div class="grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   onclick="fetchAllPortalsDirectlyInBrowser(true)"
-                  class="py-1.5 px-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-[9.5px] font-extrabold uppercase tracking-wide shadow-[0_4px_14px_-3px_rgba(16,185,129,0.45)] flex items-center justify-center gap-1 transition whitespace-nowrap"
+                  class="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-semibold flex items-center justify-center gap-1 transition whitespace-nowrap"
                 >
                   <span>↻</span>
-                  <span>FETCH ALL</span>
+                  <span>Fetch All</span>
                 </button>
                 <button
                   type="button"
                   onclick="stopAllPortalFetches()"
-                  class="py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-1 transition whitespace-nowrap"
+                  class="py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[10.5px] font-semibold flex items-center justify-center gap-1 transition whitespace-nowrap"
                 >
                   <span>⏹</span>
-                  <span>STOP ALL</span>
+                  <span>Stop All</span>
                 </button>
               </div>
             </div>
@@ -413,50 +417,65 @@
   </header>
 
   <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3.5 space-y-3.5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-4">
 
-    <!-- COMPACT CENTERED 5-CARD LUMINOUS GLASS KPI STRIP -->
-    <section aria-label="Summary Metrics" class="grid grid-cols-5 gap-1.5 sm:gap-2">
-      <button type="button" onclick="resetAllFilters(); navigateTo('dashboard');" class="flex flex-col items-center justify-center text-center py-2 px-1 sm:px-2 rounded-2xl bg-white/85 dark:bg-slate-900/80 glass-surface border border-indigo-200/80 dark:border-indigo-500/30 hover:border-indigo-400/80 shadow-[0_8px_26px_-6px_rgba(99,102,241,0.22)] hover:shadow-[0_12px_32px_-6px_rgba(99,102,241,0.34)] active:scale-95 transition-all">
-        <div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-tight sm:tracking-wider text-indigo-600 dark:text-indigo-300 truncate max-w-full">TOTAL</div>
-        <div id="kpi-total" class="text-sm sm:text-lg font-extrabold tabular-nums text-slate-800 dark:text-white leading-tight mt-0.5">0</div>
+    <!-- CLEAN EXECUTIVE 5-CARD KPI STRIP -->
+    <section aria-label="Summary Metrics" class="grid grid-cols-5 gap-2 sm:gap-3">
+      <button type="button" onclick="resetAllFilters(); navigateTo('dashboard');" class="group flex flex-col items-start justify-between p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-2xs hover:shadow-sm active:scale-[0.98] transition-all text-left">
+        <div class="flex items-center gap-1.5 w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+          <span class="text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Total</span>
+        </div>
+        <div id="kpi-total" class="font-display text-base sm:text-xl font-bold tabular-nums text-slate-900 dark:text-white leading-tight mt-1">0</div>
       </button>
 
-      <button type="button" onclick="filterByStatusShortcut('Pending')" class="flex flex-col items-center justify-center text-center py-2 px-1 sm:px-2 rounded-2xl bg-gradient-to-br from-amber-50/85 via-white/90 to-orange-50/55 dark:from-amber-950/40 dark:via-slate-900/85 dark:to-amber-900/25 glass-surface border border-amber-200/80 dark:border-amber-500/30 hover:border-amber-400/80 shadow-[0_8px_26px_-6px_rgba(245,158,11,0.24)] hover:shadow-[0_12px_32px_-6px_rgba(245,158,11,0.34)] active:scale-95 transition-all">
-        <div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-tight sm:tracking-wider text-amber-600 dark:text-amber-300 truncate max-w-full">PENDING</div>
-        <div id="kpi-pending" class="text-sm sm:text-lg font-extrabold tabular-nums text-amber-700 dark:text-amber-200 leading-tight mt-0.5">0</div>
+      <button type="button" onclick="filterByStatusShortcut('Pending')" class="group flex flex-col items-start justify-between p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-700 shadow-2xs hover:shadow-sm active:scale-[0.98] transition-all text-left">
+        <div class="flex items-center gap-1.5 w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+          <span class="text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Pending</span>
+        </div>
+        <div id="kpi-pending" class="font-display text-base sm:text-xl font-bold tabular-nums text-amber-600 dark:text-amber-400 leading-tight mt-1">0</div>
       </button>
 
-      <button type="button" onclick="navigateTo('submitted')" class="flex flex-col items-center justify-center text-center py-2 px-1 sm:px-2 rounded-2xl bg-gradient-to-br from-emerald-50/85 via-white/90 to-teal-50/55 dark:from-emerald-950/40 dark:via-slate-900/85 dark:to-teal-950/25 glass-surface border border-emerald-200/80 dark:border-emerald-500/30 hover:border-emerald-400/80 shadow-[0_8px_26px_-6px_rgba(16,185,129,0.24)] hover:shadow-[0_12px_32px_-6px_rgba(16,185,129,0.34)] active:scale-95 transition-all">
-        <div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-tight sm:tracking-wider text-emerald-600 dark:text-emerald-300 truncate max-w-full">SUBMITTED</div>
-        <div id="kpi-submitted" class="text-sm sm:text-lg font-extrabold tabular-nums text-emerald-700 dark:text-emerald-200 leading-tight mt-0.5">0</div>
+      <button type="button" onclick="navigateTo('submitted')" class="group flex flex-col items-start justify-between p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 shadow-2xs hover:shadow-sm active:scale-[0.98] transition-all text-left">
+        <div class="flex items-center gap-1.5 w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <span class="text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Submitted</span>
+        </div>
+        <div id="kpi-submitted" class="font-display text-base sm:text-xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400 leading-tight mt-1">0</div>
       </button>
 
-      <button type="button" onclick="filterByStatusShortcut('Skipped')" class="flex flex-col items-center justify-center text-center py-2 px-1 sm:px-2 rounded-2xl bg-gradient-to-br from-slate-100/85 via-white/90 to-sky-50/50 dark:from-slate-800/70 dark:via-slate-900/85 dark:to-slate-800/55 glass-surface border border-sky-200/80 dark:border-sky-500/25 hover:border-sky-400/80 shadow-[0_8px_24px_-6px_rgba(56,189,248,0.2)] hover:shadow-[0_12px_30px_-6px_rgba(56,189,248,0.28)] active:scale-95 transition-all">
-        <div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-tight sm:tracking-wider text-slate-600 dark:text-slate-300 truncate max-w-full">SKIPPED</div>
-        <div id="kpi-skipped" class="text-sm sm:text-lg font-extrabold tabular-nums text-slate-700 dark:text-slate-200 leading-tight mt-0.5">0</div>
+      <button type="button" onclick="filterByStatusShortcut('Skipped')" class="group flex flex-col items-start justify-between p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 shadow-2xs hover:shadow-sm active:scale-[0.98] transition-all text-left">
+        <div class="flex items-center gap-1.5 w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+          <span class="text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Skipped</span>
+        </div>
+        <div id="kpi-skipped" class="font-display text-base sm:text-xl font-bold tabular-nums text-slate-700 dark:text-slate-300 leading-tight mt-1">0</div>
       </button>
 
-      <button type="button" onclick="navigateTo('results')" class="flex flex-col items-center justify-center text-center py-2 px-1 sm:px-2 rounded-2xl bg-gradient-to-br from-purple-50/85 via-white/90 to-violet-50/55 dark:from-purple-950/40 dark:via-slate-900/85 dark:to-violet-950/25 glass-surface border border-purple-200/80 dark:border-purple-500/30 hover:border-purple-400/80 shadow-[0_8px_26px_-6px_rgba(168,85,247,0.24)] hover:shadow-[0_12px_32px_-6px_rgba(168,85,247,0.34)] active:scale-95 transition-all">
-        <div class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-tight sm:tracking-wider text-purple-600 dark:text-purple-300 truncate max-w-full">RESULT</div>
-        <div id="kpi-results" class="text-sm sm:text-lg font-extrabold tabular-nums text-purple-700 dark:text-purple-200 leading-tight mt-0.5">0</div>
+      <button type="button" onclick="navigateTo('results')" class="group flex flex-col items-start justify-between p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-purple-300 dark:hover:border-purple-700 shadow-2xs hover:shadow-sm active:scale-[0.98] transition-all text-left">
+        <div class="flex items-center gap-1.5 w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0"></span>
+          <span class="text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Results</span>
+        </div>
+        <div id="kpi-results" class="font-display text-base sm:text-xl font-bold tabular-nums text-purple-600 dark:text-purple-400 leading-tight mt-1">0</div>
       </button>
     </section>
 
     <!-- SECTION HEADING BAR -->
-    <div class="sticky top-14 z-20 flex items-center justify-between gap-2 px-2.5 py-2 rounded-2xl bg-white/80 dark:bg-slate-900/80 glass-surface border border-indigo-100/80 dark:border-indigo-500/20 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.16)]">
+    <div class="sticky top-14 z-20 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 glass-surface border border-slate-200/90 dark:border-slate-800 shadow-2xs">
       <div class="flex-1 min-w-0">
-        <h2 id="section-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-800 dark:text-white leading-snug break-words">
+        <h2 id="section-title" class="font-display text-xs sm:text-sm font-bold tracking-tight text-slate-900 dark:text-white leading-snug break-words">
           DASHBOARD (ALL APPLICATIONS)
         </h2>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <span id="visible-counter" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold tabular-nums bg-indigo-50/90 text-indigo-600 dark:bg-indigo-950/75 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/60 shadow-2xs whitespace-nowrap">
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="visible-counter" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold tabular-nums bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 whitespace-nowrap">
           0 ITEMS
         </span>
 
-        <!-- COMPACT 3-DOT SMART FILTERS DROPDOWN (CARDS LAYOUT ONLY) -->
+        <!-- COMPACT SMART FILTERS DROPDOWN -->
         <div class="relative" onclick="event.stopPropagation()">
           <button
             type="button"
@@ -464,34 +483,33 @@
             onclick="toggleLayoutDropdown(event)"
             data-tip="Smart Filters"
             aria-label="Smart Filters"
-            class="relative w-7 h-7 rounded-xl bg-white/85 hover:bg-indigo-50 dark:bg-slate-800/85 dark:hover:bg-slate-700 border border-indigo-100/90 dark:border-slate-700 text-slate-600 dark:text-slate-200 flex items-center justify-center shadow-2xs transition"
+            class="relative h-8 px-2.5 rounded-lg bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 text-[11px] font-semibold shadow-2xs transition"
           >
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-              <circle cx="10" cy="4" r="1.6"></circle>
-              <circle cx="10" cy="10" r="1.6"></circle>
-              <circle cx="10" cy="16" r="1.6"></circle>
+            <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M6 12h12m-9 6h6"></path>
             </svg>
+            <span class="hidden sm:inline">Filter</span>
             <span id="hub-active-filter-badge" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900"></span>
           </button>
 
           <div
             id="layout-dropdown-menu"
-            class="hidden absolute right-0 top-9 z-40 w-[225px] sm:w-[240px] rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 shadow-[0_18px_42px_-10px_rgba(15,23,42,0.28)] p-2 space-y-2"
+            class="hidden absolute right-0 top-10 z-40 w-[235px] sm:w-[250px] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-[0_18px_42px_-10px_rgba(15,23,42,0.22)] p-3 space-y-2.5"
           >
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-1.5 px-1">
-                <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1 whitespace-nowrap">
-                  <span class="text-amber-500">⚡</span> SMART FILTERS
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1.5 px-0.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                  Smart Filters
                 </span>
-                <button type="button" onclick="closeLayoutDropdown()" data-tip="Close" aria-label="Close" class="px-1 py-0.5 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[9px] font-extrabold text-slate-500">✕</button>
+                <button type="button" onclick="closeLayoutDropdown()" data-tip="Close" aria-label="Close" class="w-5 h-5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[9px] font-bold text-slate-500 flex items-center justify-center">✕</button>
               </div>
 
-              <div class="space-y-1">
-                <select id="filter-month" onchange="selectMonth(this.value)" class="w-full px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <div class="space-y-1.5">
+                <select id="filter-month" onchange="selectMonth(this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
                   <option value="ALL">MONTH: ALL</option>
                 </select>
 
-                <select id="filter-portal" onchange="renderApp()" class="w-full px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                <select id="filter-portal" onchange="renderApp()" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
                   <option value="ALL">PORTAL: ALL</option>
                   <option value="SARKARI NETWORK">SARKARI NETWORK</option>
                   <option value="SARKARI RESULT CM">SARKARI RESULT CM</option>
@@ -501,7 +519,7 @@
                   <option value="MADE EASY">MADE EASY</option>
                 </select>
 
-                <select id="filter-stream" onchange="renderApp()" class="w-full px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                <select id="filter-stream" onchange="renderApp()" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
                   <option value="ALL">STREAM: ALL</option>
                   <option value="TECH_PG">TECH POST GRADUATION</option>
                   <option value="TECH_UG">TECH GRADUATION</option>
@@ -513,7 +531,7 @@
                   <option value="MATRIC_10TH">MATRIC</option>
                 </select>
 
-                <select id="filter-status" onchange="renderApp()" class="w-full px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                <select id="filter-status" onchange="renderApp()" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
                   <option value="ALL">STATUS: ALL</option>
                   <option value="Pending">PENDING APPLICATIONS</option>
                   <option value="Skipped">SKIPPED APPLICATIONS</option>
@@ -522,12 +540,12 @@
                 </select>
               </div>
 
-              <div class="flex items-center justify-between gap-1 pt-0.5">
-                <button type="button" id="urgent-toggle-btn" onclick="toggleUrgentOnlyFilter()" class="px-2 py-1 rounded-lg text-[9.5px] font-extrabold uppercase tracking-tight bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition whitespace-nowrap">
-                  URGENT ≤10D
+              <div class="flex items-center justify-between gap-1.5 pt-1">
+                <button type="button" id="urgent-toggle-btn" onclick="toggleUrgentOnlyFilter()" class="flex-1 py-1.5 px-2 rounded-lg text-[10px] font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition whitespace-nowrap">
+                  Urgent ≤10d
                 </button>
-                <button type="button" onclick="resetAllFilters()" class="px-2 py-1 rounded-lg text-[9.5px] font-extrabold uppercase tracking-tight bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap">
-                  RESET
+                <button type="button" onclick="resetAllFilters()" class="flex-1 py-1.5 px-2 rounded-lg text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap">
+                  Reset
                 </button>
               </div>
             </div>
@@ -541,58 +559,58 @@
 
   </main>
 
-  <!-- ==================== FIXED MOBILE-APP BOTTOM NAVIGATION BAR ==================== -->
+  <!-- ==================== FIXED BOTTOM NAVIGATION DOCK ==================== -->
   <nav aria-label="Bottom App Navigation" class="fixed bottom-3 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-lg mx-auto p-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 glass-surface border border-indigo-200/70 dark:border-indigo-500/25 shadow-[0_12px_36px_-6px_rgba(99,102,241,0.22),0_0_24px_-4px_rgba(45,212,191,0.14),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_38px_-6px_rgba(79,70,229,0.34),inset_0_1px_0_0_rgba(255,255,255,0.08)] grid grid-cols-5 gap-1 pointer-events-auto" id="desktop-tabs">
-      <button type="button" data-tab="dashboard" onclick="navigateTo('dashboard')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
-          <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <div class="max-w-lg mx-auto p-1.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 glass-surface border border-slate-200/90 dark:border-slate-800 shadow-[0_14px_38px_-10px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_-8px_rgba(0,0,0,0.6)] grid grid-cols-5 gap-1 pointer-events-auto" id="desktop-tabs">
+      <button type="button" data-tab="dashboard" onclick="navigateTo('dashboard')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold tracking-wide transition-all duration-200">
+        <span class="nav-icon-wrap w-6 h-6 rounded-lg flex items-center justify-center mb-0.5 transition-all duration-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
         </span>
-        <span class="truncate max-w-full">HOME</span>
+        <span class="truncate max-w-full">Home</span>
       </button>
 
-      <button type="button" data-tab="jobs" onclick="navigateTo('jobs')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
-          <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <button type="button" data-tab="jobs" onclick="navigateTo('jobs')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold tracking-wide transition-all duration-200">
+        <span class="nav-icon-wrap w-6 h-6 rounded-lg flex items-center justify-center mb-0.5 transition-all duration-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
           </svg>
         </span>
-        <span class="truncate max-w-full">JOBS</span>
+        <span class="truncate max-w-full">Jobs</span>
       </button>
 
-      <button type="button" data-tab="admissions" onclick="navigateTo('admissions')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
-          <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <button type="button" data-tab="admissions" onclick="navigateTo('admissions')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold tracking-wide transition-all duration-200">
+        <span class="nav-icon-wrap w-6 h-6 rounded-lg flex items-center justify-center mb-0.5 transition-all duration-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path>
           </svg>
         </span>
-        <span class="truncate max-w-full">ADMIT</span>
+        <span class="truncate max-w-full">Admit</span>
       </button>
 
-      <button type="button" data-tab="submitted" onclick="navigateTo('submitted')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
-          <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <button type="button" data-tab="submitted" onclick="navigateTo('submitted')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold tracking-wide transition-all duration-200">
+        <span class="nav-icon-wrap w-6 h-6 rounded-lg flex items-center justify-center mb-0.5 transition-all duration-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>
         </span>
-        <span class="truncate max-w-full">APPLIED</span>
+        <span class="truncate max-w-full">Applied</span>
       </button>
 
-      <button type="button" data-tab="results" onclick="navigateTo('results')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
-          <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <button type="button" data-tab="results" onclick="navigateTo('results')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold tracking-wide transition-all duration-200">
+        <span class="nav-icon-wrap w-6 h-6 rounded-lg flex items-center justify-center mb-0.5 transition-all duration-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
           </svg>
         </span>
-        <span class="truncate max-w-full">RESULTS</span>
+        <span class="truncate max-w-full">Results</span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== TOAST / MESSAGE BANNER ==================== -->
-  <div id="toast-box" class="fixed bottom-20 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface text-slate-800 dark:text-white text-xs font-semibold shadow-[0_12px_32px_-8px_rgba(99,102,241,0.35)] border border-indigo-200 dark:border-slate-700"></div>
+  <div id="toast-box" class="fixed bottom-20 right-4 z-50 hidden max-w-sm px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium shadow-xl border border-slate-800 dark:border-slate-200"></div>
 
   <!-- ==================== REMINDERS DRAWER ==================== -->
   <div id="reminders-drawer" class="fixed inset-0 z-50 hidden">
@@ -3832,18 +3850,37 @@
       }
     }
 
+    const NON_NOTIFICATION_GUIDE_RE = /\b(without\s+gate|complete\s+list\s+of|complete\s+guide|last\s*minute\s*tips|preparation\s+tips|career\s+tips|top\s+colleges|how\s+to\s+prepare|microsoft\s+outage|kanya\s+utthan\s+yojana|daily\s+\d+\s+minutes|meditation|rank\s*predictor|classroom\s+course|flexi\s+classroom|best\s+books)\b/i;
+
+    function isAuthenticNotificationHeadline(title = "") {
+      const clean = String(title || "").replace(/\s+/g, " ").trim();
+      if (!clean || clean.length < 16 || clean.length > 165) return false;
+      if (NON_NOTIFICATION_GUIDE_RE.test(clean)) return false;
+      return /(recruitment|vacancy|vacancies|exam|admit card|result|answer key|gate|ssc|rrb|ibps|drdo|isro|bhel|bel|nic|barc|nhpc|rcfl|tnpsc|upsssc|bpsc|uppsc|assistant|engineer|officer|apprentice|admission|notification|online form|date\s*sheet|datesheet|time\s*table|timetable|intermediate|12th|10th|matric|board\s*exam|cbse|bseb|up\s*board)/i.test(clean);
+    }
+
     function isGenericPortalLandingUrl(url) {
       if (!isValidHttpUrl(url)) return true;
       try {
         const parsed = new URL(url.trim());
+        const host = parsed.hostname.toLowerCase();
         const path = parsed.pathname.toLowerCase();
         const cleanSeg = path.replace(/\//g, "");
         if (!cleanSeg || cleanSeg.length < 6) return true;
+        if (/(sarkariresulttools\.net|madeeasyprime\.com|gaterankpredictor\.madeeasy\.in)/i.test(host)) return true;
         if (parsed.search && /(\?|&)(s|q)=/i.test(parsed.search)) return true;
-        if (/google\.com$/i.test(parsed.hostname) && /\/search/i.test(path)) return true;
-        if (/^\/(category|tag|tags|author|page|feed|wp-json|wp-content|wp-admin)\b/i.test(path)) return true;
-        if (/^\/(todays-updates|latest-post|latest-jobs|latest-govt-engineering-jobs|jobs\/latest-post|news\/sarkari-job-alerts|admit-card|result|results|answer-key|syllabus|admission|admissions|privacy-policy|contact-us|contact|about-us|about|disclaimer|terms-and-conditions|terms)\/?$/i.test(path)) {
+        if (/google\.com$/i.test(host) && /\/search/i.test(path)) return true;
+        if (/^\/(category|tag|tags|author|page|feed|wp-json|wp-content|wp-admin|tools)\b/i.test(path)) return true;
+        if (/^\/(todays-updates|latest-post|latest-jobs|latest-govt-engineering-jobs|jobs\/latest-post|news\/sarkari-job-alerts|admit-card|result|results|answer-key|syllabus|admission|admissions|privacy-policy|editorial-policy|contact-us|contact|about-us|about|disclaimer|terms-and-conditions|terms|arunachal-pradesh|himachal-pradesh|jammu-and-kashmir)\/?$/i.test(path)) {
           return true;
+        }
+        if (/madeeasy\.in$/i.test(host) && /(\.aspx$|coursedetail|faculty-panel|solutions_pdf|^\/(exams\/(ese|gate|psus)\/?$|whats-new\/?$|home\/))/i.test(path)) {
+          return true;
+        }
+        if (/adda247\.com$/i.test(host)) {
+          if (!/^\/(jobs|exams)\//i.test(path)) return true;
+          const segs = path.split("/").filter(Boolean);
+          if (segs.length <= 2 && !/(notification|recruitment|vacancy|admit|result|2025|2026|2027)/i.test(path)) return true;
         }
         return false;
       } catch {
@@ -3879,6 +3916,16 @@
       return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${shortQuery} notification form fill up eligibility`)}`;
     }
 
+    const verifiedUrlMetaCache = new Map();
+
+    function extractVerificationKeywords(titleText = "") {
+      return (buildConciseSearchQuery(titleText) || String(titleText || ""))
+        .toLowerCase()
+        .replace(/\b(2024|2025|2026|2027|recruitment|vacancy|vacancies|notification|online|form|apply|exam|examination|admission|latest|update)\b/gi, " ")
+        .split(/\s+/)
+        .filter(w => w.length >= 3);
+    }
+
     async function verifyUrlLive(url, expectedKeywords = []) {
       if (!isValidHttpUrl(url) || isGenericPortalLandingUrl(url)) return false;
       const kwList = Array.isArray(expectedKeywords) ? expectedKeywords.filter(k => k && k.length >= 3) : [];
@@ -3887,14 +3934,21 @@
 
       if (/^https?:$/i.test(window.location.protocol)) {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 5000);
+        const timer = setTimeout(() => ctrl.abort(), 5200);
         try {
           const qParam = encodeURIComponent(kwList.join(" "));
           const res = await fetch(`/api/fetch-portals?action=verify&url=${encodeURIComponent(url)}&q=${qParam}`, { signal: ctrl.signal });
           clearTimeout(timer);
           if (res.ok) {
             const data = await res.json();
-            const isOk = Boolean(data && data.ok);
+            const isOk = Boolean(data && data.ok && data.hasAuthenticNotification !== false);
+            if (isOk) {
+              verifiedUrlMetaCache.set(url, {
+                officialUrl: data.officialUrl || "",
+                notificationUrl: data.notificationUrl || "",
+                deadline: data.deadline || ""
+              });
+            }
             verifiedUrlCache.set(cacheKey, isOk);
             return isOk;
           }
@@ -3964,7 +4018,7 @@
 
       if (/^https?:$/i.test(window.location.protocol)) {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 6500);
+        const timer = setTimeout(() => ctrl.abort(), 7500);
         try {
           const res = await fetch(
             `/api/fetch-portals?action=resolve&q=${encodeURIComponent(shortQuery)}&portal=${encodeURIComponent(p)}`,
@@ -3974,9 +4028,13 @@
           if (res.ok) {
             const data = await res.json();
             if (data && data.ok && isDirectPortalArticleUrl(data.url)) {
-              return { url: data.url, portal: data.portal, officialUrl: data.officialUrl || "" };
+              return {
+                url: data.url,
+                portal: data.portal,
+                officialUrl: data.officialUrl || data.notificationUrl || "",
+                notificationUrl: data.notificationUrl || ""
+              };
             }
-            return null;
           }
         } catch {
           clearTimeout(timer);
@@ -3988,8 +4046,8 @@
         { name: "SARKARI NETWORK", wp: `https://sarkarinetwork.com/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`, html: "https://sarkarinetwork.com/todays-updates/" },
         { name: "SARKARI RESULT CM", wp: `https://sarkariresult.com.cm/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`, html: "https://sarkariresult.com.cm/" },
         { name: "SARKARI ROJGAR", wp: `https://sarkarirojgar.com.in/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`, html: "https://sarkarirojgar.com.in/" },
-        { name: "SARKARI HUB", wp: `https://sarkarihub.net/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`, html: "https://sarkarihub.net/" },
-        { name: "ADDA247", wp: `https://www.adda247.com/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`, html: "https://www.adda247.com/jobs/latest-post/" },
+        { name: "SARKARI HUB", wp: "", html: "https://sarkarihub.net/" },
+        { name: "ADDA247", wp: "", html: "https://www.adda247.com/jobs/latest-post/" },
         { name: "MADE EASY", wp: `https://www.madeeasy.in/blog/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`, html: "https://www.madeeasy.in/latest-govt-engineering-jobs" }
       ];
 
@@ -3999,7 +4057,7 @@
         return getPortalPriorityRank(a.name) - getPortalPriorityRank(b.name);
       });
 
-      const keywords = shortQuery.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+      const keywords = extractVerificationKeywords(shortQuery);
 
       for (const source of prioritySearchQueue) {
         if (source.wp) {
@@ -4021,7 +4079,7 @@
               for (const post of posts) {
                 const link = (post?.link || "").trim();
                 const titleHtml = (post?.title?.rendered || "").toLowerCase();
-                if (!isDirectPortalArticleUrl(link)) continue;
+                if (!isDirectPortalArticleUrl(link) || !isAuthenticNotificationHeadline(titleHtml)) continue;
                 const matchHits = keywords.filter(kw => titleHtml.includes(kw)).length;
                 if (matchHits >= Math.min(2, keywords.length)) {
                   const officialUrl = extractOfficialApplyUrlFromContext(post?.excerpt?.rendered || "");
@@ -4030,6 +4088,18 @@
               }
             } catch {
               clearTimeout(timer);
+            }
+          }
+        } else if (source.html) {
+          const html = await fetchHtmlThroughBrowserProxies(source.html, source.html);
+          if (html) {
+            const parsed = parsePortalHtmlInBrowser(html, { name: source.name, url: source.html });
+            const matched = parsed.find(item => {
+              const lowerT = (item.title || "").toLowerCase();
+              return keywords.filter(kw => lowerT.includes(kw)).length >= Math.min(2, keywords.length);
+            });
+            if (matched && isDirectPortalArticleUrl(matched.detailsUrl)) {
+              return { url: matched.detailsUrl, portal: source.name, officialUrl: matched.applyUrl || "" };
             }
           }
         }
@@ -4045,10 +4115,7 @@
       const verifiedPreset = DIRECT_RECORD_VERIFIED_LINKS[rec.id];
       const masterMatch = MASTER_RECORDS.find(m => m.id === rec.id);
       const mappedOrg = resolveAuthenticOrgUrls(cleanTitle);
-      const keywords = (buildConciseSearchQuery(cleanTitle) || cleanTitle)
-        .toLowerCase()
-        .split(/\s+/)
-        .filter(w => w.length >= 3);
+      const keywords = extractVerificationKeywords(cleanTitle);
 
       let updated = false;
 
@@ -4100,6 +4167,21 @@
       }
 
       if (isCurrentAlive) {
+        const meta = verifiedUrlMetaCache.get(candidateDetails);
+        if (meta) {
+          const bestOfficial = meta.officialUrl || meta.notificationUrl || "";
+          if (bestOfficial && !isDirectOfficialApplyUrl(rec.applyUrl)) {
+            rec.applyUrl = bestOfficial;
+            updated = true;
+          }
+          if (meta.deadline && !hasDecidedDeadline(rec)) {
+            const normD = extractStructuredDatesFromContext(`last date: ${meta.deadline}`).deadline || meta.deadline;
+            if (normD) {
+              rec.deadline = normD;
+              updated = true;
+            }
+          }
+        }
         if (rec.linkVerified !== true) {
           rec.linkVerified = true;
           updated = true;
@@ -4426,8 +4508,7 @@
             const cleanTitle = (tmpDiv.textContent || "").replace(/\s+/g, " ").trim();
             tmpDiv.innerHTML = rawExcerpt;
             const cleanExcerpt = (tmpDiv.textContent || "").replace(/\s+/g, " ").trim();
-            if (cleanTitle.length < 16 || cleanTitle.length > 140) continue;
-            if (!keywords.test(cleanTitle)) continue;
+            if (!isAuthenticNotificationHeadline(cleanTitle)) continue;
             const candidateRec = buildRecordFromPortalLink(cleanTitle, link, portal, "API", cleanExcerpt);
             if (isComputerScienceEligibleRecord(candidateRec)) {
               items.push(candidateRec);
@@ -4482,18 +4563,21 @@
 
     function parsePortalHtmlInBrowser(html, portal) {
       const discovered = [];
+      const seenUrls = new Set();
       try {
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, "text/html");
         const anchors = Array.from(doc.querySelectorAll("a[href]"));
-        const keywords = /(recruitment|vacancy|exam|admit card|result|gate|ssc|rrb|ibps|drdo|isro|bhel|bel|nic|assistant|engineer|officer|apprentice|admission|notification|online form|date\s*sheet|datesheet|time\s*table|timetable|intermediate|12th|10th|matric|board\s*exam|cbse|bseb|up\s*board)/i;
+        let portalHost = "";
+        try {
+          portalHost = new URL(portal.url).hostname.replace(/^www\./i, "").toLowerCase();
+        } catch {}
 
         for (const a of anchors) {
           const rawHref = (a.getAttribute("href") || "").trim();
           const cleanTitle = (a.textContent || "").replace(/\s+/g, " ").trim();
-          if (!cleanTitle || cleanTitle.length < 16 || cleanTitle.length > 135) continue;
-          if (!keywords.test(cleanTitle)) continue;
-          if (/^(javascript:|mailto:|#)/i.test(rawHref)) continue;
+          if (!isAuthenticNotificationHeadline(cleanTitle)) continue;
+          if (/^(javascript:|mailto:|tel:|#)/i.test(rawHref)) continue;
 
           let fullUrl = rawHref;
           try {
@@ -4501,14 +4585,23 @@
           } catch {
             continue;
           }
-          if (!isDirectPortalArticleUrl(fullUrl)) continue;
+          if (portalHost) {
+            try {
+              const linkHost = new URL(fullUrl).hostname.replace(/^www\./i, "").toLowerCase();
+              if (linkHost !== portalHost && !linkHost.endsWith("." + portalHost)) continue;
+            } catch {
+              continue;
+            }
+          }
+          if (seenUrls.has(fullUrl) || !isDirectPortalArticleUrl(fullUrl)) continue;
+          seenUrls.add(fullUrl);
 
           const parentText = (a.closest("li, tr, article, div")?.textContent || "").replace(/\s+/g, " ").trim();
           const candidateRec = buildRecordFromPortalLink(cleanTitle, fullUrl, portal, "", parentText);
           if (isComputerScienceEligibleRecord(candidateRec)) {
             discovered.push(candidateRec);
           }
-          if (discovered.length >= 15) break;
+          if (discovered.length >= 18) break;
         }
       } catch (e) {
         console.warn("DOM parse safe skip:", e);
@@ -5655,15 +5748,15 @@
       }
 
       return `
-        <div class="mb-3 px-2.5 py-2 rounded-xl bg-white/95 dark:bg-slate-900/85 border ${borderAccent} shadow-2xs space-y-1">
+        <div class="mb-3 px-3 py-2 rounded-lg bg-slate-50/90 dark:bg-slate-800/45 border ${borderAccent} space-y-1">
           <div class="flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-1.5 min-w-0">
               <span class="w-1.5 h-1.5 rounded-full ${dotColor} shrink-0"></span>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider ${textColor} truncate">${statusLabel}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider ${textColor} truncate">${statusLabel}</span>
             </div>
-            <span class="text-[9px] font-bold uppercase text-slate-400 shrink-0">${escapeHtml(rec.month)}</span>
+            <span class="text-[9.5px] font-semibold uppercase text-slate-400 shrink-0">${escapeHtml(rec.month)}</span>
           </div>
-          <div class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 leading-relaxed pt-0.5">
+          <div class="text-[11.5px] font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
             ${highlightCardSentenceKeywords(shortSummaryMessage)}
           </div>
         </div>
@@ -6176,12 +6269,12 @@
         const active = tabName === tabKey;
         const iconWrap = btn.querySelector(".nav-icon-wrap");
         btn.className = active
-          ? "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-wider transition-all duration-300 bg-gradient-to-b from-indigo-50/95 via-violet-50/85 to-indigo-100/75 dark:from-indigo-500/25 dark:via-violet-500/20 dark:to-indigo-600/25 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-400/35 shadow-[0_4px_16px_-2px_rgba(99,102,241,0.28),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_4px_18px_-2px_rgba(99,102,241,0.36)]"
-          : "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-wider transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 border border-transparent active:scale-95";
+          ? "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold tracking-wide transition-all duration-200 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-700/50"
+          : "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold tracking-wide transition-all duration-200 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 border border-transparent active:scale-95";
         if (iconWrap) {
           iconWrap.className = active
-            ? "nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300 bg-gradient-to-tr from-indigo-500 to-violet-500 text-white shadow-[0_3px_10px_-1px_rgba(99,102,241,0.45)]"
-            : "nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300";
+            ? "nav-icon-wrap w-6 h-6 rounded-lg flex items-center justify-center mb-0.5 transition-all duration-200 bg-indigo-600 text-white shadow-xs"
+            : "nav-icon-wrap w-6 h-6 rounded-lg flex items-center justify-center mb-0.5 transition-all duration-200 text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200";
         }
       });
 
@@ -6199,8 +6292,8 @@
       const btn = document.getElementById("urgent-toggle-btn");
       if (btn) {
         btn.className = urgentOnlyFilter
-          ? "px-2 py-1 rounded-lg text-[9.5px] font-extrabold uppercase tracking-tight bg-amber-500 text-white border border-amber-600 transition whitespace-nowrap shadow-2xs"
-          : "px-2 py-1 rounded-lg text-[9.5px] font-extrabold uppercase tracking-tight bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition whitespace-nowrap";
+          ? "flex-1 py-1.5 px-2 rounded-lg text-[10px] font-semibold bg-amber-500 text-white border border-amber-600 transition whitespace-nowrap shadow-2xs"
+          : "flex-1 py-1.5 px-2 rounded-lg text-[10px] font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition whitespace-nowrap";
       }
       renderApp();
     }
@@ -6322,37 +6415,37 @@
       switch (status) {
         case "Submitted":
           return {
-            cardBg: "bg-gradient-to-br from-emerald-50/55 via-white/85 to-teal-50/40 dark:from-emerald-950/35 dark:via-slate-900/85 dark:to-teal-950/25",
-            cardBorder: "border-emerald-200/75 dark:border-emerald-700/55 border-l-4 border-l-emerald-400 shadow-[0_8px_28px_-6px_rgba(16,185,129,0.18)] hover:shadow-[0_12px_34px_-6px_rgba(16,185,129,0.28)]",
-            badgeClass: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-300/50",
+            cardBg: "bg-white dark:bg-slate-900/95",
+            cardBorder: "border-slate-200/90 dark:border-slate-800 border-l-[3px] border-l-emerald-500",
+            badgeClass: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60",
             badgeText: "SUBMITTED • RESULT PENDING"
           };
         case "Qualified":
           return {
-            cardBg: "bg-gradient-to-br from-teal-50/60 via-white/85 to-cyan-50/45 dark:from-teal-950/40 dark:via-slate-900/85 dark:to-cyan-950/25",
-            cardBorder: "border-teal-200/75 dark:border-teal-700/55 border-l-4 border-l-teal-400 shadow-[0_8px_28px_-6px_rgba(20,184,166,0.2)] hover:shadow-[0_12px_34px_-6px_rgba(20,184,166,0.3)]",
-            badgeClass: "bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-300/50",
+            cardBg: "bg-white dark:bg-slate-900/95",
+            cardBorder: "border-slate-200/90 dark:border-slate-800 border-l-[3px] border-l-teal-500",
+            badgeClass: "bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60",
             badgeText: "RESULT QUALIFIED"
           };
         case "Not Qualified":
           return {
-            cardBg: "bg-gradient-to-br from-rose-50/50 via-white/85 to-pink-50/35 dark:from-rose-950/30 dark:via-slate-900/85 dark:to-pink-950/20",
-            cardBorder: "border-rose-200/70 dark:border-rose-800/55 border-l-4 border-l-rose-300 shadow-[0_8px_24px_-6px_rgba(244,63,94,0.14)] hover:shadow-[0_12px_30px_-6px_rgba(244,63,94,0.22)]",
-            badgeClass: "bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-300/50",
+            cardBg: "bg-white dark:bg-slate-900/95",
+            cardBorder: "border-slate-200/90 dark:border-slate-800 border-l-[3px] border-l-rose-500",
+            badgeClass: "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60",
             badgeText: "RESULT NOT QUALIFIED"
           };
         case "Skipped":
           return {
-            cardBg: "bg-gradient-to-br from-slate-50/75 via-white/85 to-indigo-50/25 dark:from-slate-900/75 dark:via-slate-900/85 dark:to-slate-800/60",
-            cardBorder: "border-slate-200/75 dark:border-slate-700/60 border-l-4 border-l-slate-300 shadow-[0_6px_22px_-6px_rgba(100,116,139,0.12)] hover:shadow-[0_10px_28px_-6px_rgba(100,116,139,0.2)]",
-            badgeClass: "bg-slate-500/12 text-slate-600 dark:text-slate-300 border border-slate-300/50",
+            cardBg: "bg-slate-50/90 dark:bg-slate-900/75",
+            cardBorder: "border-slate-200/90 dark:border-slate-800 border-l-[3px] border-l-slate-400",
+            badgeClass: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700",
             badgeText: "SKIPPED APPLICATION"
           };
         default:
           return {
-            cardBg: "bg-gradient-to-br from-amber-50/50 via-white/85 to-indigo-50/35 dark:from-amber-950/25 dark:via-slate-900/85 dark:to-indigo-950/25",
-            cardBorder: "border-amber-200/75 dark:border-amber-700/55 border-l-4 border-l-amber-300 shadow-[0_8px_28px_-6px_rgba(245,158,11,0.16)] hover:shadow-[0_14px_34px_-6px_rgba(99,102,241,0.24)]",
-            badgeClass: "bg-amber-500/12 text-amber-800 dark:text-amber-300 border border-amber-300/50",
+            cardBg: "bg-white dark:bg-slate-900/95",
+            cardBorder: "border-slate-200/90 dark:border-slate-800 border-l-[3px] border-l-amber-500",
+            badgeClass: "bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60",
             badgeText: "PENDING APPLICATION"
           };
       }
@@ -6575,13 +6668,16 @@
         const fingerprintSet = new Set(records.map(r => getCoreApplicationFingerprint(r.title || "")));
         let addedCount = 0;
 
-        // 1. Try Vercel Serverless API (/api/fetch-portals) first when hosted on Vercel
+        // 1. Try Vercel Serverless API (/api/fetch-portals) first when hosted on Vercel (both batch & single portal)
         let serverApiHandledUrls = new Set();
-        if (!targetPortalsOverride && /^https?:$/i.test(window.location.protocol)) {
+        if (/^https?:$/i.test(window.location.protocol)) {
           try {
+            const singlePortalQuery = (Array.isArray(targetPortalsOverride) && targetPortalsOverride.length === 1)
+              ? `?portal=${encodeURIComponent(targetPortalsOverride[0].name)}`
+              : "";
             const srvCtrl = new AbortController();
-            const srvTimer = setTimeout(() => srvCtrl.abort(), 9200);
-            const srvRes = await fetch("/api/fetch-portals", { signal: srvCtrl.signal });
+            const srvTimer = setTimeout(() => srvCtrl.abort(), 9500);
+            const srvRes = await fetch(`/api/fetch-portals${singlePortalQuery}`, { signal: srvCtrl.signal });
             clearTimeout(srvTimer);
             if (srvRes.ok) {
               const srvData = await srvRes.json();
@@ -6596,7 +6692,9 @@
                   if (pResult.ok && Array.isArray(pResult.posts)) {
                     let pNew = 0;
                     for (const rawPost of pResult.posts) {
-                      const candidateRec = buildRecordFromPortalLink(rawPost.title, rawPost.link, matchedSrc, "Vercel-API", rawPost.excerpt || "", rawPost.officialUrl || "");
+                      if (!isAuthenticNotificationHeadline(rawPost.title)) continue;
+                      const bestOfficial = rawPost.officialUrl || rawPost.notificationUrl || "";
+                      const candidateRec = buildRecordFromPortalLink(rawPost.title, rawPost.link, matchedSrc, "Vercel-API", rawPost.excerpt || "", bestOfficial);
                       if (!isDirectPortalArticleUrl(candidateRec.detailsUrl)) continue;
                       if (!isComputerScienceEligibleRecord(candidateRec) || isRecordTrashedOrDeleted(candidateRec)) continue;
                       const incomingMilestone = candidateRec.incomingMilestoneType || detectLifecycleMilestoneType(candidateRec.rawAnnouncementTitle || candidateRec.title);
@@ -6604,29 +6702,33 @@
                       const matchedExisting = existingMap.get(candidateRec.id) || findMatchingExistingApplication(candidateRec.title, records);
                       if (matchedExisting) {
                         if (notifyOrUpdateExistingApplication(matchedExisting, candidateRec, matchedSrc.name)) pNew++;
-                      } else if (incomingMilestone) {
+                      } else {
                         const fp = getCoreApplicationFingerprint(candidateRec.title);
                         if (fp && fingerprintSet.has(fp)) continue;
-                        const kws = (buildConciseSearchQuery(candidateRec.title) || candidateRec.title).toLowerCase().split(/\s+/).filter(w => w.length >= 3);
-                        const verifiedOk = await verifyUrlLive(candidateRec.detailsUrl, kws);
+                        const verifiedOk = await verifyUrlLive(candidateRec.detailsUrl, extractVerificationKeywords(candidateRec.title));
                         if (!verifiedOk) continue;
+                        const meta = verifiedUrlMetaCache.get(candidateRec.detailsUrl);
+                        if (meta) {
+                          const metaOfficial = meta.officialUrl || meta.notificationUrl || "";
+                          if (metaOfficial && !isDirectOfficialApplyUrl(candidateRec.applyUrl)) {
+                            candidateRec.applyUrl = metaOfficial;
+                          }
+                          if (meta.deadline && !hasDecidedDeadline(candidateRec)) {
+                            const normD = extractStructuredDatesFromContext(`last date: ${meta.deadline}`).deadline || meta.deadline;
+                            if (normD) {
+                              candidateRec.deadline = normD;
+                              candidateRec.deadlineTime = "11:59 PM";
+                            }
+                          }
+                        }
+                        if (!incomingMilestone && !hasDecidedDeadline(candidateRec)) continue;
                         candidateRec.linkVerified = true;
                         records.unshift(candidateRec);
                         existingMap.set(candidateRec.id, candidateRec);
                         if (fp) fingerprintSet.add(fp);
-                        notifyOrUpdateExistingApplication(candidateRec, { ...candidateRec, title: candidateRec.rawAnnouncementTitle || candidateRec.title }, matchedSrc.name);
-                        addedCount++;
-                        pNew++;
-                      } else if (hasDecidedDeadline(candidateRec)) {
-                        const fp = getCoreApplicationFingerprint(candidateRec.title);
-                        if (fp && fingerprintSet.has(fp)) continue;
-                        const kws = (buildConciseSearchQuery(candidateRec.title) || candidateRec.title).toLowerCase().split(/\s+/).filter(w => w.length >= 3);
-                        const verifiedOk = await verifyUrlLive(candidateRec.detailsUrl, kws);
-                        if (!verifiedOk) continue;
-                        candidateRec.linkVerified = true;
-                        records.unshift(candidateRec);
-                        existingMap.set(candidateRec.id, candidateRec);
-                        if (fp) fingerprintSet.add(fp);
+                        if (incomingMilestone) {
+                          notifyOrUpdateExistingApplication(candidateRec, { ...candidateRec, title: candidateRec.rawAnnouncementTitle || candidateRec.title }, matchedSrc.name);
+                        }
                         addedCount++;
                         pNew++;
                       }
@@ -6828,90 +6930,92 @@
       ];
 
       return `
-        <article id="rec-card-${rec.id}" class="soft-glow-card rounded-2xl border ${theme.cardBorder} ${theme.cardBg} ${rec.pinned ? "ring-2 ring-indigo-400/80 dark:ring-indigo-400/70" : ""} glass-surface p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
+        <article id="rec-card-${rec.id}" class="soft-glow-card rounded-2xl border ${theme.cardBorder} ${theme.cardBg} ${rec.pinned ? "ring-2 ring-indigo-500/40 dark:ring-indigo-400/40" : ""} p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
           <div>
-            <div class="flex items-center justify-between gap-1.5 mb-2 min-h-[22px]">
-              <div class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
-                ${rec.pinned ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-tight bg-indigo-600 text-white shadow-2xs">📌 PINNED</span>` : ""}
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-tight bg-indigo-50/75 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50">${escapeHtml(rec.category)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-tight bg-sky-50/75 dark:bg-sky-950/45 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">${escapeHtml(rec.stream)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-tight bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200/65 dark:border-slate-700/60">${escapeHtml(rec.selection)}</span>
+            <div class="flex items-center justify-between gap-1.5 mb-2.5 min-h-[24px]">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+                ${rec.pinned ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-tight bg-indigo-600 text-white">Pinned</span>` : ""}
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">${escapeHtml(rec.category)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${escapeHtml(rec.stream)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium uppercase tracking-wide bg-white dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/70">${escapeHtml(rec.selection)}</span>
               </div>
-              <div class="flex items-center gap-1 shrink-0">
+              <div class="flex items-center gap-1.5 shrink-0">
                 ${topRightTimer}
                 <button
                   type="button"
                   onclick="togglePinRecord('${rec.id}')"
                   data-tip="${rec.pinned ? "Unpin" : "Pin Top"}"
                   aria-label="${rec.pinned ? "Unpin" : "Pin"} ${escapeHtml(rec.title)}"
-                  class="w-6 h-6 rounded-lg border flex items-center justify-center text-[11px] transition ${
+                  class="w-6 h-6 rounded-lg border flex items-center justify-center transition ${
                     rec.pinned
                       ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-                      : "bg-white/85 hover:bg-indigo-50 dark:bg-slate-800/85 dark:hover:bg-slate-700 text-slate-500 hover:text-indigo-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-700"
+                      : "bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-400 hover:text-indigo-600 dark:text-slate-400 border-slate-200/90 dark:border-slate-700"
                   }"
                 >
-                  📌
+                  <svg class="w-3 h-3" fill="${rec.pinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                  </svg>
                 </button>
               </div>
             </div>
 
-            <div class="mb-2.5">
-              <h3 class="w-full text-[14.5px] font-extrabold text-slate-800 dark:text-slate-50 leading-snug tracking-tight">
+            <div class="mb-3">
+              <h3 class="font-display w-full text-[15px] font-bold text-slate-900 dark:text-slate-50 leading-snug tracking-tight">
                 ${escapeHtml(normalizeRecruitmentTitle(rec.title))}
               </h3>
             </div>
 
-            <div class="grid grid-cols-2 gap-x-2.5 gap-y-2 text-[11px] bg-white/75 dark:bg-slate-900/60 rounded-xl p-2.5 border border-indigo-100/60 dark:border-slate-800/70 shadow-2xs mb-2.5">
-              <div>
-                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">DEADLINE</span>
-                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-tight leading-snug">${escapeHtml(formatDeadlineWithTime(rec))}</span>
+            <div class="grid grid-cols-2 gap-2 text-[11px] mb-3">
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-50/90 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">Deadline</span>
+                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-snug block truncate">${escapeHtml(formatDeadlineWithTime(rec))}</span>
               </div>
-              <div>
-                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">VACANCY</span>
-                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-tight leading-snug">${escapeHtml(rec.vacancy && rec.vacancy !== "-" ? `${rec.vacancy} Posts` : "N/A")}</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-50/90 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">Vacancy</span>
+                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-snug block truncate">${escapeHtml(rec.vacancy && rec.vacancy !== "-" ? `${rec.vacancy} Posts` : "N/A")}</span>
               </div>
-              <div>
-                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">EXAM DATE</span>
-                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-tight leading-snug">${escapeHtml(formatDisplayDateWithoutBrackets(rec.exam || "Soon"))}</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-50/90 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">Exam Date</span>
+                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-snug block truncate">${escapeHtml(formatDisplayDateWithoutBrackets(rec.exam || "Soon"))}</span>
               </div>
-              <div>
-                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">RESULT DATE</span>
-                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-tight leading-snug">${escapeHtml(formatDisplayDateWithoutBrackets(rec.resultDate || "Soon"))}</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-50/90 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">Result Date</span>
+                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-snug block truncate">${escapeHtml(formatDisplayDateWithoutBrackets(rec.resultDate || "Soon"))}</span>
               </div>
-              <div>
-                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">FEES</span>
-                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-tight leading-snug">${escapeHtml(rec.fees || "-")}</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-50/90 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">Fees</span>
+                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-snug block truncate">${escapeHtml(rec.fees || "-")}</span>
               </div>
-              <div>
-                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">ELIGIBILITY</span>
-                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-tight leading-snug break-words">${escapeHtml(getEligibilityLabel(rec))}</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-50/90 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
+                <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">Eligibility</span>
+                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-snug block truncate" title="${escapeHtml(getEligibilityLabel(rec))}">${escapeHtml(getEligibilityLabel(rec))}</span>
               </div>
             </div>
 
             ${getUnifiedUpdateMessageBox(rec)}
           </div>
 
-          <div class="pt-2.5 border-t border-indigo-100/50 dark:border-slate-800/60">
+          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-1.5">
               <div class="grid grid-cols-3 gap-1.5 flex-1 min-w-0">
-                <a href="${escapeHtml(videoUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'video')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-xl bg-rose-50/55 hover:bg-rose-100/65 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/55 dark:border-rose-800/45 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate">
-                  <span class="text-rose-400 text-[9px]">▶</span>
-                  <span class="truncate">VIDEO</span>
+                <a href="${escapeHtml(videoUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'video')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-rose-50 dark:bg-slate-800/70 dark:hover:bg-rose-950/40 text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-300 border border-slate-200/80 hover:border-rose-200 dark:border-slate-700/80 text-[10.5px] font-semibold flex items-center justify-center gap-1 transition-all truncate">
+                  <span class="text-rose-500 text-[9px]">▶</span>
+                  <span class="truncate">Video</span>
                 </a>
                 ${portalUnverified
-                  ? `<button type="button" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" class="py-1.5 px-2 rounded-xl bg-slate-100/80 hover:bg-amber-50 dark:bg-slate-800/80 dark:hover:bg-amber-950/40 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate" data-tip="No verified portal page yet — tap to recheck">
-                      <span class="truncate">UNVERIFIED</span>
+                  ? `<button type="button" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-950/40 text-slate-500 hover:text-amber-700 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 text-[10.5px] font-semibold flex items-center justify-center gap-1 transition-all truncate" data-tip="No verified portal page yet — tap to recheck">
+                      <span class="truncate">Unverified</span>
                       <span class="opacity-70 shrink-0">↻</span>
                     </button>`
-                  : `<a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate">
-                      ${rec.linkVerified === true ? `<span class="text-emerald-500 text-[9px] shrink-0">✓</span>` : ""}
-                      <span class="truncate">${escapeHtml(portalLabel)}</span>
-                      <span class="opacity-70 shrink-0">↗</span>
+                  : `<a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-sky-50 dark:bg-slate-800/70 dark:hover:bg-sky-950/40 text-slate-700 hover:text-sky-700 dark:text-slate-200 dark:hover:text-sky-300 border border-slate-200/80 hover:border-sky-200 dark:border-slate-700/80 text-[10.5px] font-semibold flex items-center justify-center gap-1 transition-all truncate">
+                      ${rec.linkVerified === true ? `<span class="text-emerald-500 text-[10px] shrink-0">✓</span>` : ""}
+                      <span class="truncate uppercase">${escapeHtml(portalLabel)}</span>
+                      <span class="opacity-60 shrink-0">↗</span>
                     </a>`
                 }
-                <a href="${escapeHtml(applyUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'apply')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-xl bg-gradient-to-r from-indigo-50/90 via-violet-50/85 to-purple-50/80 hover:from-indigo-100/90 hover:via-violet-100/85 hover:to-purple-100/80 dark:from-indigo-950/55 dark:via-violet-950/50 dark:to-purple-950/45 dark:hover:from-indigo-900/65 dark:hover:to-violet-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-700/65 text-[10px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate shadow-[0_3px_12px_-3px_rgba(99,102,241,0.22)] hover:shadow-[0_5px_16px_-3px_rgba(99,102,241,0.32)]">
-                  <span class="truncate">APPLY</span>
-                  <span class="text-indigo-400 dark:text-indigo-300 shrink-0">↗</span>
+                <a href="${escapeHtml(applyUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'apply')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 text-[10.5px] font-semibold flex items-center justify-center gap-1 transition-all truncate shadow-2xs">
+                  <span class="truncate">Apply</span>
+                  <span class="opacity-85 shrink-0">↗</span>
                 </a>
               </div>
 
@@ -6921,21 +7025,21 @@
                   onclick="toggleCardQuickMenu(event, '${rec.id}')"
                   data-tip="Options"
                   aria-label="Quick actions for ${escapeHtml(rec.title)}"
-                  class="w-7 h-7 rounded-xl bg-white/80 hover:bg-indigo-50/70 dark:bg-slate-800/80 dark:hover:bg-slate-700 border border-indigo-100/80 dark:border-slate-700 text-slate-400 hover:text-indigo-500 dark:text-slate-300 flex items-center justify-center transition shadow-2xs"
+                  class="w-7 h-7 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:text-slate-400 flex items-center justify-center transition"
                 >
                   <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                    <circle cx="10" cy="4" r="1.6"></circle>
-                    <circle cx="10" cy="10" r="1.6"></circle>
-                    <circle cx="10" cy="16" r="1.6"></circle>
+                    <circle cx="10" cy="4" r="1.5"></circle>
+                    <circle cx="10" cy="10" r="1.5"></circle>
+                    <circle cx="10" cy="16" r="1.5"></circle>
                   </svg>
                 </button>
 
                 <div
                   id="card-quick-menu-${rec.id}"
-                  class="card-quick-menu hidden absolute right-0 bottom-9 z-40 w-44 rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 shadow-[0_14px_34px_-8px_rgba(99,102,241,0.28)] p-1.5 space-y-0.5"
+                  class="card-quick-menu hidden absolute right-0 bottom-9 z-40 w-44 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] p-1.5 space-y-0.5"
                 >
-                  <div class="px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-indigo-100/60 dark:border-slate-800">
-                    QUICK STATUS
+                  <div class="px-2 py-1 text-[9.5px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                    Quick Status
                   </div>
                   ${quickStatusChoices.map(opt => {
                     const active = rec.status === opt.val;
@@ -6943,10 +7047,10 @@
                       <button
                         type="button"
                         onclick="changeRecordStatus('${rec.id}', '${opt.val}'); closeAllCardQuickMenus();"
-                        class="w-full px-2 py-1.5 rounded-xl text-left text-[10px] font-extrabold uppercase flex items-center justify-between transition ${
+                        class="w-full px-2 py-1.5 rounded-lg text-left text-[10.5px] font-semibold flex items-center justify-between transition ${
                           active
-                            ? "bg-indigo-50/90 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300"
-                            : "text-slate-600 dark:text-slate-200 hover:bg-indigo-50/50 dark:hover:bg-slate-800"
+                            ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300"
+                            : "text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800"
                         }"
                       >
                         <span class="flex items-center gap-1.5">
@@ -6957,29 +7061,29 @@
                       </button>
                     `;
                   }).join("")}
-                  <div class="pt-1 mt-1 border-t border-indigo-100/60 dark:border-slate-800 space-y-0.5">
+                  <div class="pt-1 mt-1 border-t border-slate-100 dark:border-slate-800 space-y-0.5">
                     <button
                       type="button"
                       onclick="closeAllCardQuickMenus(); togglePinRecord('${rec.id}');"
-                      class="w-full px-2 py-1.5 rounded-xl text-left text-[10px] font-extrabold uppercase text-amber-700 dark:text-amber-300 hover:bg-amber-50/70 dark:hover:bg-amber-950/40 flex items-center justify-between transition"
+                      class="w-full px-2 py-1.5 rounded-lg text-left text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800 flex items-center justify-between transition"
                     >
-                      <span>📌 ${rec.pinned ? "UNPIN CARD" : "PIN TO TOP"}</span>
+                      <span>${rec.pinned ? "Unpin Card" : "Pin to Top"}</span>
                       <span>${rec.pinned ? "✓" : "↑"}</span>
                     </button>
                     <button
                       type="button"
                       onclick="closeAllCardQuickMenus(); openEditModal('${rec.id}');"
-                      class="w-full px-2 py-1.5 rounded-xl text-left text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 flex items-center justify-between transition"
+                      class="w-full px-2 py-1.5 rounded-lg text-left text-[10.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50/80 dark:hover:bg-indigo-950/50 flex items-center justify-between transition"
                     >
-                      <span>✎ EDIT ENTRY</span>
+                      <span>Edit Entry</span>
                       <span>→</span>
                     </button>
                     <button
                       type="button"
                       onclick="closeAllCardQuickMenus(); moveRecordToTrash('${rec.id}');"
-                      class="w-full px-2 py-1.5 rounded-xl text-left text-[10px] font-extrabold uppercase text-rose-600 dark:text-rose-400 hover:bg-rose-50/80 dark:hover:bg-rose-950/50 flex items-center justify-between transition"
+                      class="w-full px-2 py-1.5 rounded-lg text-left text-[10.5px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50/80 dark:hover:bg-rose-950/50 flex items-center justify-between transition"
                     >
-                      <span>🗑️ MOVE TO TRASH</span>
+                      <span>Move to Trash</span>
                       <span>✕</span>
                     </button>
                   </div>
@@ -7049,15 +7153,16 @@
 
         if (filtered.length === 0) {
           output.innerHTML = `
-            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
-              <p class="text-sm font-extrabold uppercase text-slate-700 dark:text-slate-200">NO MATCHING APPLICATIONS FOUND</p>
-              <button type="button" onclick="resetAllFilters()" class="mt-3 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold uppercase">RESET ALL FILTERS</button>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center shadow-2xs">
+              <p class="font-display text-sm font-bold text-slate-800 dark:text-slate-100">No matching applications found</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try clearing one or more active filters or switching tabs.</p>
+              <button type="button" onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Reset All Filters</button>
             </div>
           `;
           return;
         }
 
-        output.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">${filtered.map(renderRecordCard).join("")}</div>`;
+        output.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${filtered.map(renderRecordCard).join("")}</div>`;
       } catch (err) {
         console.error("Render safe recovery:", err);
       }

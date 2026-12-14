@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "functions": {
+    "api/fetch-portals.js": {
+      "maxDuration": 10
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}

@@ -42,8 +42,8 @@ const PORTAL_ENDPOINTS = [
     wpApi: "",
     mode: "html",
     searchHtmlUrl: (q) => `https://www.adda247.com/jobs/?s=${q}`,
-    allowedHosts: ["adda247.com", "www.adda247.com"],
-    requirePathPrefixRe: /^\/(jobs|exams)\//i,
+    allowedHosts: ["adda247.com", "www.adda247.com", "bankersadda.com", "www.bankersadda.com"],
+    requirePathPrefixRe: /^\/(jobs|exams|engineering-jobs|teaching-jobs-exam)\//i,
     rejectPathRe: /^\/(jobs\/latest-post\/?$|jobs\/category\/|jobs\/tag\/|exams\/category\/|exams\/?[a-z0-9-]*\/?$)/i
   },
   {
@@ -69,7 +69,7 @@ const AGGREGATOR_HOST_RE =
   /(sarkarinetwork\.com|sarkari\.network|sarkariresult\.|sarkariresulttools\.|sarkarirojgar\.|sarkarihub\.|adda247\.com|bankersadda\.com|madeeasy\.in|madeeasyprime\.com|resultbharat\.com|testbook\.com|youtube\.com|youtu\.be|google\.com|t\.me|whatsapp\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|linkedin\.com|play\.google\.com|apple\.com)/i;
 
 const OFFICIAL_DOMAIN_RE =
-  /\.(gov\.in|nic\.in|ac\.in|org\.in|res\.in|edu\.in|co\.in|net\.in)(\/|$)/i;
+  /(\.(gov\.in|nic\.in|ac\.in|org\.in|res\.in|edu\.in|co\.in|net\.in)|(\/\/|\.)(grid-india\.in|nielit\.in))(\/|$)/i;
 
 function decodeHtmlEntities(str = "") {
   return String(str)
@@ -98,21 +98,23 @@ function isLandingOrCategoryUrl(rawUrl = "", portal = null) {
     const host = parsed.hostname.toLowerCase();
     const path = parsed.pathname.toLowerCase();
     const cleanSeg = path.replace(/\//g, "");
+    const isOfficialHost = !portal && OFFICIAL_DOMAIN_RE.test(parsed.toString());
 
-    if (!cleanSeg || cleanSeg.length < 6) return true;
+    if (!isOfficialHost && (!cleanSeg || cleanSeg.length < 6)) return true;
     if (parsed.search && /(\?|&)(s|q)=/i.test(parsed.search)) return true;
     if (/^\/(category|tag|tags|author|page|feed|wp-json|wp-content|wp-admin)\b/i.test(path)) return true;
-    if (/^\/(todays-updates|latest-post|latest-jobs|latest-govt-engineering-jobs|jobs\/latest-post|admit-card|result|results|answer-key|syllabus|admission|admissions|privacy-policy|editorial-policy|contact-us|contact|about-us|about|disclaimer|terms-and-conditions|terms)\/?$/i.test(path)) {
+    if (/^\/(todays-updates|latest-post|latest-jobs|latest-govt-engineering-jobs|jobs\/latest-post|admit-card|result|results|answer-key|syllabus|privacy-policy|editorial-policy|contact-us|contact|about-us|about|disclaimer|terms-and-conditions|terms)\/?$/i.test(path)) {
       return true;
     }
+    if (!isOfficialHost && /^\/(admission|admissions)\/?$/i.test(path)) return true;
 
     if (portal) {
       if (Array.isArray(portal.allowedHosts) && !portal.allowedHosts.some((h) => host === h || host.endsWith("." + h))) {
         return true;
       }
       if (portal.rejectPathRe && portal.rejectPathRe.test(path)) return true;
-      if (portal.requirePathPrefixRe && !portal.requirePathPrefixRe.test(path)) return true;
-      if (portal.name === "ADDA247") {
+      if (portal.requirePathPrefixRe && host.includes("adda247.com") && !portal.requirePathPrefixRe.test(path)) return true;
+      if (portal.name === "ADDA247" && host.includes("adda247.com")) {
         // Adda247 category hubs look like /jobs/sbi-clerk/ (2 path segments, no recruitment/notification/year)
         const parts = path.split("/").filter(Boolean);
         if (parts.length <= 2 && !/(notification|recruitment|vacancy|admit|result|2025|2026|2027)/i.test(path)) {
@@ -136,10 +138,50 @@ function isAuthenticRecruitmentTitle(title = "") {
 function buildKeywords(text = "") {
   return String(text || "")
     .toLowerCase()
-    .replace(/\b(2024|2025|2026|2027|recruitment|vacancy|vacancies|notification|online|form|apply|exam|examination|admission|batch|latest|update|post|posts|out|check|eligibility|salary|link)\b/gi, " ")
+    .replace(/([a-z0-9])-([a-z0-9])/g, "$1$2")
+    .replace(/\b(2024|2025|2026|2027|recruitment|vacancy|vacancies|notification|online|form|apply|exam|examination|admission|batch|latest|update|post|posts|out|check|eligibility|salary|link|technical|various)\b/gi, " ")
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
     .filter((w) => w.length >= 3);
+}
+
+function extractStructuredMetadataFromText(visibleText = "") {
+  const txt = String(visibleText || "");
+  const datePattern = "(\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{2,4}|\\d{1,2}\\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+\\d{4})";
+  const matchDate = (labelRe) => {
+    const m = txt.match(new RegExp(`${labelRe}\\s*[:\\-–]?\\s*${datePattern}`, "i"));
+    return m ? m[1].trim() : "";
+  };
+  const startDate = matchDate("(?:apply\\s+start(?:\\s+date)?|start\\s+date|starting\\s+date|online\\s+apply\\s+start)");
+  const deadline = matchDate("(?:last\\s*date(?:\\s+for\\s+apply(?:\\s+online)?)?|apply\\s+last\\s*date|closing\\s*date|submission\\s*deadline|last\\s*date\\s*to\\s*apply)");
+  const examDate = matchDate("(?:exam(?:ination)?\\s*date|cbt\\s*exam\\s*date|date\\s+of\\s+exam)");
+  const resultDate = matchDate("(?:result\\s*(?:declared|date|out)|merit\\s*list\\s*(?:release|date))");
+
+  let fees = "";
+  const feeMatch = txt.match(/(?:general\s*(?:\/|\s*&\s*|\s+and\s+)?obc(?:\s*\/|\s*,\s*ews)?|gen\s*\/\s*obc(?:\s*\/\s*ews)?|application\s*fee)\s*[:\-–]?\s*(?:rs\.?|₹|inr)?\s*(\d{1,5})(?:\s*(?:\/-|rupees))?/i);
+  if (feeMatch) {
+    const amt = Number(feeMatch[1]);
+    if (amt === 0) fees = "₹0 (Free)";
+    else {
+      const scMatch = txt.match(/(?:sc\s*\/\s*st(?:\s*\/\s*ph|\s*\/\s*female)?)\s*[:\-–]?\s*(?:rs\.?|₹|nil|exempted|free)?\s*(\d{1,5}|nil|exempted|free)?/i);
+      const scAmt = scMatch && scMatch[1] ? (/nil|exempted|free/i.test(scMatch[1]) ? "₹0" : `₹${scMatch[1]}`) : "₹0";
+      fees = `₹${amt} / ${scAmt}`;
+    }
+  } else if (/no\s+(?:application\s+)?fee|fee\s*[:\-]?\s*(?:nil|free|exempted|₹\s*0|rs\.?\s*0\b)/i.test(txt)) {
+    fees = "₹0 (Free)";
+  }
+
+  let vacancy = "";
+  const vacMatch = txt.match(/(?:total\s*(?:post|posts|vacanc(?:y|ies))|no\.?\s*of\s*vacanc(?:y|ies))\s*[:\-–]?\s*(\d[\d,]{0,6})/i);
+  if (vacMatch) vacancy = `${vacMatch[1]} Posts`;
+
+  let experience = "Fresher";
+  const hasExp = /(\d+\s*(?:\+)?\s*(?:year|years|yr|yrs)\s*(?:of\s*)?(?:relevant\s*|post[- ]qualification\s*|work\s*)?experience|experience\s*(?:required|mandatory|essential))/i.test(txt);
+  const hasFresher = /\b(fresher|no\s+experience\s+required|fresh\s+graduates?)\b/i.test(txt);
+  if (hasExp && hasFresher) experience = "Both";
+  else if (hasExp) experience = "Experienced";
+
+  return { startDate, deadline, examDate, resultDate, fees, vacancy, experience };
 }
 
 function findPortalConfigByUrl(rawUrl = "") {
@@ -328,12 +370,16 @@ async function verifySingleUrlOnServer(targetUrl, queryText = "") {
     }
 
     // Read full document (many modern WP/Next portals place 40-380 KB of head/CSS before <h1>)
+    const isOfficialDomain = OFFICIAL_DOMAIN_RE.test(finalUrl);
     const rawHtml = (await response.text()).slice(0, 700000);
     const strippedHtml = stripHtmlChrome(rawHtml);
     const titleTag = decodeHtmlEntities(rawHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
     const h1Text = decodeHtmlEntities(strippedHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "");
     const visibleText = decodeHtmlEntities(strippedHtml);
-    const lowerText = `${titleTag} ${h1Text} ${visibleText}`.toLowerCase();
+    const rawMeta = rawHtml.slice(0, 12000).replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ");
+    const lowerText = `${titleTag} ${h1Text} ${visibleText} ${finalUrl} ${isOfficialDomain ? decodeHtmlEntities(rawMeta) : ""}`
+      .toLowerCase()
+      .replace(/([a-z0-9])-([a-z0-9])/g, "$1$2");
 
     if (/\b(404\s*not\s*found|page\s*not\s*found|error\s*404|nothing\s*found|sorry,\s*no\s*posts\s*matched)\b/i.test(lowerText.slice(0, 8000))) {
       return { ok: false, status: 404, finalUrl, reason: "soft_404" };
@@ -345,18 +391,17 @@ async function verifySingleUrlOnServer(targetUrl, queryText = "") {
     const keywords = buildKeywords(queryText);
     if (keywords.length > 0) {
       const hits = keywords.filter((kw) => lowerText.includes(kw)).length;
-      if (hits < Math.min(2, keywords.length)) {
+      const minRequired = isOfficialDomain ? 1 : Math.min(2, keywords.length);
+      if (hits < minRequired) {
         return { ok: false, status: response.status, finalUrl, reason: "keyword_mismatch" };
       }
     }
 
     const { officialUrl, notificationUrl } = extractOfficialLinksFromHtml(strippedHtml);
-    const deadlineMatch = visibleText.match(
-      /(?:last\s*date(?:\s+for\s+apply(?:\s+online)?)?|apply\s+last\s*date|closing\s*date|submission\s*deadline|last\s*date\s*to\s*apply)\s*[:\-–]?\s*(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})/i
-    );
-    const deadline = deadlineMatch ? deadlineMatch[1].trim() : "";
+    const extracted = extractStructuredMetadataFromText(visibleText);
     const hasNotificationSignals =
-      Boolean(notificationUrl || officialUrl || deadline) ||
+      isOfficialDomain ||
+      Boolean(notificationUrl || officialUrl || extracted.deadline || extracted.examDate || extracted.vacancy) ||
       /(last\s*date|apply\s*online|official\s*notification|advertisement|advt|application\s*fee|eligibility|vacanc|admit\s*card|result|answer\s*key|important\s*dates)/i.test(lowerText);
 
     return {
@@ -364,9 +409,15 @@ async function verifySingleUrlOnServer(targetUrl, queryText = "") {
       status: response.status,
       url: finalUrl,
       title: h1Text || titleTag,
-      officialUrl,
+      officialUrl: officialUrl || (isOfficialDomain ? finalUrl : ""),
       notificationUrl,
-      deadline,
+      deadline: extracted.deadline,
+      startDate: extracted.startDate,
+      examDate: extracted.examDate,
+      resultDate: extracted.resultDate,
+      fees: extracted.fees,
+      vacancy: extracted.vacancy,
+      experience: extracted.experience,
       hasAuthenticNotification: hasNotificationSignals
     };
   } catch (err) {

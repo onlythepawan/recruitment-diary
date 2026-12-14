@@ -39,6 +39,33 @@ const RECRUITMENT_KEYWORDS = /(recruitment|vacancy|exam|admit card|result|gate|s
 
 const AGGREGATOR_HOST_RE = /(sarkarinetwork\.com|sarkariresult\.|sarkarirojgar\.|sarkarihub\.|adda247\.com|bankersadda\.com|madeeasy\.in|resultbharat\.com|testbook\.com|youtube\.com|youtu\.be|google\.com|t\.me|whatsapp\.com|facebook\.com|instagram\.com|twitter\.com|x\.com)/i;
 
+function isLandingOrCategoryUrl(rawUrl = "") {
+  try {
+    const parsed = new URL(String(rawUrl).trim());
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return true;
+    const path = parsed.pathname.toLowerCase();
+    const cleanSeg = path.replace(/\//g, "");
+    if (!cleanSeg || cleanSeg.length < 6) return true;
+    if (parsed.search && /(\?|&)(s|q)=/i.test(parsed.search)) return true;
+    if (/^\/(category|tag|tags|author|page|feed|wp-json|wp-content|wp-admin)\b/i.test(path)) return true;
+    if (/^\/(todays-updates|latest-post|latest-jobs|latest-govt-engineering-jobs|jobs\/latest-post|admit-card|result|results|answer-key|syllabus|admission|admissions|privacy-policy|contact-us|contact|about-us|about|disclaimer|terms-and-conditions|terms)\/?$/i.test(path)) {
+      return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+function buildKeywords(text = "") {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/\b(2024|2025|2026|2027|recruitment|vacancy|vacancies|notification|online|form|apply|exam|examination|admission|batch|latest|update)\b/gi, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 3);
+}
+
 function extractOfficialUrlFromText(rawHtmlOrText = "") {
   const hrefMatch = String(rawHtmlOrText).match(/href=["'](https?:\/\/[^"'\s<>]+)["']/i);
   if (hrefMatch && !AGGREGATOR_HOST_RE.test(hrefMatch[1])) {
@@ -80,7 +107,7 @@ function extractPostsFromHtml(html, portalUrl) {
     } catch {
       continue;
     }
-    if (!/^https?:\/\//i.test(link) || seen.has(link)) continue;
+    if (!/^https?:\/\//i.test(link) || seen.has(link) || isLandingOrCategoryUrl(link)) continue;
     const title = decodeHtmlEntities(match[2]);
     if (!title || title.length < 16 || title.length > 145) continue;
     if (!RECRUITMENT_KEYWORDS.test(title)) continue;
@@ -156,6 +183,7 @@ async function fetchSinglePortalWp(portal) {
       const officialUrl = extractOfficialUrlFromText(rawExcerpt);
       const link = String(post?.link || "").trim();
       if (!title || !link || title.length < 16 || title.length > 145) continue;
+      if (isLandingOrCategoryUrl(link)) continue;
       if (!RECRUITMENT_KEYWORDS.test(title)) continue;
       posts.push({ title, link, excerpt, officialUrl });
     }
@@ -167,9 +195,136 @@ async function fetchSinglePortalWp(portal) {
   }
 }
 
+async function verifySingleUrlOnServer(targetUrl, queryText = "") {
+  if (!targetUrl || isLandingOrCategoryUrl(targetUrl)) {
+    return { ok: false, status: 400, reason: "landing_or_invalid_url" };
+  }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 3500);
+  try {
+    const response = await fetch(targetUrl, {
+      signal: controller.signal,
+      redirect: "follow",
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml"
+      }
+    });
+    clearTimeout(timeoutId);
+    const finalUrl = response.url || targetUrl;
+    if (!response.ok || isLandingOrCategoryUrl(finalUrl)) {
+      return { ok: false, status: response.status, finalUrl, reason: response.ok ? "redirected_to_landing" : "http_error" };
+    }
+    const html = (await response.text()).slice(0, 28000);
+    const lower = html.toLowerCase();
+    const headChunk = lower.slice(0, 6000);
+    if (/\b(404\s*not\s*found|page\s*not\s*found|error\s*404|nothing\s*found|sorry,\s*no\s*posts\s*matched)\b/i.test(headChunk)) {
+      return { ok: false, status: 404, finalUrl, reason: "soft_404" };
+    }
+    const keywords = buildKeywords(queryText);
+    if (keywords.length > 0) {
+      const hits = keywords.filter((kw) => lower.includes(kw)).length;
+      if (hits < Math.min(2, keywords.length)) {
+        return { ok: false, status: response.status, finalUrl, reason: "keyword_mismatch" };
+      }
+    }
+    return { ok: true, status: response.status, url: finalUrl };
+  } catch (err) {
+    clearTimeout(timeoutId);
+    return { ok: false, status: 0, reason: err?.name === "AbortError" ? "timeout" : "fetch_error" };
+  }
+}
+
+async function resolveDirectArticleAcrossPortals(queryText, preferredPortal = "") {
+  const keywords = buildKeywords(queryText);
+  if (keywords.length === 0) return { ok: false, url: "" };
+  const encodedQ = encodeURIComponent(keywords.slice(0, 6).join(" "));
+  const prefUpper = String(preferredPortal || "").toUpperCase().trim();
+
+  const orderedPortals = [...PORTAL_ENDPOINTS].sort((a, b) => {
+    if (prefUpper && a.name === prefUpper) return -1;
+    if (prefUpper && b.name === prefUpper) return 1;
+    return PORTAL_ENDPOINTS.indexOf(a) - PORTAL_ENDPOINTS.indexOf(b);
+  });
+
+  const searches = await Promise.allSettled(
+    orderedPortals.map(async (portal) => {
+      const origin = portal.wpApi.split("/wp-json/")[0];
+      const searchApi = `${origin}/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`;
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 3200);
+      try {
+        const res = await fetch(searchApi, {
+          signal: ctrl.signal,
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; RecruitmentDiaryBot/1.0)", "Accept": "application/json" }
+        });
+        clearTimeout(t);
+        if (!res.ok) return null;
+        const posts = await res.json();
+        if (!Array.isArray(posts)) return null;
+        for (const post of posts) {
+          const link = String(post?.link || "").trim();
+          const title = decodeHtmlEntities(post?.title?.rendered || "");
+          if (!link || !title || isLandingOrCategoryUrl(link)) continue;
+          const lowerTitle = title.toLowerCase();
+          const hits = keywords.filter((kw) => lowerTitle.includes(kw)).length;
+          if (hits >= Math.min(2, keywords.length)) {
+            const rawExcerpt = post?.excerpt?.rendered || "";
+            return {
+              portal: portal.name,
+              url: link,
+              title,
+              officialUrl: extractOfficialUrlFromText(rawExcerpt)
+            };
+          }
+        }
+        return null;
+      } catch {
+        clearTimeout(t);
+        return null;
+      }
+    })
+  );
+
+  for (const resItem of searches) {
+    if (resItem.status !== "fulfilled" || !resItem.value) continue;
+    const candidate = resItem.value;
+    const verified = await verifySingleUrlOnServer(candidate.url, queryText);
+    if (verified.ok) {
+      return {
+        ok: true,
+        portal: candidate.portal,
+        url: verified.url || candidate.url,
+        title: candidate.title,
+        officialUrl: candidate.officialUrl || ""
+      };
+    }
+  }
+  return { ok: false, url: "" };
+}
+
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=900");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
+  const urlObj = new URL(req.url || "/", "https://recruitmentdiary.vercel.app");
+  const action = (urlObj.searchParams.get("action") || "portals").toLowerCase();
+
+  if (action === "verify") {
+    res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=1800");
+    const targetUrl = urlObj.searchParams.get("url") || "";
+    const queryText = urlObj.searchParams.get("q") || "";
+    const result = await verifySingleUrlOnServer(targetUrl, queryText);
+    return res.status(200).json(result);
+  }
+
+  if (action === "resolve") {
+    res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=1800");
+    const queryText = urlObj.searchParams.get("q") || "";
+    const preferredPortal = urlObj.searchParams.get("portal") || "";
+    const result = await resolveDirectArticleAcrossPortals(queryText, preferredPortal);
+    return res.status(200).json(result);
+  }
+
+  res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=900");
 
   const settledResults = await Promise.allSettled(
     PORTAL_ENDPOINTS.map((portal) => fetchSinglePortalWp(portal))

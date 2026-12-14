@@ -178,6 +178,23 @@
               <span id="chev-hub-sec-backup" class="text-xs font-extrabold text-slate-500 transition-transform">▸</span>
             </button>
             <div id="hub-sec-backup" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+              <!-- 500 MB STORAGE CAPACITY & REMAINING SPACE INDICATOR -->
+              <div class="p-2 rounded-xl bg-indigo-50/75 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/60 space-y-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 flex items-center gap-1">
+                    <span>🗄️</span> STORAGE (500 MB CAP)
+                  </span>
+                  <span id="hub-storage-used-text" class="text-[9px] font-extrabold tabular-nums text-indigo-700 dark:text-indigo-200">0.00 MB used</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200/90 dark:bg-slate-800 overflow-hidden">
+                  <div id="hub-storage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-indigo-500 transition-all duration-300" style="width: 1%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-1.5 text-[8.5px] font-bold">
+                  <span id="hub-storage-remaining-text" class="text-emerald-700 dark:text-emerald-300 tabular-nums">500.00 MB left</span>
+                  <span id="hub-storage-breakdown-text" class="text-slate-500 dark:text-slate-400 truncate">0C • 0T • 0N</span>
+                </div>
+              </div>
+
               <div class="grid grid-cols-2 gap-1.5">
                 <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold uppercase text-slate-800 dark:text-slate-200 transition text-center whitespace-nowrap">
                   EXPORT JSON
@@ -3817,7 +3834,21 @@
 
     function isGenericPortalLandingUrl(url) {
       if (!isValidHttpUrl(url)) return true;
-      return /^https?:\/\/(www\.)?(sarkarinetwork\.com\/?(todays-updates\/?|\?s=.*)?|sarkariresult\.com\/?(latestjob\/?)?|sarkariresult\.com\.cm\/?(\?s=.*)?|resultbharat\.com\/?|sarkarirojgar\.com\.in\/?(\?s=.*)?|sarkarihub\.net\/?(\?s=.*)?|madeeasy\.in\/?(latest-govt-engineering-jobs\/?|blog\/?(\?s=.*)?)?|adda247\.com\/?(jobs\/latest-post\/?|\?s=.*)?|testbook\.com\/?(news\/sarkari-job-alerts\/?|search\?q=.*)?|google\.com\/search.*)$/i.test(url.trim());
+      try {
+        const parsed = new URL(url.trim());
+        const path = parsed.pathname.toLowerCase();
+        const cleanSeg = path.replace(/\//g, "");
+        if (!cleanSeg || cleanSeg.length < 6) return true;
+        if (parsed.search && /(\?|&)(s|q)=/i.test(parsed.search)) return true;
+        if (/google\.com$/i.test(parsed.hostname) && /\/search/i.test(path)) return true;
+        if (/^\/(category|tag|tags|author|page|feed|wp-json|wp-content|wp-admin)\b/i.test(path)) return true;
+        if (/^\/(todays-updates|latest-post|latest-jobs|latest-govt-engineering-jobs|jobs\/latest-post|news\/sarkari-job-alerts|admit-card|result|results|answer-key|syllabus|admission|admissions|privacy-policy|contact-us|contact|about-us|about|disclaimer|terms-and-conditions|terms)\/?$/i.test(path)) {
+          return true;
+        }
+        return false;
+      } catch {
+        return true;
+      }
     }
 
     function getPortalFallbackSearchUrl(portalName, cleanTitle) {
@@ -3849,12 +3880,27 @@
     }
 
     async function verifyUrlLive(url, expectedKeywords = []) {
-      if (!isValidHttpUrl(url)) return false;
-      if (verifiedUrlCache.has(url)) return verifiedUrlCache.get(url);
+      if (!isValidHttpUrl(url) || isGenericPortalLandingUrl(url)) return false;
+      const kwList = Array.isArray(expectedKeywords) ? expectedKeywords.filter(k => k && k.length >= 3) : [];
+      const cacheKey = `${url}::${kwList.slice(0, 4).join(",")}`;
+      if (verifiedUrlCache.has(cacheKey)) return verifiedUrlCache.get(cacheKey);
 
-      if (/^https:\/\/(www\.youtube\.com\/results|www\.google\.com\/search|sarkarinetwork\.com\/\?s=|sarkariresult\.com\.cm\/\?s=|sarkarirojgar\.com\.in\/\?s=|sarkarihub\.net\/\?s=|www\.adda247\.com\/\?s=|www\.madeeasy\.in\/blog\/\?s=|testbook\.com\/search)/i.test(url)) {
-        verifiedUrlCache.set(url, true);
-        return true;
+      if (/^https?:$/i.test(window.location.protocol)) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5000);
+        try {
+          const qParam = encodeURIComponent(kwList.join(" "));
+          const res = await fetch(`/api/fetch-portals?action=verify&url=${encodeURIComponent(url)}&q=${qParam}`, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            const isOk = Boolean(data && data.ok);
+            verifiedUrlCache.set(cacheKey, isOk);
+            return isOk;
+          }
+        } catch {
+          clearTimeout(timer);
+        }
       }
 
       const probes = [
@@ -3864,7 +3910,7 @@
 
       for (const buildProbe of probes) {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 5500);
+        const timer = setTimeout(() => ctrl.abort(), 5000);
         try {
           const probeUrl = buildProbe(url);
           const res = await fetch(probeUrl, { signal: ctrl.signal, cache: "no-store" });
@@ -3882,41 +3928,61 @@
           }
 
           if (httpCode >= 400 || !bodyText || bodyText.length < 300) {
-            verifiedUrlCache.set(url, false);
+            verifiedUrlCache.set(cacheKey, false);
             return false;
           }
 
           const lowerBody = bodyText.toLowerCase();
           const is404OrEmpty = /\b(404\s*not\s*found|page\s*not\s*found|error\s*404|nothing\s*found|no\s*results\s*found|sorry,\s*no\s*posts\s*matched)\b/i.test(lowerBody.slice(0, 6000));
           if (is404OrEmpty) {
-            verifiedUrlCache.set(url, false);
+            verifiedUrlCache.set(cacheKey, false);
             return false;
           }
 
-          if (Array.isArray(expectedKeywords) && expectedKeywords.length > 0) {
-            const matched = expectedKeywords.some(kw => kw.length >= 3 && lowerBody.includes(kw.toLowerCase()));
-            if (!matched) {
-              verifiedUrlCache.set(url, false);
+          if (kwList.length > 0) {
+            const hits = kwList.filter(kw => lowerBody.includes(kw.toLowerCase())).length;
+            if (hits < Math.min(2, kwList.length)) {
+              verifiedUrlCache.set(cacheKey, false);
               return false;
             }
           }
 
-          verifiedUrlCache.set(url, true);
+          verifiedUrlCache.set(cacheKey, true);
           return true;
         } catch {
           clearTimeout(timer);
         }
       }
 
-      const parsedHost = new URL(url).hostname;
-      const isTrustedPortalOrGov = /\.(gov\.in|nic\.in|ac\.in|org\.in|co\.in|edu\.in|ibps\.in|rrbapply\.gov\.in|ssc\.gov\.in|youtube\.com|sarkarinetwork\.com|sarkariresult\.com\.cm|resultbharat\.com|sarkarirojgar\.com\.in|sarkarihub\.net|madeeasy\.in|adda247\.com|bankersadda\.com|testbook\.com)$/i.test(parsedHost);
-      verifiedUrlCache.set(url, isTrustedPortalOrGov);
-      return isTrustedPortalOrGov;
+      verifiedUrlCache.set(cacheKey, false);
+      return false;
     }
 
     async function resolveDirectPortalArticleLive(portalName, cleanTitle) {
-      const p = (portalName || "SARKARI NETWORK").toUpperCase().trim();
+      const p = (portalName || "").toUpperCase().trim();
       const shortQuery = buildConciseSearchQuery(cleanTitle) || cleanTitle;
+
+      if (/^https?:$/i.test(window.location.protocol)) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6500);
+        try {
+          const res = await fetch(
+            `/api/fetch-portals?action=resolve&q=${encodeURIComponent(shortQuery)}&portal=${encodeURIComponent(p)}`,
+            { signal: ctrl.signal }
+          );
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && isDirectPortalArticleUrl(data.url)) {
+              return { url: data.url, portal: data.portal, officialUrl: data.officialUrl || "" };
+            }
+            return null;
+          }
+        } catch {
+          clearTimeout(timer);
+        }
+      }
+
       const encodedQ = encodeURIComponent(shortQuery);
       const prioritySearchQueue = [
         { name: "SARKARI NETWORK", wp: `https://sarkarinetwork.com/wp-json/wp/v2/posts?search=${encodedQ}&per_page=5`, html: "https://sarkarinetwork.com/todays-updates/" },
@@ -3928,8 +3994,8 @@
       ];
 
       prioritySearchQueue.sort((a, b) => {
-        if (a.name === p) return -1;
-        if (b.name === p) return 1;
+        if (p && a.name === p) return -1;
+        if (p && b.name === p) return 1;
         return getPortalPriorityRank(a.name) - getPortalPriorityRank(b.name);
       });
 
@@ -3955,10 +4021,11 @@
               for (const post of posts) {
                 const link = (post?.link || "").trim();
                 const titleHtml = (post?.title?.rendered || "").toLowerCase();
-                if (!isValidHttpUrl(link) || isGenericPortalLandingUrl(link)) continue;
+                if (!isDirectPortalArticleUrl(link)) continue;
                 const matchHits = keywords.filter(kw => titleHtml.includes(kw)).length;
                 if (matchHits >= Math.min(2, keywords.length)) {
-                  return { url: link, portal: source.name };
+                  const officialUrl = extractOfficialApplyUrlFromContext(post?.excerpt?.rendered || "");
+                  return { url: link, portal: source.name, officialUrl };
                 }
               }
             } catch {
@@ -3966,50 +4033,22 @@
             }
           }
         }
-
-        if (source.html && keywords.length > 0) {
-          try {
-            const html = await fetchHtmlThroughBrowserProxies(source.html, source.html);
-            if (html) {
-              const parser = new DOMParser();
-              const doc = parser.parseFromString(html, "text/html");
-              const anchors = Array.from(doc.querySelectorAll("a[href]"));
-              let bestHref = null;
-              let bestHits = 0;
-              for (const a of anchors) {
-                const rawHref = (a.getAttribute("href") || "").trim();
-                const anchorText = (a.textContent || "").toLowerCase();
-                if (!rawHref || /^(javascript:|mailto:|#)/i.test(rawHref)) continue;
-                let fullHref = rawHref;
-                try {
-                  fullHref = new URL(rawHref, source.html).toString();
-                } catch {
-                  continue;
-                }
-                if (!isValidHttpUrl(fullHref) || isGenericPortalLandingUrl(fullHref)) continue;
-                const combined = `${anchorText} ${fullHref.toLowerCase()}`;
-                const hits = keywords.filter(kw => combined.includes(kw)).length;
-                if (hits >= Math.min(2, keywords.length) && hits > bestHits) {
-                  bestHits = hits;
-                  bestHref = fullHref;
-                }
-              }
-              if (bestHref) return { url: bestHref, portal: source.name };
-            }
-          } catch {}
-        }
       }
 
       return null;
     }
 
     async function verifyAndRepairRecordLinks(rec) {
-      if (!rec) return rec;
+      if (!rec) return { rec, updated: false };
       const cleanTitle = normalizeRecruitmentTitle(rec.title || "Government Recruitment 2026");
       const rawPortalUpper = (rec.portal || "SARKARI NETWORK").toUpperCase().trim();
       const verifiedPreset = DIRECT_RECORD_VERIFIED_LINKS[rec.id];
       const masterMatch = MASTER_RECORDS.find(m => m.id === rec.id);
       const mappedOrg = resolveAuthenticOrgUrls(cleanTitle);
+      const keywords = (buildConciseSearchQuery(cleanTitle) || cleanTitle)
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(w => w.length >= 3);
 
       let updated = false;
 
@@ -4023,62 +4062,69 @@
         rawPortalUpper === "TESTBOOK" ||
         /(resultbharat\.com|testbook\.com)/i.test(rec.detailsUrl || "")
       ) {
-        if (verifiedPreset && verifiedPreset.portal && verifiedPreset.detailsUrl) {
+        if (verifiedPreset && verifiedPreset.portal && isDirectPortalArticleUrl(verifiedPreset.detailsUrl)) {
           rec.portal = verifiedPreset.portal;
           rec.detailsUrl = verifiedPreset.detailsUrl;
-          updated = true;
-        } else if (mappedOrg && mappedOrg.portalFallback) {
-          rec.portal = mappedOrg.portal || "SARKARI NETWORK";
-          rec.detailsUrl = mappedOrg.portalFallback;
-          updated = true;
         } else {
-          rec.portal = "SARKARI NETWORK";
-          rec.detailsUrl = getPortalFallbackSearchUrl("SARKARI NETWORK", cleanTitle);
-          updated = true;
+          rec.detailsUrl = "";
         }
+        rec.linkVerified = false;
+        updated = true;
       }
 
       const portalName = (rec.portal || "SARKARI NETWORK").toUpperCase().trim();
 
-      if (verifiedPreset && (!rec.userEdited || isGenericPortalLandingUrl(rec.detailsUrl) || /(resultbharat\.com|testbook\.com)/i.test(rec.detailsUrl || ""))) {
+      if (verifiedPreset && (!rec.userEdited || isGenericPortalLandingUrl(rec.detailsUrl))) {
         if (verifiedPreset.portal && rec.portal !== verifiedPreset.portal) {
           rec.portal = verifiedPreset.portal;
           updated = true;
         }
-        if (rec.detailsUrl !== verifiedPreset.detailsUrl) {
+        if (isDirectPortalArticleUrl(verifiedPreset.detailsUrl) && rec.detailsUrl !== verifiedPreset.detailsUrl) {
           rec.detailsUrl = verifiedPreset.detailsUrl;
           updated = true;
         }
-        if (rec.applyUrl !== verifiedPreset.applyUrl) {
+        if (verifiedPreset.applyUrl && rec.applyUrl !== verifiedPreset.applyUrl) {
           rec.applyUrl = verifiedPreset.applyUrl;
           updated = true;
         }
-        if (rec.videoUrl !== verifiedPreset.videoUrl) {
+        if (verifiedPreset.videoUrl && rec.videoUrl !== verifiedPreset.videoUrl) {
           rec.videoUrl = verifiedPreset.videoUrl;
           updated = true;
         }
       }
 
-      const rawDetails = (rec.detailsUrl || "").trim();
-      if (isGenericPortalLandingUrl(rawDetails) || /(resultbharat\.com|testbook\.com)/i.test(rawDetails)) {
+      const candidateDetails = (rec.detailsUrl || "").trim();
+      let isCurrentAlive = false;
+      if (isDirectPortalArticleUrl(candidateDetails)) {
+        isCurrentAlive = await verifyUrlLive(candidateDetails, keywords);
+      }
+
+      if (isCurrentAlive) {
+        if (rec.linkVerified !== true) {
+          rec.linkVerified = true;
+          updated = true;
+        }
+      } else {
         const resolvedArticle = await resolveDirectPortalArticleLive(portalName, cleanTitle);
-        if (resolvedArticle && resolvedArticle.url) {
+        if (resolvedArticle && isDirectPortalArticleUrl(resolvedArticle.url)) {
           rec.detailsUrl = resolvedArticle.url;
-          if (resolvedArticle.portal && getPortalPriorityRank(resolvedArticle.portal) <= getPortalPriorityRank(rec.portal)) {
+          if (resolvedArticle.portal) {
             rec.portal = resolvedArticle.portal;
           }
-          updated = true;
-        } else if (masterMatch && !isGenericPortalLandingUrl(masterMatch.detailsUrl) && !/(resultbharat\.com|testbook\.com)/i.test(masterMatch.detailsUrl || "")) {
-          rec.portal = masterMatch.portal || rec.portal;
-          rec.detailsUrl = masterMatch.detailsUrl;
-          updated = true;
-        } else if (mappedOrg && mappedOrg.portalFallback) {
-          rec.portal = mappedOrg.portal || rec.portal;
-          rec.detailsUrl = mappedOrg.portalFallback;
+          if (resolvedArticle.officialUrl && !isDirectOfficialApplyUrl(rec.applyUrl)) {
+            rec.applyUrl = resolvedArticle.officialUrl;
+          }
+          rec.linkVerified = true;
           updated = true;
         } else {
-          rec.detailsUrl = getPortalFallbackSearchUrl(portalName, cleanTitle);
-          updated = true;
+          if (rec.detailsUrl !== "") {
+            rec.detailsUrl = "";
+            updated = true;
+          }
+          if (rec.linkVerified !== false) {
+            rec.linkVerified = false;
+            updated = true;
+          }
         }
       }
 
@@ -4087,12 +4133,15 @@
         if (mappedOrg && mappedOrg.apply) {
           rec.applyUrl = mappedOrg.apply;
           updated = true;
-        } else if (masterMatch && isValidHttpUrl(masterMatch.applyUrl)) {
+        } else if (masterMatch && isDirectOfficialApplyUrl(masterMatch.applyUrl)) {
           rec.applyUrl = masterMatch.applyUrl;
           updated = true;
         } else {
-          rec.applyUrl = getOfficialApplyFallbackUrl(cleanTitle);
-          updated = true;
+          const fallbackApply = getOfficialApplyFallbackUrl(cleanTitle);
+          if (rec.applyUrl !== fallbackApply) {
+            rec.applyUrl = fallbackApply;
+            updated = true;
+          }
         }
       }
 
@@ -4110,10 +4159,17 @@
 
     async function verifyAndRepairAllRecordsBatch() {
       let anyUpdated = false;
-      for (const rec of records) {
-        const res = await verifyAndRepairRecordLinks(rec);
-        if (res && res.updated) anyUpdated = true;
+      const queue = [...records];
+      const concurrency = 4;
+      async function worker() {
+        while (queue.length > 0) {
+          const rec = queue.shift();
+          if (!rec) break;
+          const res = await verifyAndRepairRecordLinks(rec);
+          if (res && res.updated) anyUpdated = true;
+        }
       }
+      await Promise.all(Array.from({ length: concurrency }, worker));
       if (anyUpdated) {
         persistData();
         renderMonthPills();
@@ -4138,14 +4194,16 @@
       }
 
       const rawDetails = (rec?.detailsUrl || "").trim();
-      let detailsUrl = rawDetails;
-      if (verifiedPreset && (!rec?.userEdited || isGenericPortalLandingUrl(rawDetails) || /(resultbharat\.com|testbook\.com)/i.test(rawDetails))) {
+      let detailsUrl = "";
+      if (rec?.linkVerified === false) {
+        detailsUrl = "";
+      } else if (isDirectPortalArticleUrl(rawDetails) && !/sarkariresult\.com(?!\.cm)|resultbharat\.com|testbook\.com/i.test(rawDetails)) {
+        detailsUrl = rawDetails;
+      } else if (verifiedPreset && (!rec?.userEdited || isGenericPortalLandingUrl(rawDetails)) && isDirectPortalArticleUrl(verifiedPreset.detailsUrl)) {
         detailsUrl = verifiedPreset.detailsUrl;
         portalName = verifiedPreset.portal || portalName;
-      } else if (isGenericPortalLandingUrl(rawDetails) || /sarkariresult\.com(?!\.cm)|resultbharat\.com|testbook\.com/i.test(rawDetails)) {
-        detailsUrl = (masterMatch && !isGenericPortalLandingUrl(masterMatch.detailsUrl) && !/(resultbharat\.com|testbook\.com)/i.test(masterMatch.detailsUrl || ""))
-          ? masterMatch.detailsUrl
-          : (mappedOrg?.portalFallback || getPortalFallbackSearchUrl(portalName, cleanTitle));
+      } else if (masterMatch && isDirectPortalArticleUrl(masterMatch.detailsUrl) && !/sarkariresult\.com(?!\.cm)|resultbharat\.com|testbook\.com/i.test(masterMatch.detailsUrl || "")) {
+        detailsUrl = masterMatch.detailsUrl;
       }
 
       const rawApply = (rec?.applyUrl || "").trim();
@@ -4168,7 +4226,13 @@
           : getVerifiedVideoFallbackUrl(cleanTitle);
       }
 
-      return { detailsUrl, applyUrl, videoUrl, portalLabel: portalName };
+      return {
+        detailsUrl,
+        applyUrl,
+        videoUrl,
+        portalLabel: portalName,
+        portalUnverified: !detailsUrl
+      };
     }
 
     async function handleCardSmartLinkOpen(event, recordId, linkType) {
@@ -4184,20 +4248,32 @@
       if (linkType === "apply") targetUrl = links.applyUrl;
       else if (linkType === "video") targetUrl = links.videoUrl;
 
-      if (linkType === "portal" && isGenericPortalLandingUrl(targetUrl)) {
+      if (linkType === "portal" && (!targetUrl || isGenericPortalLandingUrl(targetUrl))) {
         const cleanTitle = normalizeRecruitmentTitle(rec.title || "");
-        showToast("Resolving direct recruitment detail page...");
-        const directRes = await resolveDirectPortalArticleLive(rec.portal || "SARKARI NETWORK", cleanTitle);
-        if (directRes && directRes.url) {
-          targetUrl = directRes.url;
+        showToast("Checking portals by priority for verified recruitment page...");
+        const directRes = await resolveDirectPortalArticleLive("", cleanTitle);
+        if (directRes && isDirectPortalArticleUrl(directRes.url)) {
           rec.detailsUrl = directRes.url;
-          if (directRes.portal && getPortalPriorityRank(directRes.portal) <= getPortalPriorityRank(rec.portal)) {
-            rec.portal = directRes.portal;
+          rec.portal = directRes.portal || rec.portal;
+          rec.linkVerified = true;
+          if (directRes.officialUrl && !isDirectOfficialApplyUrl(rec.applyUrl)) {
+            rec.applyUrl = directRes.officialUrl;
           }
           persistData();
           renderMonthPills();
           renderApp();
+          const win = window.open(directRes.url, "_blank", "noopener,noreferrer");
+          if (!win) {
+            showToast(`Verified on ${rec.portal}! Tap ${rec.portal} again to open.`);
+          }
+        } else {
+          rec.detailsUrl = "";
+          rec.linkVerified = false;
+          persistData();
+          renderApp();
+          showToast("No verified detail page found on any portal yet.");
         }
+        return;
       }
 
       const win = window.open(targetUrl, "_blank", "noopener,noreferrer");
@@ -4425,6 +4501,7 @@
           } catch {
             continue;
           }
+          if (!isDirectPortalArticleUrl(fullUrl)) continue;
 
           const parentText = (a.closest("li, tr, article, div")?.textContent || "").replace(/\s+/g, " ").trim();
           const candidateRec = buildRecordFromPortalLink(cleanTitle, fullUrl, portal, "", parentText);
@@ -5673,7 +5750,7 @@
     function loadInitialData() {
       const STORAGE_KEY = "rd_pro_records_v12_exam_result_dates";
       const MASTER_SYNC_REV_KEY = "rd_pro_master_rev_v1";
-      const CURRENT_MASTER_REV = "2026-12-14-v2";
+      const CURRENT_MASTER_REV = "2026-12-15-v3";
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         const savedRev = localStorage.getItem(MASTER_SYNC_REV_KEY) || "";
@@ -5738,12 +5815,63 @@
       try { localStorage.setItem(MASTER_SYNC_REV_KEY, CURRENT_MASTER_REV); } catch {}
     }
 
+    function renderStorageCapacityIndicator() {
+      const usedEl = document.getElementById("hub-storage-used-text");
+      const remEl = document.getElementById("hub-storage-remaining-text");
+      const barEl = document.getElementById("hub-storage-progress-bar");
+      const breakdownEl = document.getElementById("hub-storage-breakdown-text");
+      if (!usedEl && !remEl && !barEl && !breakdownEl) return;
+
+      const MAX_BYTES = 500 * 1024 * 1024;
+      let totalBytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || "";
+          if (!k.startsWith("rd_pro_")) continue;
+          const v = localStorage.getItem(k) || "";
+          totalBytes += new Blob([k, v]).size;
+        }
+      } catch {
+        try {
+          const fallbackPayload = JSON.stringify({
+            records,
+            trashedRecords,
+            appNotifications,
+            archivedNotifications,
+            timeVersionHistory,
+            customPortalSources
+          });
+          totalBytes = new Blob([fallbackPayload]).size;
+        } catch {}
+      }
+
+      const usedMb = totalBytes / (1024 * 1024);
+      const remMb = Math.max(0, (MAX_BYTES - totalBytes) / (1024 * 1024));
+      const pct = Math.min(100, Math.max(totalBytes > 0 ? 1 : 0, (totalBytes / MAX_BYTES) * 100));
+
+      if (usedEl) {
+        usedEl.textContent = usedMb < 0.1
+          ? `${(totalBytes / 1024).toFixed(1)} KB used`
+          : `${usedMb.toFixed(2)} MB used`;
+      }
+      if (remEl) {
+        remEl.textContent = `${remMb.toFixed(2)} MB left`;
+      }
+      if (barEl) {
+        barEl.style.width = `${pct.toFixed(2)}%`;
+      }
+      if (breakdownEl) {
+        breakdownEl.textContent = `${records.length}C • ${trashedRecords.length}T • ${timeVersionHistory.length}V • ${appNotifications.length}N`;
+      }
+    }
+
     function persistData() {
       try {
         localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
       } catch (e) {
         console.warn("Unable to save to localStorage:", e);
       }
+      renderStorageCapacityIndicator();
     }
 
     function loadPortalSources() {
@@ -5771,6 +5899,7 @@
       renderCustomPortalList();
       renderTrashBinList();
       renderMonthPills();
+      renderStorageCapacityIndicator();
       popup.classList.toggle("hidden");
     }
 
@@ -5805,7 +5934,10 @@
           el.classList.toggle("hidden");
           if (chev) chev.style.transform = isOpening ? "rotate(90deg)" : "rotate(0deg)";
           if (isOpening && id === "hub-sec-trash") renderTrashBinList();
-          if (isOpening && id === "hub-sec-backup") renderTimeVersionsList();
+          if (isOpening && id === "hub-sec-backup") {
+            renderStorageCapacityIndicator();
+            renderTimeVersionsList();
+          }
         } else {
           el.classList.add("hidden");
           if (chev) chev.style.transform = "rotate(0deg)";
@@ -6465,6 +6597,7 @@
                     let pNew = 0;
                     for (const rawPost of pResult.posts) {
                       const candidateRec = buildRecordFromPortalLink(rawPost.title, rawPost.link, matchedSrc, "Vercel-API", rawPost.excerpt || "", rawPost.officialUrl || "");
+                      if (!isDirectPortalArticleUrl(candidateRec.detailsUrl)) continue;
                       if (!isComputerScienceEligibleRecord(candidateRec) || isRecordTrashedOrDeleted(candidateRec)) continue;
                       const incomingMilestone = candidateRec.incomingMilestoneType || detectLifecycleMilestoneType(candidateRec.rawAnnouncementTitle || candidateRec.title);
                       candidateRec.title = normalizeBaseRecruitmentTitle(candidateRec.title) || candidateRec.title;
@@ -6474,6 +6607,10 @@
                       } else if (incomingMilestone) {
                         const fp = getCoreApplicationFingerprint(candidateRec.title);
                         if (fp && fingerprintSet.has(fp)) continue;
+                        const kws = (buildConciseSearchQuery(candidateRec.title) || candidateRec.title).toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+                        const verifiedOk = await verifyUrlLive(candidateRec.detailsUrl, kws);
+                        if (!verifiedOk) continue;
+                        candidateRec.linkVerified = true;
                         records.unshift(candidateRec);
                         existingMap.set(candidateRec.id, candidateRec);
                         if (fp) fingerprintSet.add(fp);
@@ -6483,6 +6620,10 @@
                       } else if (hasDecidedDeadline(candidateRec)) {
                         const fp = getCoreApplicationFingerprint(candidateRec.title);
                         if (fp && fingerprintSet.has(fp)) continue;
+                        const kws = (buildConciseSearchQuery(candidateRec.title) || candidateRec.title).toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+                        const verifiedOk = await verifyUrlLive(candidateRec.detailsUrl, kws);
+                        if (!verifiedOk) continue;
+                        candidateRec.linkVerified = true;
                         records.unshift(candidateRec);
                         existingMap.set(candidateRec.id, candidateRec);
                         if (fp) fingerprintSet.add(fp);
@@ -6557,6 +6698,7 @@
                 const fp = getCoreApplicationFingerprint(item.title);
                 if (fp && fingerprintSet.has(fp)) continue;
                 await verifyAndRepairRecordLinks(item);
+                if (item.linkVerified !== true || !isDirectPortalArticleUrl(item.detailsUrl)) continue;
                 records.unshift(item);
                 existingMap.set(item.id, item);
                 if (fp) fingerprintSet.add(fp);
@@ -6568,6 +6710,7 @@
                 const fp = getCoreApplicationFingerprint(item.title);
                 if (fp && fingerprintSet.has(fp)) continue;
                 await verifyAndRepairRecordLinks(item);
+                if (item.linkVerified !== true || !isDirectPortalArticleUrl(item.detailsUrl)) continue;
                 records.unshift(item);
                 existingMap.set(item.id, item);
                 if (fp) fingerprintSet.add(fp);
@@ -6673,7 +6816,7 @@
 
     function renderRecordCard(rec) {
       const theme = getStatusTheme(rec.status);
-      const { detailsUrl, applyUrl, videoUrl, portalLabel } = getSafeCardLinks(rec);
+      const { detailsUrl, applyUrl, videoUrl, portalLabel, portalUnverified } = getSafeCardLinks(rec);
       const topRightTimer = renderDeadlinePill(rec);
 
       const quickStatusChoices = [
@@ -6755,10 +6898,17 @@
                   <span class="text-rose-400 text-[9px]">▶</span>
                   <span class="truncate">VIDEO</span>
                 </a>
-                <a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate">
-                  <span class="truncate">${escapeHtml(portalLabel)}</span>
-                  <span class="opacity-70 shrink-0">↗</span>
-                </a>
+                ${portalUnverified
+                  ? `<button type="button" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" class="py-1.5 px-2 rounded-xl bg-slate-100/80 hover:bg-amber-50 dark:bg-slate-800/80 dark:hover:bg-amber-950/40 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate" data-tip="No verified portal page yet — tap to recheck">
+                      <span class="truncate">UNVERIFIED</span>
+                      <span class="opacity-70 shrink-0">↻</span>
+                    </button>`
+                  : `<a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate">
+                      ${rec.linkVerified === true ? `<span class="text-emerald-500 text-[9px] shrink-0">✓</span>` : ""}
+                      <span class="truncate">${escapeHtml(portalLabel)}</span>
+                      <span class="opacity-70 shrink-0">↗</span>
+                    </a>`
+                }
                 <a href="${escapeHtml(applyUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'apply')" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-xl bg-gradient-to-r from-indigo-50/90 via-violet-50/85 to-purple-50/80 hover:from-indigo-100/90 hover:via-violet-100/85 hover:to-purple-100/80 dark:from-indigo-950/55 dark:via-violet-950/50 dark:to-purple-950/45 dark:hover:from-indigo-900/65 dark:hover:to-violet-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-700/65 text-[10px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-1 transition-all truncate shadow-[0_3px_12px_-3px_rgba(99,102,241,0.22)] hover:shadow-[0_5px_16px_-3px_rgba(99,102,241,0.32)]">
                   <span class="truncate">APPLY</span>
                   <span class="text-indigo-400 dark:text-indigo-300 shrink-0">↗</span>

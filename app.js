@@ -550,10 +550,27 @@
 
     function applyUserPrefsToUi() {
       applyThemeFromMode();
-      if (document && document.documentElement) {
-        const sc = Number(userPrefs.fontScale) || 100;
-        document.documentElement.style.fontSize = `${sc}%`;
+      const sc = Math.max(85, Math.min(120, Number(userPrefs.fontScale) || 100));
+      const scaleFactor = sc / 100;
+      if (document && document.documentElement && document.documentElement.style) {
+        if (typeof document.documentElement.style.setProperty === "function") {
+          document.documentElement.style.setProperty("--rd-ui-scale", String(scaleFactor));
+        } else {
+          document.documentElement.style["--rd-ui-scale"] = String(scaleFactor);
+        }
       }
+      const mainEl = (document && document.querySelector) ? document.querySelector("main") : null;
+      if (mainEl && mainEl.style) {
+        mainEl.style.zoom = String(scaleFactor);
+      }
+      const bottomTabsEl = (document && document.getElementById) ? document.getElementById("desktop-tabs") : null;
+      if (bottomTabsEl && bottomTabsEl.style) {
+        bottomTabsEl.style.zoom = String(scaleFactor);
+      }
+      const decBtn = document.getElementById("font-dec-btn");
+      const incBtn = document.getElementById("font-inc-btn");
+      if (decBtn) decBtn.classList.toggle("opacity-40", sc <= 85);
+      if (incBtn) incBtn.classList.toggle("opacity-40", sc >= 120);
       const kpiStrip = document.getElementById("kpi-strip-section");
       if (kpiStrip) kpiStrip.classList.toggle("hidden", !userPrefs.showKpis);
 

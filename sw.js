@@ -1,4 +1,4 @@
-const CACHE_NAME = "rd-network-first-v2";
+const CACHE_NAME = "rd-network-first-v3";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

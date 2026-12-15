@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Recruitment Diary</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -334,6 +335,21 @@
           </svg>
         </button>
 
+        <button
+          type="button"
+          id="top-cloud-auth-btn"
+          onclick="openCloudAuthModal()"
+          data-tip="Cloud Sync"
+          aria-label="Cloud Account & Sync"
+          class="relative p-2 rounded-xl bg-indigo-50/90 hover:bg-indigo-100/90 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/60 shadow-2xs transition shrink-0 flex items-center justify-center"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="cloud-auth-status-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900"></span>
+        </button>
+
         <!-- MERGED CALENDAR + LIVE FETCH ICON BUTTON & DROPDOWN -->
         <div class="relative shrink-0" onclick="event.stopPropagation()">
           <button
@@ -601,6 +617,69 @@
   <!-- ==================== TOAST / MESSAGE BANNER ==================== -->
   <div id="toast-box" class="fixed bottom-20 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface text-slate-800 dark:text-white text-xs font-medium shadow-[0_12px_32px_-8px_rgba(99,102,241,0.35)] border border-indigo-200 dark:border-slate-700"></div>
 
+  <!-- ==================== CLOUD ACCOUNT & SYNC MODAL (SUPABASE) ==================== -->
+  <div id="cloud-auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-xs" onclick="closeCloudAuthModal()"></div>
+    <div class="relative w-full max-w-md rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface border border-indigo-200/80 dark:border-slate-700 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100/80 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-sm">☁️</span>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Cloud Account & Sync</h3>
+            <p class="text-[10.5px] text-slate-500 dark:text-slate-400">Supabase Postgres (500 MB) • Instant Local First</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCloudAuthModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-slate-600 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+
+      <div id="cloud-auth-signed-in-view" class="hidden space-y-3">
+        <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Connected & Syncing</span>
+            <span id="cloud-sync-state-badge" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-semibold">Synced</span>
+          </div>
+          <div id="cloud-user-identity" class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">user@email.com</div>
+          <div id="cloud-last-sync-label" class="text-[10.5px] text-slate-500 dark:text-slate-400">All statuses, submitted records, news & trash synced.</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="syncCloudFullNow(true)" class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition">
+            ↻ Sync Cloud Now
+          </button>
+          <button type="button" onclick="signOutCloudAccount()" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-semibold transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <div id="cloud-auth-signed-out-view" class="space-y-3">
+        <button type="button" onclick="signInWithGoogleCloud()" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.5l3.7 2.9c2.2-2 3.7-5 3.7-8.6z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="flex items-center gap-2 text-[10px] font-semibold uppercase text-slate-400">
+          <span class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></span>
+          <span>or Email & Password</span>
+          <span class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></span>
+        </div>
+
+        <form onsubmit="handleCloudEmailAuth(event)" class="space-y-2.5">
+          <input id="cloud-auth-email" type="email" required placeholder="Email address" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+          <input id="cloud-auth-password" type="password" required minlength="6" placeholder="Password (min 6 characters)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+          <div id="cloud-auth-feedback" class="hidden text-[11px] font-medium px-2.5 py-1.5 rounded-lg"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="submit" onclick="window._cloudAuthMode='signin'" class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition">
+              Sign In
+            </button>
+            <button type="submit" onclick="window._cloudAuthMode='signup'" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition">
+              Create Account
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== REMINDERS DRAWER ==================== -->
   <div id="reminders-drawer" class="fixed inset-0 z-50 hidden">
     <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs" onclick="closeRemindersDrawer()"></div>
@@ -863,10 +942,15 @@
         .replace(/\s+/g, " ")
         .trim();
 
-      if (!/\b(recruitment|vacancy|examination|exam|admission|form|batch|apprentice|scientist|officer|clerk|constable|assistant|engineer|teacher|test)\b/i.test(clean)) {
+      if (!/\b(recruitment|vacancy|examination|exam|admission|admissions|form|batch|apprentice|scientist|officer|clerk|constable|assistant|engineer|teacher|test)\b/i.test(clean)) {
         clean = `${clean} Recruitment`;
       } else {
-        clean = clean.replace(/\bvacancy\b/i, "Recruitment");
+        clean = clean
+          .replace(/\badmissions\b/gi, "Admission")
+          .replace(/\b(?:vacancy|vacancies|online\s*form)\b/gi, "Recruitment")
+          .replace(/\badmission\s+form\b/gi, "Admission")
+          .replace(/\badmission\s+recruitment\b/gi, "Admission")
+          .replace(/\brecruitment\s+online\b/gi, "Recruitment");
       }
 
       if (preservedYear && !new RegExp(`\\b${preservedYear}\\b`).test(clean)) {
@@ -1517,7 +1601,7 @@
           },
           {
                 "id": "dec26-34",
-                "title": "Indian Navy 10+2 B.Tech Cadet Entry July 2027",
+                "title": "Indian Navy 10+2 B.Tech Cadet Entry Admission 2027",
                 "month": "DEC26",
                 "category": "ADMISSION",
                 "stream": "ENGG",
@@ -1804,7 +1888,7 @@
           },
           {
                 "id": "jan27-03",
-                "title": "BARC OCES / DGFS 2027 Scientific Officer Recruitment",
+                "title": "BARC OCES / DGFS Scientific Officer Recruitment 2027",
                 "month": "JAN27",
                 "category": "JOB",
                 "stream": "ENGG",
@@ -1850,7 +1934,7 @@
           },
           {
                 "id": "jan27-05",
-                "title": "NSC National Seeds Management Trainee & Trainee 2026",
+                "title": "NSC National Seeds Management Trainee Recruitment 2026",
                 "month": "JAN27",
                 "category": "JOB",
                 "stream": "NON-TECH",
@@ -1965,7 +2049,7 @@
           },
           {
                 "id": "dec26-05",
-                "title": "Indian Air Force AFCAT 01/2027 Batch",
+                "title": "Indian Air Force AFCAT 01/2027 Recruitment 2027",
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
@@ -2126,7 +2210,7 @@
           },
           {
                 "id": "dec26-15",
-                "title": "NTA CMAT 2027 Admission Form",
+                "title": "NTA CMAT Entrance Admission 2027",
                 "month": "DEC26",
                 "category": "ADMISSION",
                 "stream": "NON-TECH",
@@ -2195,7 +2279,7 @@
           },
           {
                 "id": "dec26-18",
-                "title": "UPSC NDA & NA Examination (I) 2027",
+                "title": "UPSC NDA & NA (I) Examination 2027",
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "NON-TECH",
@@ -2218,7 +2302,7 @@
           },
           {
                 "id": "dec26-19",
-                "title": "UPSC CDS Examination (I) 2027",
+                "title": "UPSC CDS (I) Examination 2027",
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "NON-TECH",
@@ -2497,7 +2581,7 @@
           },
           {
                 "id": "aug26-02",
-                "title": "UPPSC PCS Pre Online Form 2026",
+                "title": "UPPSC PCS Prelims Recruitment 2026",
                 "month": "AUG26",
                 "category": "JOB",
                 "stream": "NON-TECH",
@@ -2917,7 +3001,7 @@
           },
           {
                 "id": "mar26-04",
-                "title": "JPSC Jharkhand Civil Services 2025",
+                "title": "JPSC Jharkhand Civil Services Examination 2025",
                 "month": "MAR26",
                 "category": "JOB",
                 "stream": "NON-TECH",
@@ -3078,7 +3162,7 @@
           },
           {
                 "id": "mar26-12",
-                "title": "IIIT Hyderabad PGEE Admissions 2026",
+                "title": "IIIT Hyderabad PGEE Admission 2026",
                 "month": "MAR26",
                 "category": "ADMISSION",
                 "stream": "ENGG",
@@ -3216,7 +3300,7 @@
           },
           {
                 "id": "mar26-18",
-                "title": "ISI Kolkata M.Tech CS Admissions 2026",
+                "title": "ISI Kolkata M.Tech CS Admission 2026",
                 "month": "MAR26",
                 "category": "ADMISSION",
                 "stream": "ENGG",
@@ -3262,7 +3346,7 @@
           },
           {
                 "id": "mar26-21",
-                "title": "Bihar Police Constable Operator Vacancy 2026",
+                "title": "Bihar Police Constable Operator Recruitment 2026",
                 "month": "MAR26",
                 "category": "JOB",
                 "stream": "NON-TECH",
@@ -3331,7 +3415,7 @@
           },
           {
                 "id": "jan26-01",
-                "title": "GATE 2026 Examination",
+                "title": "GATE Examination 2026",
                 "month": "JAN26",
                 "category": "ADMISSION",
                 "stream": "ENGG",
@@ -3429,8 +3513,10 @@
 
     let records = [];
     let trashedRecords = [];
+    let trashedNews = [];
     let permanentlyDeletedKeys = [];
     const TRASH_RECORDS_STORAGE_KEY = "rd_pro_trashed_records_v1";
+    const TRASH_NEWS_STORAGE_KEY = "rd_pro_trashed_news_v1";
     const PERM_DELETED_KEYS_STORAGE_KEY = "rd_pro_perm_deleted_keys_v1";
     const TIME_VERSIONS_STORAGE_KEY = "rd_pro_time_versions_v1";
     const AUTO_BACKUP_SETTINGS_KEY = "rd_pro_autobackup_settings_v1";
@@ -3533,6 +3619,9 @@
       persistData();
       persistTrashState();
       persistNotificationsState();
+      if (currentCloudUser && getSupabaseClient()) {
+        try { getSupabaseClient().from("user_applications").delete().eq("user_id", currentCloudUser.id).eq("record_id", removed.id); } catch {}
+      }
       recordTimeVersionSnapshot(`Moved to Trash: ${normalizeRecruitmentTitle(removed.title).slice(0, 28)}`);
       renderTrashBinList();
       renderMonthPills();
@@ -3592,7 +3681,7 @@
     }
 
     function emptyTrashPermanently() {
-      if (trashedRecords.length === 0) return;
+      if (trashedRecords.length === 0 && trashedNews.length === 0) return;
       trashedRecords.forEach(item => {
         getDeletedRecordTokens(item).forEach(tok => {
           if (!permanentlyDeletedKeys.includes(tok)) {
@@ -3601,18 +3690,66 @@
         });
         purgeAllNotificationsForRecord(item.id, item.title);
       });
+      trashedNews.forEach(nItem => {
+        const tok = `news:${nItem.id}`;
+        if (!permanentlyDeletedKeys.includes(tok)) permanentlyDeletedKeys.push(tok);
+      });
       trashedRecords = [];
+      trashedNews = [];
       purgeOrphanAndTrashedNotifications();
       persistTrashState();
       persistNotificationsState();
       recordTimeVersionSnapshot("Emptied Trash Bin");
       renderTrashBinList();
       updateKpiCounts();
+      if (currentTab === "results") renderApp();
       const drawer = document.getElementById("reminders-drawer");
       if (drawer && !drawer.classList.contains("hidden")) {
         renderNotificationsDrawerList();
       }
-      showToast("Trash Bin emptied & purged from alerts, stars & archive.");
+      showToast("Trash Bin emptied & purged from alerts, news, stars & archive.");
+    }
+
+    function moveNewsItemToTrash(newsId) {
+      const allEntries = buildNewsFeedEntries(true);
+      const target = allEntries.find(e => e.id === newsId);
+      if (!target) return;
+      const trashedEntry = {
+        ...target,
+        isNewsItem: true,
+        trashedAt: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+      };
+      trashedNews = [trashedEntry, ...trashedNews.filter(t => t.id !== newsId)];
+      persistTrashState();
+      renderTrashBinList();
+      updateKpiCounts();
+      if (currentTab === "results") renderNewsFeedView();
+      showToast("News item moved to Trash Bin.");
+    }
+
+    function restoreNewsFromTrash(newsId) {
+      const idx = trashedNews.findIndex(t => t.id === newsId);
+      if (idx === -1) return;
+      trashedNews.splice(idx, 1);
+      const tok = `news:${newsId}`;
+      permanentlyDeletedKeys = permanentlyDeletedKeys.filter(k => k !== tok);
+      persistTrashState();
+      renderTrashBinList();
+      updateKpiCounts();
+      if (currentTab === "results") renderNewsFeedView();
+      showToast("News update restored!");
+    }
+
+    function permanentlyDeleteNewsFromTrash(newsId) {
+      const idx = trashedNews.findIndex(t => t.id === newsId);
+      if (idx === -1) return;
+      trashedNews.splice(idx, 1);
+      const tok = `news:${newsId}`;
+      if (!permanentlyDeletedKeys.includes(tok)) permanentlyDeletedKeys.push(tok);
+      persistTrashState();
+      renderTrashBinList();
+      updateKpiCounts();
+      showToast("News item permanently deleted.");
     }
 
     let customPortalSources = [];
@@ -4063,6 +4200,13 @@
         trashedRecords = [];
       }
       try {
+        const rawNewsTrash = localStorage.getItem(TRASH_NEWS_STORAGE_KEY);
+        const parsedNewsTrash = rawNewsTrash ? JSON.parse(rawNewsTrash) : [];
+        trashedNews = Array.isArray(parsedNewsTrash) ? parsedNewsTrash : [];
+      } catch {
+        trashedNews = [];
+      }
+      try {
         const rawPerm = localStorage.getItem(PERM_DELETED_KEYS_STORAGE_KEY);
         const parsedPerm = rawPerm ? JSON.parse(rawPerm) : [];
         permanentlyDeletedKeys = Array.isArray(parsedPerm) ? parsedPerm : [];
@@ -4074,8 +4218,10 @@
     function persistTrashState() {
       try {
         localStorage.setItem(TRASH_RECORDS_STORAGE_KEY, JSON.stringify(trashedRecords));
+        localStorage.setItem(TRASH_NEWS_STORAGE_KEY, JSON.stringify(trashedNews));
         localStorage.setItem(PERM_DELETED_KEYS_STORAGE_KEY, JSON.stringify(permanentlyDeletedKeys.slice(-500)));
       } catch {}
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function getDeletedRecordTokens(item) {
@@ -4109,38 +4255,60 @@
       const listEl = document.getElementById("hub-trash-list");
       const badgeEl = document.getElementById("hub-trash-count-badge");
       const emptyBtn = document.getElementById("hub-empty-trash-btn");
+      const totalTrashCount = trashedRecords.length + trashedNews.length;
       if (badgeEl) {
-        badgeEl.textContent = trashedRecords.length;
-        badgeEl.classList.toggle("hidden", trashedRecords.length === 0);
+        badgeEl.textContent = totalTrashCount;
+        badgeEl.classList.toggle("hidden", totalTrashCount === 0);
       }
       if (emptyBtn) {
-        emptyBtn.classList.toggle("hidden", trashedRecords.length === 0);
+        emptyBtn.classList.toggle("hidden", totalTrashCount === 0);
       }
       if (!listEl) return;
 
-      if (trashedRecords.length === 0) {
+      if (totalTrashCount === 0) {
         listEl.innerHTML = `<div class="py-2.5 px-2 text-center text-[10px] font-semibold text-slate-400">Trash Bin is empty.</div>`;
         return;
       }
 
-      listEl.innerHTML = trashedRecords.map(item => `
+      const cardsHtml = trashedRecords.map(item => `
         <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
-          <div class="text-[10.5px] font-extrabold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
+          <div class="text-[10.5px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
             ${escapeHtml(normalizeRecruitmentTitle(item.title))}
           </div>
           <div class="flex items-center justify-between gap-1.5">
-            <span class="text-[9px] font-bold uppercase text-slate-400 truncate">${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</span>
+            <span class="text-[9px] font-semibold uppercase text-slate-400 truncate">CARD • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</span>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="restoreRecordFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9px] font-extrabold uppercase transition">
+              <button type="button" onclick="restoreRecordFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9px] font-bold uppercase transition">
                 RESTORE
               </button>
-              <button type="button" onclick="permanentlyDeleteFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9px] font-extrabold uppercase transition">
+              <button type="button" onclick="permanentlyDeleteFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9px] font-bold uppercase transition">
                 DELETE
               </button>
             </div>
           </div>
         </div>
       `).join("");
+
+      const newsHtml = trashedNews.map(item => `
+        <div class="p-2 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/60 space-y-1.5">
+          <div class="text-[10.5px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
+            📰 ${escapeHtml(item.title)}
+          </div>
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="text-[9px] font-semibold uppercase text-purple-600 dark:text-purple-300 truncate">NEWS • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="restoreNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9px] font-bold uppercase transition">
+                RESTORE
+              </button>
+              <button type="button" onclick="permanentlyDeleteNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9px] font-bold uppercase transition">
+                DELETE
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.innerHTML = cardsHtml + newsHtml;
     }
 
     // ==================== LIVE URL VERIFICATION & AUTO-REPAIR ENGINE ====================
@@ -5782,6 +5950,7 @@
         localStorage.setItem(ARCHIVED_NOTIFS_STORAGE_KEY, JSON.stringify(archivedNotifications));
         localStorage.setItem(DISMISSED_NOTIFS_STORAGE_KEY, JSON.stringify(dismissedNotificationIds.slice(-250)));
       } catch {}
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function getCoreApplicationFingerprint(title) {
@@ -6929,7 +7098,7 @@
     function loadInitialData() {
       const STORAGE_KEY = "rd_pro_records_v12_exam_result_dates";
       const MASTER_SYNC_REV_KEY = "rd_pro_master_rev_v1";
-      const CURRENT_MASTER_REV = "2026-12-15-v7";
+      const CURRENT_MASTER_REV = "2026-12-15-v8";
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         const savedRev = localStorage.getItem(MASTER_SYNC_REV_KEY) || "";
@@ -7054,6 +7223,7 @@
         console.warn("Unable to save to localStorage:", e);
       }
       renderStorageCapacityIndicator();
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function loadPortalSources() {
@@ -7071,6 +7241,7 @@
       try {
         localStorage.setItem("rd_pro_custom_portals_v1", JSON.stringify(customPortalSources));
       } catch {}
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function toggleLogoPortalPopup(event) {
@@ -8008,124 +8179,130 @@
       document.querySelectorAll(".card-quick-menu").forEach(el => el.classList.add("hidden"));
     }
 
-    function buildNewsFeedEntries() {
+    function buildNewsFeedEntries(includeTrashed = false) {
       const seedUpdates = [
         {
-          id: "news-seed-aai26-admit",
-          recordId: "jan27-01",
-          tag: "ADMIT CARD OUT",
-          title: "AAI 389 Jr Executive & Manager Admit Card 2026 Released",
-          summary: "Airports Authority of India Junior Executive & Manager exam admit card link is live on Sarkari Network.",
-          portal: "SARKARI NETWORK",
-          url: "https://sarkarinetwork.com/aai-junior-executive-manager-vacancy-2026/",
-          createdAt: "15 Dec 2026, 02:15 PM",
-          ts: Date.parse("2026-12-15T14:15:00+05:30")
-        },
-        {
-          id: "news-seed-gate27-sched",
-          recordId: "sep26-08",
-          tag: "EXAM DATE OUT",
-          title: "GATE 2027 Examination Schedule Released",
-          summary: "IIT Madras released the subject-wise GATE 2027 examination schedule. Click View Card for details & official link.",
-          portal: "SARKARI NETWORK",
-          url: "https://sarkarinetwork.com/gate-2027/",
-          createdAt: "15 Dec 2026, 01:55 PM",
-          ts: Date.parse("2026-12-15T13:55:00+05:30")
-        },
-        {
-          id: "news-seed-exim26-ext",
-          recordId: "dec26-53",
-          tag: "DEADLINE EXTENDED",
-          title: "Exim Bank 120 MT & Manager Form Last Date Extended to 20/12/2026",
-          summary: "India Exim Bank extended Management Trainee & Manager (120 Posts) online registration to 20/12/2026.",
+          id: "news-seed-navy27-form",
+          recordId: "dec26-34",
+          tag: "NEW NOTIFICATION",
+          title: "Indian Navy 10+2 B.Tech Cadet Entry Admission 2027 Form Out",
+          summary: "60 Vacancies for 10+2 PCM candidates (Free ₹0 fee); application window opens 18/12/2026 to 11/01/2027.",
           portal: "SARKARI RESULT CM",
-          url: "https://sarkariresult.com.cm/exim-bank-mt-manager-2026/",
-          createdAt: "15 Dec 2026, 12:30 PM",
-          ts: Date.parse("2026-12-15T12:30:00+05:30")
+          url: "https://sarkariresult.com.cm/indian-navy-102-b-tech-july-2027/",
+          applyUrl: "https://www.joinindiannavy.gov.in/",
+          createdAt: "15 Dec 2026, 10:22 AM",
+          ts: Date.parse("2026-12-15T10:22:53+05:30")
         },
         {
           id: "news-seed-bseb27-last",
           recordId: "dec26-46",
           tag: "DEADLINE ALERT",
-          title: "Bihar BSEB D.El.Ed 2027 Form Closing Tomorrow (16/12/2026)",
+          title: "Bihar BSEB D.El.Ed Admission 2027 Closing Tomorrow (16/12/2026)",
           summary: "Bihar School Examination Board D.El.Ed Admission 2027 online application & fee payment ends 16/12/2026.",
           portal: "SARKARI RESULT CM",
           url: "https://sarkariresult.com.cm/bseb-deled-2027/",
-          createdAt: "15 Dec 2026, 11:20 AM",
-          ts: Date.parse("2026-12-15T11:20:00+05:30")
+          applyUrl: "http://biharboardonline.bihar.gov.in/",
+          createdAt: "15 Dec 2026, 10:21 AM",
+          ts: Date.parse("2026-12-15T10:21:14+05:30")
         },
         {
           id: "news-seed-gds26-merit2",
           recordId: "gds26-01",
           tag: "MERIT LIST OUT",
           title: "India Post GDS 2nd Merit List PDF Download (23,757 Posts)",
-          summary: "Schedule-II Gramin Dak Sevak (BPM / ABPM) supplementary merit list update & PDF portal link. Full recruitment dates, fees (₹100 / ₹0) and vacancy card linked below.",
+          summary: "Schedule-II Gramin Dak Sevak (BPM / ABPM) supplementary merit list PDF update & download links available.",
           portal: "SARKARI ROJGAR",
           url: "https://sarkarirojgar.com.in/india-post-gds-result-2026/",
-          createdAt: "15 Dec 2026, 01:45 PM",
-          ts: Date.parse("2026-12-15T13:45:00+05:30")
+          applyUrl: "https://www.indiapost.gov.in/gdsonlineengagement",
+          createdAt: "15 Dec 2026, 11:20 AM",
+          ts: Date.parse("2026-12-15T11:20:51+05:30")
         },
         {
           id: "news-seed-jmi26-ext",
           recordId: "dec26-24",
           tag: "DEADLINE EXTENDED",
-          title: "Delhi JMI Non-Teaching Recruitment 2026 Last Date Extended to 17/12/2026",
+          title: "Delhi JMI Non-Teaching Recruitment 2026 Extended to 17/12/2026",
           summary: "Jamia Millia Islamia extended online form closing date up to 17/12/2026 (hard copy by 21/12/2026) for 85 permanent posts.",
           portal: "SARKARI NETWORK",
           url: "https://sarkarinetwork.com/delhi-jmi-non-teaching-recruitment-2026/",
-          createdAt: "14 Dec 2026, 06:30 PM",
-          ts: Date.parse("2026-12-14T18:30:00+05:30")
+          applyUrl: "https://jobs.jmi.ac.in/",
+          createdAt: "14 Dec 2026, 08:35 PM",
+          ts: Date.parse("2026-12-14T20:35:11+05:30")
+        },
+        {
+          id: "news-seed-gate27-sched",
+          recordId: "sep26-08",
+          tag: "EXAM DATE OUT",
+          title: "GATE Examination 2027 Schedule Released",
+          summary: "IIT Madras released the subject-wise GATE 2027 examination schedule. Open Schedule link or tap to view the main card.",
+          portal: "SARKARI NETWORK",
+          url: "https://sarkarinetwork.com/gate-2027/",
+          applyUrl: "https://gate2027.iitm.ac.in/examination_schedule",
+          createdAt: "14 Dec 2026, 07:05 PM",
+          ts: Date.parse("2026-12-14T19:05:33+05:30")
+        },
+        {
+          id: "news-seed-exim26-ext",
+          recordId: "dec26-53",
+          tag: "DEADLINE EXTENDED",
+          title: "Exim Bank 120 MT & Manager Form Last Date Extended to 20/12/2026",
+          summary: "India Exim Bank extended Management Trainee & Manager (120 Posts) online registration deadline to 20/12/2026.",
+          portal: "SARKARI RESULT CM",
+          url: "https://sarkariresult.com.cm/exim-bank-mt-manager-2026/",
+          applyUrl: "https://ibpsreg.ibps.in/iebmtmnov26/",
+          createdAt: "12 Dec 2026, 01:32 PM",
+          ts: Date.parse("2026-12-12T13:32:38+05:30")
         },
         {
           id: "news-seed-bel26-admit",
           recordId: "jan26-03",
           tag: "ADMIT CARD OUT",
-          title: "BEL Probationary Engineer 2026 Admit Card Released (350 Posts)",
-          summary: "Bharat Electronics Limited CBT Exam scheduled on 22/12/2026; admit card download live now.",
+          title: "BEL Probationary Engineer Recruitment 2026 Admit Card Out",
+          summary: "Admit card released for Bharat Electronics Limited (350 Posts); CBT Exam scheduled on 22/12/2026.",
           portal: "SARKARI NETWORK",
           url: "https://sarkarinetwork.com/bel-probationary-engineer-recruitment-2026/",
-          createdAt: "08 Dec 2026, 04:00 PM",
-          ts: Date.parse("2026-12-08T16:00:00+05:30")
-        },
-        {
-          id: "news-seed-navy27-form",
-          recordId: "dec26-34",
-          tag: "NEW NOTIFICATION",
-          title: "Indian Navy 10+2 B.Tech Cadet Entry July 2027 Form Releasing 18/12/2026",
-          summary: "60 Vacancies for 10+2 PCM candidates (Free ₹0 fee); application window 18/12/2026 to 11/01/2027.",
-          portal: "SARKARI RESULT CM",
-          url: "https://sarkariresult.com.cm/indian-navy-102-b-tech-july-2027/",
-          createdAt: "13 Dec 2026, 11:00 AM",
-          ts: Date.parse("2026-12-13T11:00:00+05:30")
+          applyUrl: "https://g06.tcsion.com/EForms/configuredHtml/33192/103061/uPVtXzjwivanf3RWlN/Index.html",
+          createdAt: "08 Dec 2026, 01:21 PM",
+          ts: Date.parse("2026-12-08T13:21:02+05:30")
         },
         {
           id: "news-seed-drdo26-res",
           recordId: "jan26-02",
           tag: "RESULT DECLARED",
-          title: "DRDO CEPTAM-11 Final Result 2026 Declared",
+          title: "DRDO CEPTAM-11 STA-B Result 2026 Declared",
           summary: "DRDO CEPTAM-11 STA-B Computer Science final selection & Tier-2 scorecard published on 16/11/2026.",
           portal: "SARKARI RESULT CM",
           url: "https://sarkariresult.com.cm/drdo-ceptam-11-2026/",
-          createdAt: "16 Nov 2026, 05:15 PM",
-          ts: Date.parse("2026-11-16T17:15:00+05:30")
+          applyUrl: "https://www.drdo.gov.in/drdo/en/offerings/vacancies",
+          createdAt: "16 Nov 2026, 06:00 PM",
+          ts: Date.parse("2026-11-16T18:00:25+05:30")
         },
         {
           id: "news-seed-gate26-res",
           recordId: "jan26-01",
           tag: "RESULT DECLARED",
-          title: "GATE 2026 CS Scorecard & Qualified Cut-Off Released",
+          title: "GATE Examination 2026 Scorecard Released",
           summary: "IIT Guwahati GATE 2026 result declared 19/03/2026; check scorecard and COAP/CCMT counselling card.",
           portal: "SARKARI NETWORK",
           url: "https://sarkarinetwork.com/guwahati-iit-gate-2026/",
-          createdAt: "19 Mar 2026, 06:00 PM",
-          ts: Date.parse("2026-03-19T18:00:00+05:30")
+          applyUrl: "https://goaps.iitg.ac.in/login",
+          createdAt: "27 Mar 2026, 07:57 PM",
+          ts: Date.parse("2026-03-27T19:57:00+05:30")
         }
       ];
 
+      const activeRecordIds = new Set(records.map(r => r.id));
+      const trashedNewsIds = new Set(trashedNews.map(n => n.id));
       const combined = [];
       const seen = new Set();
 
       const pushEntry = (e) => {
+        if (!e || !e.id) return;
+        // Cascade rule: never display News for a deleted/trashed Recruitment card
+        if (e.recordId && !activeRecordIds.has(e.recordId)) return;
+        if (!includeTrashed) {
+          if (trashedNewsIds.has(e.id) || permanentlyDeletedKeys.includes(`news:${e.id}`)) return;
+        }
         const key = `${e.recordId || ""}::${(e.title || "").toLowerCase().slice(0, 48)}`;
         if (seen.has(key)) return;
         seen.add(key);
@@ -8144,6 +8321,7 @@
           summary: Array.isArray(n.lines) ? n.lines.join(" • ") : (n.message || ""),
           portal: url ? inferPortalNameFromUrl(url, n.portal) : (n.portal || "SARKARI NETWORK"),
           url,
+          applyUrl: linked?.applyUrl || "",
           createdAt: n.createdAt || "Latest Update",
           ts: Number(n.timestampMs) || (Date.now() - idx * 60000)
         });
@@ -8193,6 +8371,7 @@
             summary: exactSummary,
             portal: r.detailsUrl ? inferPortalNameFromUrl(r.detailsUrl, r.portal) : (r.portal || "SARKARI NETWORK"),
             url: r.detailsUrl || r.applyUrl || "",
+            applyUrl: r.applyUrl || "",
             createdAt: origDateLabel,
             ts: Math.min(rawTs, Date.now())
           });
@@ -8266,35 +8445,72 @@
               : /EXTENDED|ALERT/i.test(item.tag)
               ? "bg-amber-600 text-white"
               : "bg-emerald-600 text-white";
+            const portalLink = item.url || linked?.detailsUrl || "";
+            const officialLink = (item.applyUrl || linked?.applyUrl || "").trim();
+            const showDistinctOfficial = officialLink && officialLink !== portalLink && !/google\.com\/search/i.test(officialLink);
+            const secondBtnLabel = /SCHEDULE|EXAM\s*DATE/i.test(item.tag)
+              ? "Schedule / Official ↗"
+              : /ADMIT/i.test(item.tag)
+              ? "Admit Card / Official ↗"
+              : /RESULT|MERIT/i.test(item.tag)
+              ? "Result / Official ↗"
+              : "Official / Apply ↗";
             return `
-              <article class="rounded-2xl bg-white/90 dark:bg-slate-900/90 glass-surface border border-purple-200/75 dark:border-purple-500/25 p-4 shadow-[0_8px_24px_-8px_rgba(168,85,247,0.16)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide ${tagCls}">${escapeHtml(item.tag)}</span>
+              <article
+                ${linked ? `onclick="openRecordFromNews('${linked.id}')"` : ""}
+                class="rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface border border-indigo-200/75 dark:border-indigo-500/25 p-4 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.16)] transition-all ${linked ? "cursor-pointer hover:border-indigo-400/80 hover:-translate-y-0.5" : ""} space-y-2.5"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide ${tagCls}">${escapeHtml(item.tag)}</span>
                     <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50">${escapeHtml(item.portal)}</span>
                     <span class="text-[10.5px] font-medium text-slate-500 dark:text-slate-400">🕒 ${escapeHtml(item.createdAt)}</span>
                   </div>
-                  <h3 class="text-sm font-bold text-slate-900 dark:text-slate-50 leading-snug">${escapeHtml(item.title)}</h3>
-                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${escapeHtml(item.summary)}</p>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); moveNewsItemToTrash('${escapeHtml(item.id)}')"
+                    data-tip="Move to Trash"
+                    aria-label="Move News to Trash"
+                    class="w-7 h-7 rounded-lg bg-rose-50/80 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 flex items-center justify-center transition shrink-0"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14M10 11v6M14 11v6"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <h3 class="text-[14.5px] font-bold text-slate-900 dark:text-slate-50 leading-snug tracking-tight">${escapeHtml(item.title)}</h3>
+
+                <div class="px-3 py-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-indigo-200/70 dark:border-slate-700/80 space-y-2">
+                  <p class="text-[12px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed flex items-start gap-2">
+                    <span class="text-indigo-600 dark:text-indigo-300 shrink-0 mt-0.5">▸</span>
+                    <span>${escapeHtml(item.summary)}</span>
+                  </p>
                   ${linked ? `
-                    <div class="flex flex-wrap items-center gap-2 mt-2 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300">
-                      <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Card: ${escapeHtml(linked.title)}</span>
-                      <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Vacancy: ${escapeHtml(linked.vacancy || "-")}</span>
-                      <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Fees: ${escapeHtml(linked.fees || "-")}</span>
-                      <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Status: ${escapeHtml(linked.status)}</span>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Card: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.title)}</strong></span>
+                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Vacancy: ${escapeHtml(linked.vacancy || "-")}</span>
+                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Fees: ${escapeHtml(linked.fees || "-")}</span>
+                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Status: ${escapeHtml(linked.status)}</span>
                     </div>
                   ` : ""}
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${linked ? `
-                    <button type="button" onclick="openRecordFromNews('${linked.id}')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/50 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-700/60 text-[11px] font-bold transition whitespace-nowrap">
-                      View Card →
-                    </button>
-                  ` : ""}
-                  ${item.url ? `
-                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition whitespace-nowrap shadow-2xs">
-                      Open Link ↗
+
+                <div class="flex flex-wrap items-center gap-2 pt-0.5" onclick="event.stopPropagation()">
+                  ${portalLink ? `
+                    <a href="${escapeHtml(portalLink)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sky-50/80 hover:bg-sky-100 dark:bg-sky-950/45 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 text-[11px] font-semibold transition whitespace-nowrap">
+                      ${escapeHtml(item.portal)} ↗
                     </a>
+                  ` : ""}
+                  ${showDistinctOfficial ? `
+                    <a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition whitespace-nowrap shadow-2xs">
+                      ${secondBtnLabel}
+                    </a>
+                  ` : ""}
+                  ${linked ? `
+                    <button type="button" onclick="openRecordFromNews('${linked.id}')" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/50 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-700/60 text-[11px] font-semibold transition whitespace-nowrap ml-auto">
+                      Open Main Card →
+                    </button>
                   ` : ""}
                 </div>
               </article>
@@ -8803,7 +9019,7 @@
         const highlightWordsAndDates = (rawStr) => {
           const formattedStr = formatDisplayDateWithoutBrackets(rawStr || "");
           const safe = escapeHtml(formattedStr);
-          const unifiedHighlightClass = "px-1.5 py-0.5 mx-0.5 rounded bg-amber-100/75 dark:bg-amber-400/15 text-amber-900 dark:text-amber-200 font-bold";
+          const unifiedHighlightClass = "px-1.5 py-0.5 mx-0.5 rounded bg-amber-100/75 dark:bg-amber-400/15 text-amber-900 dark:text-amber-200 font-semibold";
           return safe.replace(
             /\b(\d{2}\/\d{2}\/\d{4}(?:\s+(?:at|•|-|—)\s+\d{1,2}:\d{2}\s*(?:AM|PM))?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|today|yesterday|closing\s+today|closing\s+tomorrow|closing\s+soon|closing|extended|declared|released|available|announced|updated)\b/gi,
             `<mark class="${unifiedHighlightClass}">$1</mark>`
@@ -8816,10 +9032,10 @@
             const keyPart = cleanLine.slice(0, colonIdx).trim();
             const valPart = cleanLine.slice(colonIdx + 1).trim();
             return `
-              <li class="flex items-baseline gap-1.5 text-[11px] leading-relaxed text-slate-700 dark:text-slate-200">
-                <span class="text-indigo-500 dark:text-indigo-300 font-extrabold shrink-0">•</span>
+              <li class="flex items-baseline gap-1.5 text-[11px] font-medium leading-relaxed text-slate-700 dark:text-slate-200">
+                <span class="text-indigo-500 dark:text-indigo-300 font-semibold shrink-0">•</span>
                 <span>
-                  <span class="font-bold text-slate-600 dark:text-slate-300">${escapeHtml(keyPart)}:</span>
+                  <span class="font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(keyPart)}:</span>
                   ${highlightWordsAndDates(valPart)}
                 </span>
               </li>
@@ -8830,8 +9046,8 @@
         const structuredLinesHtml = `
           <div class="px-3 py-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-indigo-200/75 dark:border-slate-700/80 space-y-1.5">
             ${primaryMsgText ? `
-              <div class="text-[11.5px] font-bold leading-relaxed text-slate-900 dark:text-slate-50 flex items-start gap-2">
-                <span class="text-indigo-600 dark:text-indigo-300 font-extrabold shrink-0 mt-0.5">▸</span>
+              <div class="text-[11.5px] font-medium leading-relaxed text-slate-700 dark:text-slate-200 flex items-start gap-2">
+                <span class="text-indigo-600 dark:text-indigo-300 font-semibold shrink-0 mt-0.5">▸</span>
                 <span>${highlightWordsAndDates(primaryMsgText)}</span>
               </div>
             ` : ""}
@@ -8894,12 +9110,12 @@
                 `}
               </div>
             </div>
-            <div class="text-xs font-extrabold text-slate-900 dark:text-white leading-snug mb-1.5">${escapeHtml(normalizeRecruitmentTitle(n.title))}</div>
+            <div class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug mb-1.5 tracking-tight">${escapeHtml(normalizeRecruitmentTitle(n.title))}</div>
             <div class="space-y-1.5 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
               ${structuredLinesHtml}
-              <div class="flex items-center justify-between gap-2 pt-0.5 text-[9.5px] font-extrabold uppercase tracking-wide">
+              <div class="flex items-center justify-between gap-2 pt-0.5 text-[9.5px] font-semibold uppercase tracking-wide">
                 <span class="text-indigo-600 dark:text-indigo-300 truncate">${escapeHtml(portalName)}</span>
-                <span class="font-bold text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0">
+                <span class="font-medium text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0">
                   ${escapeHtml(formatNotificationTopCornerStamp(n))}
                 </span>
               </div>
@@ -9238,6 +9454,7 @@
           const calDropdown = document.getElementById("calendar-fetch-dropdown");
           if (drawer && !drawer.classList.contains("hidden")) closeRemindersDrawer();
           if (modal && !modal.classList.contains("hidden")) closeAddModal();
+          if (typeof closeCloudAuthModal === "function") closeCloudAuthModal();
           if (logoPopup && !logoPopup.classList.contains("hidden")) closeLogoPortalPopup();
           if (calDropdown && !calDropdown.classList.contains("hidden")) closeCalendarFetchDropdown();
           closeLayoutDropdown();
@@ -9412,9 +9629,284 @@
       startSilentRealtimeSync();
       navigateTo("dashboard");
       setTimeout(() => {
+        if (typeof initCloudAuthAndSync === "function") initCloudAuthAndSync();
         verifyAndRepairAllRecordsBatch(false);
         checkAndTriggerDeltaSync(false);
-      }, 3500);
+      }, 2800);
+    }
+
+    // ==================== SUPABASE CLOUD DATABASE & AUTH (EMAIL + GOOGLE) ====================
+    const SUPABASE_URL = "https://lknhgnlgcqjqcjwxheut.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_u7yUtB36FCxar9GiAcUzbQ_8i_vymMS";
+    let sbClient = null;
+    let currentCloudUser = null;
+    let cloudSyncDebounceId = null;
+
+    function getSupabaseClient() {
+      if (sbClient) return sbClient;
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
+      }
+      return sbClient;
+    }
+
+    function openCloudAuthModal() {
+      const m = document.getElementById("cloud-auth-modal");
+      if (m) m.classList.remove("hidden");
+      updateCloudAuthUi();
+    }
+
+    function closeCloudAuthModal() {
+      const m = document.getElementById("cloud-auth-modal");
+      if (m) m.classList.add("hidden");
+    }
+
+    function setCloudSyncBadge(label, isBusy = false) {
+      const b = document.getElementById("cloud-sync-state-badge");
+      if (b) {
+        b.textContent = label;
+        b.className = isBusy
+          ? "px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9.5px] font-semibold animate-pulse"
+          : "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-semibold";
+      }
+    }
+
+    function updateCloudAuthUi() {
+      const dot = document.getElementById("cloud-auth-status-dot");
+      const inView = document.getElementById("cloud-auth-signed-in-view");
+      const outView = document.getElementById("cloud-auth-signed-out-view");
+      const idEl = document.getElementById("cloud-user-identity");
+      if (currentCloudUser) {
+        if (dot) dot.className = "absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900";
+        if (inView) inView.classList.remove("hidden");
+        if (outView) outView.classList.add("hidden");
+        if (idEl) idEl.textContent = currentCloudUser.email || currentCloudUser.user_metadata?.full_name || currentCloudUser.id;
+      } else {
+        if (dot) dot.className = "absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900";
+        if (inView) inView.classList.add("hidden");
+        if (outView) outView.classList.remove("hidden");
+      }
+    }
+
+    async function signInWithGoogleCloud() {
+      const client = getSupabaseClient();
+      if (!client) {
+        showToast("Cloud client still loading, please retry in 2 seconds.");
+        return;
+      }
+      const fb = document.getElementById("cloud-auth-feedback");
+      if (fb) fb.classList.add("hidden");
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + "/" }
+      });
+      if (error && fb) {
+        fb.textContent = error.message || "Google sign-in requires Google OAuth provider enabled in Supabase.";
+        fb.className = "text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+        fb.classList.remove("hidden");
+      }
+    }
+
+    async function handleCloudEmailAuth(e) {
+      e.preventDefault();
+      const client = getSupabaseClient();
+      if (!client) return;
+      const email = (document.getElementById("cloud-auth-email")?.value || "").trim();
+      const password = document.getElementById("cloud-auth-password")?.value || "";
+      const fb = document.getElementById("cloud-auth-feedback");
+      const mode = window._cloudAuthMode === "signup" ? "signup" : "signin";
+      const res = mode === "signup"
+        ? await client.auth.signUp({ email, password })
+        : await client.auth.signInWithPassword({ email, password });
+
+      if (res.error) {
+        if (fb) {
+          fb.textContent = res.error.message;
+          fb.className = "text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
+          fb.classList.remove("hidden");
+        }
+        return;
+      }
+      if (mode === "signup" && !res.data?.session) {
+        if (fb) {
+          fb.textContent = "Account created! Check your email to confirm, then Sign In.";
+          fb.className = "text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200";
+          fb.classList.remove("hidden");
+        }
+        return;
+      }
+      currentCloudUser = res.data?.user || null;
+      updateCloudAuthUi();
+      await pullOrPushCloudState(true);
+      showToast("Signed in & synced with Supabase Cloud!");
+    }
+
+    async function signOutCloudAccount() {
+      const client = getSupabaseClient();
+      if (client) await client.auth.signOut();
+      currentCloudUser = null;
+      updateCloudAuthUi();
+      showToast("Signed out (local data stays cached).");
+    }
+
+    function scheduleCloudPush() {
+      if (!currentCloudUser) return;
+      if (cloudSyncDebounceId) clearTimeout(cloudSyncDebounceId);
+      cloudSyncDebounceId = setTimeout(() => { pushAllToSupabaseCloud(); }, 1000);
+    }
+
+    async function pushAllToSupabaseCloud() {
+      const client = getSupabaseClient();
+      if (!client || !currentCloudUser) return;
+      try {
+        setCloudSyncBadge("Syncing...", true);
+        const uid = currentCloudUser.id;
+        const rows = records.map(r => ({
+          user_id: uid,
+          record_id: String(r.id),
+          title: String(r.title || ""),
+          month: String(r.month || ""),
+          category: String(r.category || "JOB"),
+          stream: String(r.stream || ""),
+          status: String(r.status || "Pending"),
+          pinned: Boolean(r.pinned),
+          deadline: String(r.deadline || "-"),
+          exam: String(r.exam || "-"),
+          result_date: String(r.resultDate || "-"),
+          fees: String(r.fees || "-"),
+          vacancy: String(r.vacancy || "-"),
+          portal: String(r.portal || ""),
+          details_url: String(r.detailsUrl || ""),
+          apply_url: String(r.applyUrl || ""),
+          remarks: String(r.remarks || ""),
+          experience: String(r.experience || "Fresher"),
+          user_edited: Boolean(r.userEdited),
+          data: r,
+          updated_at: new Date().toISOString()
+        }));
+        if (rows.length > 0) {
+          await client.from("user_applications").upsert(rows, { onConflict: "user_id,record_id" });
+        }
+        await client.from("user_diary_state").upsert({
+          user_id: uid,
+          trashed_records: trashedRecords,
+          permanently_deleted_keys: permanentlyDeletedKeys.slice(-500),
+          app_notifications: appNotifications,
+          archived_notifications: archivedNotifications,
+          dismissed_notification_ids: dismissedNotificationIds.slice(-250),
+          custom_portal_sources: { customPortals: customPortalSources, trashedNews },
+          client_updated_at: Date.now(),
+          updated_at: new Date().toISOString()
+        }, { onConflict: "user_id" });
+        setCloudSyncBadge("Synced", false);
+        const lbl = document.getElementById("cloud-last-sync-label");
+        if (lbl) lbl.textContent = `Last synced: ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} (${records.length} cards saved)`;
+      } catch (err) {
+        console.warn("Cloud push deferred:", err);
+        setCloudSyncBadge("Offline", false);
+      }
+    }
+
+    async function pullOrPushCloudState(showToastMsg = false) {
+      const client = getSupabaseClient();
+      if (!client || !currentCloudUser) return;
+      try {
+        setCloudSyncBadge("Syncing...", true);
+        const uid = currentCloudUser.id;
+        const [appsRes, stateRes] = await Promise.all([
+          client.from("user_applications").select("record_id, status, pinned, user_edited, data").eq("user_id", uid),
+          client.from("user_diary_state").select("*").eq("user_id", uid).maybeSingle()
+        ]);
+
+        const cloudRows = Array.isArray(appsRes?.data) ? appsRes.data : [];
+        const cloudState = stateRes?.data || null;
+
+        if (cloudRows.length === 0 && !cloudState) {
+          await pushAllToSupabaseCloud();
+          return;
+        }
+
+        if (cloudState) {
+          if (Array.isArray(cloudState.permanently_deleted_keys)) {
+            permanentlyDeletedKeys = [...new Set([...permanentlyDeletedKeys, ...cloudState.permanently_deleted_keys])].slice(-500);
+          }
+          if (Array.isArray(cloudState.trashed_records) && cloudState.trashed_records.length > 0 && trashedRecords.length === 0) {
+            trashedRecords = cloudState.trashed_records;
+          }
+          if (Array.isArray(cloudState.app_notifications) && cloudState.app_notifications.length > appNotifications.length) {
+            appNotifications = cloudState.app_notifications;
+          }
+          if (Array.isArray(cloudState.archived_notifications) && cloudState.archived_notifications.length > archivedNotifications.length) {
+            archivedNotifications = cloudState.archived_notifications;
+          }
+          if (cloudState.custom_portal_sources) {
+            const cps = cloudState.custom_portal_sources;
+            if (Array.isArray(cps.customPortals) && cps.customPortals.length > customPortalSources.length) {
+              customPortalSources = cps.customPortals;
+            }
+            if (Array.isArray(cps.trashedNews) && cps.trashedNews.length > trashedNews.length) {
+              trashedNews = cps.trashedNews;
+            }
+          }
+        }
+
+        if (cloudRows.length > 0) {
+          const localMap = new Map(records.map(r => [r.id, r]));
+          cloudRows.forEach(cr => {
+            const payload = cr.data && cr.data.id ? cr.data : null;
+            const localRec = localMap.get(cr.record_id);
+            if (localRec) {
+              if (cr.user_edited || (cr.status && cr.status !== "Pending" && localRec.status === "Pending")) {
+                localRec.status = cr.status;
+                localRec.pinned = Boolean(cr.pinned);
+                localRec.userEdited = Boolean(cr.user_edited);
+              }
+            } else if (payload && !isRecordTrashedOrDeleted(payload)) {
+              records.push(payload);
+            }
+          });
+          records = records.filter(r => !isRecordTrashedOrDeleted(r));
+          try {
+            localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
+            localStorage.setItem(TRASH_RECORDS_STORAGE_KEY, JSON.stringify(trashedRecords));
+            localStorage.setItem(TRASH_NEWS_STORAGE_KEY, JSON.stringify(trashedNews));
+          } catch {}
+          renderTrashBinList();
+          renderMonthPills();
+          renderApp();
+        }
+        await pushAllToSupabaseCloud();
+        if (showToastMsg) showToast("Cloud sync complete!");
+      } catch (err) {
+        console.warn("Cloud pull deferred:", err);
+        setCloudSyncBadge("Local Only", false);
+      }
+    }
+
+    async function syncCloudFullNow(isManual = false) {
+      await pullOrPushCloudState(isManual);
+    }
+
+    async function initCloudAuthAndSync() {
+      const client = getSupabaseClient();
+      if (!client) return;
+      try {
+        const { data } = await client.auth.getSession();
+        currentCloudUser = data?.session?.user || null;
+        updateCloudAuthUi();
+        if (currentCloudUser) {
+          await pullOrPushCloudState(false);
+        }
+        client.auth.onAuthStateChange(async (_event, session) => {
+          currentCloudUser = session?.user || null;
+          updateCloudAuthUi();
+          if (currentCloudUser) await pullOrPushCloudState(false);
+        });
+      } catch (err) {
+        console.warn("Supabase init skipped:", err);
+      }
     }
 
     if (document.readyState === "loading") {

@@ -4854,7 +4854,7 @@
       return /(recruitment|vacancy|vacancies|exam|admit card|result|answer key|gate|ssc|rrb|ibps|drdo|isro|bhel|bel|nic|barc|nhpc|rcfl|tnpsc|upsssc|bpsc|uppsc|assistant|engineer|officer|apprentice|admission|notification|online form|date\s*sheet|datesheet|time\s*table|timetable|intermediate|12th|10th|matric|board\s*exam|cbse|bseb|up\s*board)/i.test(clean);
     }
 
-    const OFFICIAL_DIRECT_DOMAIN_RE = /\.(gov\.in|nic\.in|ac\.in|res\.in|edu\.in|co\.in|net\.in)(\/|$)/i;
+    const OFFICIAL_DIRECT_DOMAIN_RE = /(\.(gov\.in|nic\.in|ac\.in|res\.in|edu\.in|co\.in|net\.in)|(\/\/|\.)(grid-india\.in|nielit\.in))(\/|$)/i;
 
     function inferPortalNameFromUrl(url, fallbackPortal = "SARKARI NETWORK") {
       try {
@@ -6776,37 +6776,37 @@
         dotColor = "bg-teal-500";
         textColor = "text-teal-700 dark:text-teal-300";
         borderAccent = "border-teal-200/80 dark:border-teal-800/60";
-        shortSummaryMessage = `Congratulations! You have qualified in this recruitment${rec.resultDate && !/^soon$/i.test(rec.resultDate.trim()) ? ` (${formatDisplayDateWithoutBrackets(rec.resultDate)})` : ""}.`;
+        shortSummaryMessage = `Congratulations! You have qualified in this recruitment${rec.resultDate && !/^(soon|declared|-|tba)$/i.test(rec.resultDate.trim()) ? ` (${formatDisplayDateWithoutBrackets(rec.resultDate)})` : ""}.`;
       } else if (rec.status === "Not Qualified") {
         statusLabel = "SUBMITTED • NOT QUALIFIED";
         dotColor = "bg-rose-500";
         textColor = "text-rose-700 dark:text-rose-300";
         borderAccent = "border-rose-200/80 dark:border-rose-800/60";
-        shortSummaryMessage = `Final result declared${rec.resultDate && !/^soon$/i.test(rec.resultDate.trim()) ? ` - ${formatDisplayDateWithoutBrackets(rec.resultDate)}` : ""}. Not selected in this cycle.`;
+        shortSummaryMessage = `Final result declared${rec.resultDate && !/^(soon|declared|-|tba)$/i.test(rec.resultDate.trim()) ? ` - ${formatDisplayDateWithoutBrackets(rec.resultDate)}` : ""}. Not selected in this cycle.`;
       } else if (hasResultReleased(rec)) {
         statusLabel = "RESULT RELEASED";
         dotColor = "bg-purple-500";
         textColor = "text-purple-700 dark:text-purple-300";
         borderAccent = "border-purple-200/80 dark:border-purple-800/60";
-        shortSummaryMessage = `The result has been officially declared${rec.resultDate && !/^(soon|declared)$/i.test(rec.resultDate.trim()) ? ` - ${formatDisplayDateWithoutBrackets(rec.resultDate)}` : ""}. Check your qualifying status now.`;
+        shortSummaryMessage = `The result has been officially declared${rec.resultDate && !/^(soon|declared|-|tba)$/i.test(rec.resultDate.trim()) ? ` - ${formatDisplayDateWithoutBrackets(rec.resultDate)}` : ""}. Check your qualifying status now.`;
       } else if (hasAnswerKeyReleased(rec)) {
         statusLabel = "ANSWER KEY OUT";
         dotColor = "bg-indigo-500";
         textColor = "text-indigo-700 dark:text-indigo-300";
         borderAccent = "border-indigo-200/80 dark:border-indigo-800/60";
-        shortSummaryMessage = `The official answer key is now available${rec.exam && !/^(soon|completed)$/i.test(rec.exam.trim()) ? ` for the exam held on ${formatDisplayDateWithoutBrackets(rec.exam)}` : ""}.`;
+        shortSummaryMessage = `The official answer key is now available${rec.exam && !/^(soon|completed|-|tba)$/i.test(rec.exam.trim()) ? ` for the exam held on ${formatDisplayDateWithoutBrackets(rec.exam)}` : ""}.`;
       } else if (hasAdmitCardReleased(rec)) {
         statusLabel = "ADMIT CARD OUT";
         dotColor = "bg-sky-500";
         textColor = "text-sky-700 dark:text-sky-300";
         borderAccent = "border-sky-200/80 dark:border-sky-800/60";
-        shortSummaryMessage = `The admit card is available for download${rec.exam && !/^(soon|admit card out)$/i.test(rec.exam.trim()) ? ` for the exam scheduled on ${formatDisplayDateWithoutBrackets(rec.exam)}` : ""}.`;
+        shortSummaryMessage = `The admit card is available for download${rec.exam && !/^(soon|admit card out|-|tba)$/i.test(rec.exam.trim()) ? ` for the exam scheduled on ${formatDisplayDateWithoutBrackets(rec.exam)}` : ""}.`;
       } else if (rec.status === "Submitted") {
         statusLabel = "SUBMITTED • APPLICATION ACTIVE";
         dotColor = "bg-emerald-500";
         textColor = "text-emerald-700 dark:text-emerald-300";
         borderAccent = "border-emerald-200/80 dark:border-emerald-800/60";
-        shortSummaryMessage = rec.exam && !/^soon$/i.test(rec.exam.trim())
+        shortSummaryMessage = rec.exam && !/^(soon|-|tba)$/i.test(rec.exam.trim())
           ? `Application submitted successfully. Upcoming exam schedule: ${formatDisplayDateWithoutBrackets(rec.exam)}.`
           : `Application submitted successfully. Exam date and admit card updates will appear here.`;
       } else if (rec.status === "Skipped") {
@@ -6929,7 +6929,7 @@
     function loadInitialData() {
       const STORAGE_KEY = "rd_pro_records_v12_exam_result_dates";
       const MASTER_SYNC_REV_KEY = "rd_pro_master_rev_v1";
-      const CURRENT_MASTER_REV = "2026-12-15-v6";
+      const CURRENT_MASTER_REV = "2026-12-15-v7";
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         const savedRev = localStorage.getItem(MASTER_SYNC_REV_KEY) || "";
@@ -8157,7 +8157,9 @@
         if (r.resultFlag || r.admitCardFlag || r.answerKeyFlag || isAdmissionNews || isScheduleNews) {
           const dParsed = (r.publishedAt && Date.parse(r.publishedAt))
             ? new Date(Date.parse(r.publishedAt))
-            : (parseIndianDate(r.resultDate) || parseIndianDate(r.exam) || parseIndianDate(r.start) || parseIndianDate(r.deadline));
+            : (isAdmissionNews
+              ? (parseIndianDate(r.start) || parseIndianDate(r.deadline))
+              : (parseIndianDate(r.resultDate) || parseIndianDate(r.exam) || parseIndianDate(r.start) || parseIndianDate(r.deadline)));
           let tag = "NEW UPDATE";
           let exactSummary = "";
           if (r.resultFlag) {
@@ -8181,7 +8183,8 @@
             const ex = r.exam && r.exam !== "-" ? `Exam Date: ${r.exam}` : (r.deadline && r.deadline !== "-" ? `Closing: ${r.deadline}` : "Schedule updated");
             exactSummary = `Examination / process schedule updated for ${r.title} (${ex}).`;
           }
-          const origDateLabel = r.publishedAtLabel || (r.resultFlag && r.resultDate && r.resultDate !== "-" ? r.resultDate : (r.exam && r.exam !== "-" ? r.exam : (r.start && r.start !== "-" ? r.start : r.month)));
+          const origDateLabel = r.publishedAtLabel || (isAdmissionNews ? (r.start && r.start !== "-" ? r.start : r.month) : (r.resultFlag && r.resultDate && r.resultDate !== "-" ? r.resultDate : (r.exam && r.exam !== "-" ? r.exam : (r.start && r.start !== "-" ? r.start : r.month))));
+          const rawTs = (dParsed && !Number.isNaN(dParsed.getTime())) ? dParsed.getTime() : Date.parse("2026-10-01T10:00:00+05:30");
           pushEntry({
             id: `rec-news-${r.id}`,
             recordId: r.id,
@@ -8191,7 +8194,7 @@
             portal: r.detailsUrl ? inferPortalNameFromUrl(r.detailsUrl, r.portal) : (r.portal || "SARKARI NETWORK"),
             url: r.detailsUrl || r.applyUrl || "",
             createdAt: origDateLabel,
-            ts: (dParsed && !Number.isNaN(dParsed.getTime())) ? dParsed.getTime() : Date.parse("2026-10-01T10:00:00+05:30")
+            ts: Math.min(rawTs, Date.now())
           });
         }
       });

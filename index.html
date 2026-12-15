@@ -550,13 +550,13 @@
       <div class="flex-1 overflow-y-auto space-y-2 pr-0.5">
         <!-- PRIMARY QUICK ACTIONS: ADD ENTRY & PWA APP INSTALL WITH LOGO -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button type="button" onclick="closeLogoPortalPopup(); openAddModal();" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-[0_4px_14px_-2px_rgba(99,102,241,0.4)] transition">
-            <span>＋</span>
-            <span>Add Recruitment</span>
+          <button type="button" id="hub-add-recruitment-btn" onclick="closeLogoPortalPopup(); openAddModal();" class="py-2 px-3 rounded-xl bg-white hover:bg-indigo-100 hover:border-indigo-400 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950/70 dark:hover:border-indigo-500 dark:hover:text-indigo-200 border border-indigo-200 dark:border-indigo-700/70 text-slate-800 dark:text-slate-100 text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-2xs hover:shadow-md transition-all duration-200">
+            <span class="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-sm font-extrabold leading-none shrink-0">＋</span>
+            <span class="truncate">Add Recruitment</span>
           </button>
-          <button type="button" id="hub-install-app-btn" onclick="triggerPwaAppInstall()" class="py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-emerald-200 dark:border-emerald-700/70 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-2 shadow-2xs transition">
+          <button type="button" id="hub-install-app-btn" onclick="triggerPwaAppInstall()" class="py-2 px-3 rounded-xl bg-white hover:bg-emerald-100 hover:border-emerald-400 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-950/70 dark:hover:border-emerald-500 dark:hover:text-emerald-200 border border-emerald-200 dark:border-emerald-700/70 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-2 shadow-2xs hover:shadow-md transition-all duration-200">
             <img src="./icon.svg" alt="" class="w-5 h-5 rounded-md shrink-0" />
-            <span class="truncate">Install Mobile App</span>
+            <span class="truncate">Install App</span>
           </button>
         </div>
 

@@ -4829,7 +4829,7 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         onclick="event.stopPropagation()"
-                        title="Open verified ${escapeHtml(item.portal)} notification"
+                        aria-label="Open ${escapeHtml(item.portal)}"
                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/70 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 transition"
                       >
                         <span>${escapeHtml(item.portal)}</span>
@@ -4975,11 +4975,11 @@
                   <span>Video</span>
                 </a>
                 ${portalUnverified
-                  ? `<button type="button" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-100/80 hover:bg-amber-50 dark:bg-slate-800/80 dark:hover:bg-amber-950/40 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-wide flex items-center justify-center gap-1 transition-all" data-tip="No verified portal page yet — tap to recheck">
+                  ? `<button type="button" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-100/80 hover:bg-amber-50 dark:bg-slate-800/80 dark:hover:bg-amber-950/40 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-wide flex items-center justify-center gap-1 transition-all">
                       <span class="truncate">Unverified</span>
                       <span class="opacity-70 shrink-0">↻</span>
                     </button>`
-                  : `<a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10.5px] font-semibold tracking-wide flex items-center justify-center gap-1 transition-all" title="${escapeHtml(portalLabel)}">
+                  : `<a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10.5px] font-semibold tracking-wide flex items-center justify-center gap-1 transition-all">
                       ${rec.linkVerified === true ? `<span class="text-emerald-500 text-[10px] shrink-0">✓</span>` : ""}
                       <span class="uppercase whitespace-nowrap">${escapeHtml(portalLabel)}</span>
                       <span class="opacity-70 shrink-0">↗</span>

@@ -356,24 +356,61 @@
       } catch (_ignore) {}
     }
 
+    function getPortalSyncActivityEntries() {
+      const rawHistory = (typeof PORTAL_SYNC_HISTORY !== "undefined" && Array.isArray(PORTAL_SYNC_HISTORY))
+        ? PORTAL_SYNC_HISTORY
+        : [];
+      return rawHistory.map(item => ({
+        ts: Number(item && item.ts) || 0,
+        date: String((item && item.date) || ""),
+        time: String((item && item.time) || ""),
+        action: `Sync • ${String((item && item.portal) || "PORTAL")}`,
+        detail: String((item && item.detail) || ""),
+        status: String((item && item.status) || "synced"),
+        isPortalSync: true
+      }));
+    }
+
     function renderActivityLogUi() {
       const listEl = document.getElementById("hub-activity-list");
       const badgeEl = document.getElementById("hub-activity-count-badge");
-      if (badgeEl) badgeEl.textContent = String(activityLog.length);
+      const portalSyncEntries = getPortalSyncActivityEntries();
+      const userEntries = Array.isArray(activityLog) ? activityLog : [];
+      const combined = portalSyncEntries.concat(userEntries).sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+
+      if (badgeEl) badgeEl.textContent = String(combined.length);
       if (!listEl) return;
-      if (activityLog.length === 0) {
-        listEl.innerHTML = `<div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-[10.5px] text-slate-500 dark:text-slate-400 text-center">No recent activity logged yet.</div>`;
+      if (combined.length === 0) {
+        listEl.innerHTML = `<div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-[10.5px] text-slate-500 dark:text-slate-400 text-center">No sync or user activity logged yet. Auto-sync runs every 3h (IST).</div>`;
         return;
       }
-      listEl.innerHTML = activityLog.slice(0, 25).map(item => `
-        <div class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/75 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-2 text-[10px]">
-          <div class="min-w-0">
-            <span class="font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(item.action)}</span>
-            ${item.detail ? `<span class="text-slate-600 dark:text-slate-300"> — ${escapeHtml(item.detail)}</span>` : ""}
-          </div>
-          <span class="text-[9.5px] text-slate-400 shrink-0 tabular-nums">${escapeHtml(item.date || "")} ${escapeHtml(item.time || "")}</span>
+
+      const scheduleBanner = `
+        <div class="px-2 py-1 rounded-lg bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-between gap-2 text-[9.5px] font-semibold text-indigo-700 dark:text-indigo-300">
+          <span>GitHub 3h Auto-Sync (Starts 06:00 AM IST)</span>
+          <span class="shrink-0">${portalSyncEntries.length > 0 ? `${escapeHtml(portalSyncEntries[0].date)} ${escapeHtml(portalSyncEntries[0].time)}` : "Scheduled"}</span>
         </div>
-      `).join("");
+      `;
+
+      listEl.innerHTML = scheduleBanner + combined.slice(0, 35).map(item => {
+        const isSkipped = item.isPortalSync && item.status === "skipped";
+        const isSynced = item.isPortalSync && !isSkipped;
+        const statusPill = isSynced
+          ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 shrink-0">SYNCED</span>`
+          : (isSkipped ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 shrink-0">RETRY</span>` : "");
+        return `
+        <div class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/75 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-2 text-[10px]">
+          <div class="min-w-0 flex items-start gap-1.5">
+            ${statusPill}
+            <div class="min-w-0">
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(item.action)}</span>
+              ${item.detail ? `<span class="text-slate-600 dark:text-slate-300"> — ${escapeHtml(item.detail)}</span>` : ""}
+            </div>
+          </div>
+          <span class="text-[9.5px] text-slate-400 shrink-0 tabular-nums whitespace-nowrap">${escapeHtml(item.date || "")} ${escapeHtml(item.time || "")}</span>
+        </div>
+      `;
+      }).join("");
     }
 
     function clearActivityLog() {
@@ -3701,7 +3738,6 @@
 
     function toggleLogoPortalPopup(event) {
       if (event) event.stopPropagation();
-      closeCalendarFetchDropdown();
       const popup = document.getElementById("logo-portal-popup");
       if (!popup) return;
       renderCustomPortalList();
@@ -3722,20 +3758,8 @@
       syncBackgroundScrollLock();
     }
 
-    function toggleCalendarFetchDropdown(event) {
-      if (event) event.stopPropagation();
-      closeLogoPortalPopup();
-      const dd = document.getElementById("calendar-fetch-dropdown");
-      if (!dd) return;
-      renderLiveCalendarClockAndSlots();
-      renderPortalFetchDiagnostics();
-      dd.classList.toggle("hidden");
-    }
-
-    function closeCalendarFetchDropdown() {
-      const dd = document.getElementById("calendar-fetch-dropdown");
-      if (dd) dd.classList.add("hidden");
-    }
+    function toggleCalendarFetchDropdown() {}
+    function closeCalendarFetchDropdown() {}
 
     function toggleHubSection(sectionId) {
       const allSections = ["hub-sec-cloud", "hub-sec-trash", "hub-sec-portals", "hub-sec-backup", "hub-sec-health", "hub-sec-activity"];
@@ -4146,7 +4170,6 @@
     function toggleLayoutDropdown(event) {
       if (event) event.stopPropagation();
       closeLogoPortalPopup();
-      closeCalendarFetchDropdown();
       const menu = document.getElementById("layout-dropdown-menu");
       if (!menu) return;
       renderMonthPills();
@@ -4325,12 +4348,8 @@
     const DELTA_SYNC_TS_KEY = "rd_pro_last_delta_sync_ts_v1";
     const DELTA_SYNC_INTERVAL_MS = 15 * 60 * 1000;
 
-    function checkAndTriggerDeltaSync(force = false) {
-      if (isFetchingLivePortals || document.hidden) return;
-      const nowMs = Date.now();
-      if (!force && inMemoryDeltaSyncTs && (nowMs - inMemoryDeltaSyncTs) < DELTA_SYNC_INTERVAL_MS) return;
-      inMemoryDeltaSyncTs = nowMs;
-      fetchAllPortalsDirectlyInBrowser(false, "15m Delta", null, true);
+    function checkAndTriggerDeltaSync() {
+      // Automated portal synchronization runs via GitHub Actions every 3h; no browser scheduler needed.
     }
 
     function checkAndTriggerBlockedOrUnfetchedPortals() {
@@ -5301,12 +5320,6 @@
 
       silentSyncTimerId = setInterval(() => {
         if (document.hidden) return;
-        const calDropdown = document.getElementById("calendar-fetch-dropdown");
-        if (calDropdown && !calDropdown.classList.contains("hidden")) {
-          renderLiveCalendarClockAndSlots();
-          renderPortalFetchDiagnostics();
-        }
-        checkAndTriggerDeltaSync(false);
 
         const expiredChanged = autoExpireClosedPendingRecords();
         const currentFingerprint = getRealtimeStateFingerprint();
@@ -5317,10 +5330,6 @@
         }
       }, 15000);
 
-      window.addEventListener("online", () => {
-        checkAndTriggerDeltaSync(false);
-      });
-
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
           const expiredChanged = autoExpireClosedPendingRecords();
@@ -5330,7 +5339,6 @@
             renderMonthPills();
             renderApp();
           }
-          checkAndTriggerDeltaSync(false);
         }
       });
     }
@@ -6020,12 +6028,10 @@
           const drawer = document.getElementById("reminders-drawer");
           const modal = document.getElementById("entry-modal");
           const logoPopup = document.getElementById("logo-portal-popup");
-          const calDropdown = document.getElementById("calendar-fetch-dropdown");
           if (drawer && !drawer.classList.contains("hidden")) closeRemindersDrawer();
           if (modal && !modal.classList.contains("hidden")) closeAddModal();
           if (typeof closeCloudAuthModal === "function") closeCloudAuthModal();
           if (logoPopup && !logoPopup.classList.contains("hidden")) closeLogoPortalPopup();
-          if (calDropdown && !calDropdown.classList.contains("hidden")) closeCalendarFetchDropdown();
           closeLayoutDropdown();
           closeAllCardQuickMenus();
         }
@@ -6036,11 +6042,6 @@
         const logoBtn = document.getElementById("logo-portal-btn");
         if (popup && !popup.classList.contains("hidden") && !popup.contains(e.target) && (!logoBtn || !logoBtn.contains(e.target))) {
           closeLogoPortalPopup();
-        }
-        const calDropdown = document.getElementById("calendar-fetch-dropdown");
-        const calBtn = document.getElementById("top-live-fetch-btn");
-        if (calDropdown && !calDropdown.classList.contains("hidden") && !calDropdown.contains(e.target) && (!calBtn || !calBtn.contains(e.target))) {
-          closeCalendarFetchDropdown();
         }
         const layoutMenu = document.getElementById("layout-dropdown-menu");
         const layoutBtn = document.getElementById("layout-menu-btn");
@@ -6196,8 +6197,6 @@
       safeInitStep(() => runAutoBackupNow(false));
       safeInitStep(() => renderTrashBinList());
       safeInitStep(() => renderMonthPills());
-      safeInitStep(() => renderLiveCalendarClockAndSlots());
-      safeInitStep(() => renderPortalFetchDiagnostics());
       safeInitStep(() => applyUserPrefsToUi());
       safeInitStep(() => renderActivityLogUi());
       safeInitStep(() => renderSystemHealthUi());
@@ -6211,7 +6210,6 @@
       }, 120);
       setTimeout(() => {
         safeInitStep(() => verifyAndRepairAllRecordsBatch(false));
-        safeInitStep(() => checkAndTriggerDeltaSync(false));
       }, 2800);
     }
 

@@ -1,0 +1,58 @@
+name: Hourly Recruitment Auto-Fetch
+
+on:
+  schedule:
+    # Runs every 3 hours (24x7): 00:30, 03:30, ... UTC = 06:00 AM, 09:00 AM, 12:00 PM, 03:00 PM, 06:00 PM, 09:00 PM, 12:00 AM, 03:00 AM IST
+    - cron: "30 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-fetch-master-data
+  cancel-in-progress: false
+
+jobs:
+  auto-fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch, verify, and sync recruitment records
+        run: node scripts/auto-fetch-master.mjs
+
+      - name: Validate updated dataset syntax
+        run: node --check master-data.js
+
+      - name: Commit and push verified changes cleanly
+        run: |
+          if git diff --quiet master-data.js; then
+            echo "No verified updates to commit. Skipping push so Vercel stays idle."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add master-data.js
+          git commit -m "chore(auto-fetch): sync verified recruitment updates"
+
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || true
+            if git push origin main; then
+              echo "Pushed verified updates to main on attempt $attempt."
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1

@@ -652,3 +652,12 @@ export default async function handler(req, res) {
     portals
   });
 }
+
+export {
+  PORTAL_ENDPOINTS,
+  fetchSinglePortal,
+  verifySingleUrlOnServer,
+  decodeHtmlEntities,
+  isLandingOrCategoryUrl,
+  isAuthenticRecruitmentTitle
+};

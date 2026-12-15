@@ -1292,6 +1292,10 @@
       if (totalTrashCount === 0) {
         listEl.innerHTML = `<div class="py-2.5 px-2 text-center text-[10.5px] font-semibold text-slate-400">Personal Trash Bin is empty.</div>`;
       } else {
+        const restoreIcon = `<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 1 1 0 10H9M3 10l4-4M3 10l4 4"/></svg>`;
+        const trashMeIcon = `<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-1 0v14H9V6"/></svg>`;
+        const globeDelIcon = `<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`;
+
         const cardsHtml = trashedRecords.map(item => `
           <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
             <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
@@ -1299,17 +1303,15 @@
             </div>
             <div class="text-[9.5px] font-semibold uppercase text-slate-400 truncate">CARD • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</div>
             <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <button type="button" onclick="restoreRecordFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9.5px] font-bold uppercase transition">
-                Restore
+              <button type="button" onclick="restoreRecordFromTrash('${escapeHtml(item.id)}')" aria-label="Restore" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9.5px] font-bold transition whitespace-nowrap">
+                ${restoreIcon}<span>Restore</span>
               </button>
-              <button type="button" onclick="permanentlyDeleteFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold uppercase transition">
-                Delete (My Account)
+              <button type="button" onclick="permanentlyDeleteFromTrash('${escapeHtml(item.id)}')" aria-label="Delete for Me" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold transition whitespace-nowrap">
+                ${trashMeIcon}<span>Delete for Me</span>
               </button>
-              ${isOwner ? `
-                <button type="button" onclick="permanentlyDeleteGloballyFromTrash('record','${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold uppercase shadow-2xs transition">
-                  Delete Global (Live)
-                </button>
-              ` : ""}
+              <button type="button" onclick="permanentlyDeleteGloballyFromTrash('record','${escapeHtml(item.id)}')" aria-label="Delete Globally" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold shadow-2xs transition whitespace-nowrap">
+                ${globeDelIcon}<span>Delete Globally</span>
+              </button>
             </div>
           </div>
         `).join("");
@@ -1321,17 +1323,15 @@
             </div>
             <div class="text-[9.5px] font-semibold uppercase text-purple-600 dark:text-purple-300 truncate">NEWS • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</div>
             <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <button type="button" onclick="restoreNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9.5px] font-bold uppercase transition">
-                Restore
+              <button type="button" onclick="restoreNewsFromTrash('${escapeHtml(item.id)}')" aria-label="Restore" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9.5px] font-bold transition whitespace-nowrap">
+                ${restoreIcon}<span>Restore</span>
               </button>
-              <button type="button" onclick="permanentlyDeleteNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold uppercase transition">
-                Delete (My Account)
+              <button type="button" onclick="permanentlyDeleteNewsFromTrash('${escapeHtml(item.id)}')" aria-label="Delete for Me" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold transition whitespace-nowrap">
+                ${trashMeIcon}<span>Delete for Me</span>
               </button>
-              ${isOwner ? `
-                <button type="button" onclick="permanentlyDeleteGloballyFromTrash('news','${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold uppercase shadow-2xs transition">
-                  Delete Global (Live)
-                </button>
-              ` : ""}
+              <button type="button" onclick="permanentlyDeleteGloballyFromTrash('news','${escapeHtml(item.id)}')" aria-label="Delete Globally" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold shadow-2xs transition whitespace-nowrap">
+                ${globeDelIcon}<span>Delete Globally</span>
+              </button>
             </div>
           </div>
         `).join("");
@@ -6534,13 +6534,10 @@
       showToast("Signed out. Switched to neutral guest view (0 submissions).");
     }
 
-    let guestSyncHintShown = false;
+    let guestSyncHintShown = true;
     function scheduleCloudPush() {
       if (!currentCloudUser) {
-        if (!guestSyncHintShown) {
-          guestSyncHintShown = true;
-          showToast("Tip: Sign in via Smart Command Hub -> Cloud Account to sync changes across all devices.");
-        }
+        guestSyncHintShown = true;
         return;
       }
       if (cloudSyncDebounceId) clearTimeout(cloudSyncDebounceId);
@@ -6676,7 +6673,8 @@
 
     async function permanentlyDeleteGloballyFromTrash(kind, itemId) {
       if (!isCurrentUserOwnerAccount()) {
-        showToast("Global live delete is restricted to the Owner account.");
+        showToast("Sign in with the Owner account in Cloud Account to Delete Globally.");
+        if (!currentCloudUser && typeof openCloudAuthModal === "function") openCloudAuthModal();
         return;
       }
       const client = await ensureSupabaseClient();

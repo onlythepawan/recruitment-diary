@@ -509,6 +509,10 @@
 
     function applyUserPrefsToUi() {
       applyThemeFromMode();
+      if (document && document.documentElement) {
+        const sc = Number(userPrefs.fontScale) || 100;
+        document.documentElement.style.fontSize = `${sc}%`;
+      }
       const kpiStrip = document.getElementById("kpi-strip-section");
       if (kpiStrip) kpiStrip.classList.toggle("hidden", !userPrefs.showKpis);
 
@@ -549,12 +553,12 @@
         const active = tabName === tabKey;
         const iconWrap = btn.querySelector(".nav-icon-wrap");
         btn.className = active
-          ? "nav-tab group relative flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-bold tracking-wide transition-all duration-300 bg-gradient-to-b from-indigo-50/95 via-violet-50/85 to-indigo-100/75 dark:from-indigo-500/25 dark:via-violet-500/20 dark:to-indigo-600/25 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-400/35 shadow-[0_4px_16px_-2px_rgba(99,102,241,0.28),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_4px_18px_-2px_rgba(99,102,241,0.36)]"
-          : "nav-tab group relative flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-semibold tracking-wide transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 border border-transparent active:scale-95";
+          ? "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-bold tracking-wide transition-all duration-300 bg-gradient-to-b from-indigo-50/95 via-violet-50/85 to-indigo-100/75 dark:from-indigo-500/25 dark:via-violet-500/20 dark:to-indigo-600/25 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-400/35 shadow-[0_4px_16px_-2px_rgba(99,102,241,0.28),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_4px_18px_-2px_rgba(99,102,241,0.36)]"
+          : "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 border border-transparent active:scale-95";
         if (iconWrap) {
           iconWrap.className = active
-            ? "nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300 bg-gradient-to-tr from-indigo-500 to-violet-500 text-white shadow-[0_3px_10px_-1px_rgba(99,102,241,0.45)]"
-            : "nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300";
+            ? "nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300 bg-gradient-to-tr from-indigo-500 to-violet-500 text-white shadow-[0_3px_10px_-1px_rgba(99,102,241,0.45)]"
+            : "nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300";
         }
       });
     }
@@ -2144,17 +2148,19 @@
           persistData();
           renderMonthPills();
           renderApp();
-          const win = window.open(directRes.url, "_blank", "noopener,noreferrer");
-          if (!win) {
-            showToast(`Verified on ${rec.portal}! Tap ${rec.portal} again to open.`);
-          }
+          openCleanPortalReader(rec.id);
         } else {
           rec.detailsUrl = "";
           rec.linkVerified = false;
           persistData();
           renderApp();
-          showToast("No verified detail page found on any portal yet.");
+          openCleanPortalReader(rec.id);
         }
+        return;
+      }
+
+      if (linkType === "portal") {
+        openCleanPortalReader(rec.id);
         return;
       }
 
@@ -2162,6 +2168,93 @@
       if (!win) {
         window.location.href = targetUrl;
       }
+    }
+
+    function renderCleanReaderBody(rec, links, extraNotifUrl) {
+      const titleEl = document.getElementById("clean-reader-title");
+      const subEl = document.getElementById("clean-reader-subtitle");
+      const gridEl = document.getElementById("clean-reader-grid");
+      const remEl = document.getElementById("clean-reader-remarks");
+      const actEl = document.getElementById("clean-reader-actions");
+      if (!titleEl || !gridEl || !actEl) return;
+
+      titleEl.textContent = normalizeRecruitmentTitle(rec.title || "Recruitment Details");
+      if (subEl) {
+        subEl.textContent = `${links.portalLabel || rec.portal || "PORTAL"} • ${rec.category || "JOB"} • ${rec.selection || "VIA CBT"} • ${getExperienceTag(rec).label}`;
+      }
+      const cells = [
+        { k: "Start Date", v: formatDisplayDateWithoutBrackets(rec.start || "-") },
+        { k: "Last Date", v: formatDeadlineWithTime(rec) },
+        { k: "Exam Date", v: formatDisplayDateWithoutBrackets(rec.exam || "-") },
+        { k: "Result Date", v: formatDisplayDateWithoutBrackets(rec.resultDate || "-") },
+        { k: "Vacancy", v: rec.vacancy && rec.vacancy !== "-" ? `${rec.vacancy} Posts` : "See Official Notice" },
+        { k: "Application Fee", v: rec.fees || "-" },
+        { k: "Eligibility", v: getEligibilityLabel(rec) },
+        { k: "Selection Mode", v: rec.selection || "-" }
+      ];
+      gridEl.innerHTML = cells.map(c => `
+        <div class="p-2 rounded-xl bg-slate-50/90 dark:bg-slate-800/80 border border-indigo-100/70 dark:border-slate-700/70">
+          <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 block">${escapeHtml(c.k)}</span>
+          <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 break-words">${escapeHtml(c.v)}</span>
+        </div>
+      `).join("");
+      if (remEl) {
+        remEl.textContent = rec.remarks || "Verified structured details loaded without external ads or DNS blockers.";
+      }
+
+      const btns = [];
+      if (isValidHttpUrl(links.applyUrl)) {
+        btns.push(`<a href="${escapeHtml(links.applyUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold text-center whitespace-nowrap shadow-2xs transition">✓ Official Portal / Apply ↗</a>`);
+      }
+      const notifUrl = extraNotifUrl || rec.notificationUrl || "";
+      if (isValidHttpUrl(notifUrl)) {
+        btns.push(`<a href="${escapeHtml(notifUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold text-center whitespace-nowrap shadow-2xs transition">📄 Notification PDF ↗</a>`);
+      }
+      if (isValidHttpUrl(links.detailsUrl)) {
+        btns.push(`<a href="${escapeHtml(links.detailsUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-center whitespace-nowrap transition">🌐 Open Original Site ↗</a>`);
+      }
+      actEl.innerHTML = btns.join("");
+    }
+
+    async function openCleanPortalReader(recordId) {
+      const rec = records.find(r => r.id === recordId);
+      const modal = document.getElementById("clean-reader-modal");
+      const statusEl = document.getElementById("clean-reader-status");
+      if (!rec || !modal) return;
+
+      const links = getSafeCardLinks(rec);
+      renderCleanReaderBody(rec, links, rec.notificationUrl || "");
+      if (statusEl) statusEl.textContent = "Showing ad-free details. Checking live official links...";
+      modal.classList.remove("hidden");
+      syncBackgroundScrollLock();
+
+      if (isValidHttpUrl(links.detailsUrl) && /^https?:$/i.test(window.location.protocol)) {
+        try {
+          const cleanQ = normalizeRecruitmentTitle(rec.title || "");
+          const res = await fetch(`/api/fetch-portals?action=verify&url=${encodeURIComponent(links.detailsUrl)}&q=${encodeURIComponent(cleanQ)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok) {
+              const changed = applyVerifiedMetaToRecord(rec, data);
+              if (data.notificationUrl) rec.notificationUrl = data.notificationUrl;
+              if (changed) {
+                persistData();
+                renderApp();
+              }
+              renderCleanReaderBody(rec, getSafeCardLinks(rec), data.notificationUrl || rec.notificationUrl || "");
+              if (statusEl) statusEl.textContent = "✓ Verified ad-free summary synced from server (Zero external ads).";
+              return;
+            }
+          }
+        } catch (_err) {}
+      }
+      if (statusEl) statusEl.textContent = "Ad-free structured details ready (works under any Private DNS).";
+    }
+
+    function closeCleanPortalReader() {
+      const modal = document.getElementById("clean-reader-modal");
+      if (modal) modal.classList.add("hidden");
+      syncBackgroundScrollLock();
     }
 
     function extractDeadlineFromContext(contextText = "") {
@@ -3806,7 +3899,7 @@
     }
 
     function syncBackgroundScrollLock() {
-      const overlayIds = ["logo-portal-popup", "reminders-drawer", "entry-modal", "cloud-auth-modal"];
+      const overlayIds = ["logo-portal-popup", "reminders-drawer", "entry-modal", "cloud-auth-modal", "clean-reader-modal"];
       const hasOpenOverlay = overlayIds.some(id => {
         const el = document.getElementById(id);
         return Boolean(el && !el.classList.contains("hidden"));
@@ -6201,6 +6294,7 @@
           const logoPopup = document.getElementById("logo-portal-popup");
           if (drawer && !drawer.classList.contains("hidden")) closeRemindersDrawer();
           if (modal && !modal.classList.contains("hidden")) closeAddModal();
+          if (typeof closeCleanPortalReader === "function") closeCleanPortalReader();
           if (typeof closeCloudAuthModal === "function") closeCloudAuthModal();
           if (logoPopup && !logoPopup.classList.contains("hidden")) closeLogoPortalPopup();
           closeLayoutDropdown();
@@ -6220,6 +6314,19 @@
           closeLayoutDropdown();
         }
       });
+    }
+
+    function adjustAppFontSize(step) {
+      const steps = [85, 90, 95, 100, 105, 110, 115, 120];
+      const curr = Number(userPrefs.fontScale) || 100;
+      let idx = steps.indexOf(curr);
+      if (idx === -1) idx = steps.indexOf(100);
+      const nextIdx = Math.max(0, Math.min(steps.length - 1, idx + (step > 0 ? 1 : -1)));
+      userPrefs.fontScale = steps[nextIdx];
+      applyUserPrefsToUi();
+      logActivity("Font Size", `${userPrefs.fontScale}%`);
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
+      showToast(`Font size: ${userPrefs.fontScale}%`);
     }
 
     function toggleTheme() {

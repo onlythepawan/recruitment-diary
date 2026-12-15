@@ -194,8 +194,8 @@
       "SARKARI RESULT CM",
       "SARKARI ROJGAR",
       "SARKARI HUB",
-      "ADDA247",
-      "MADE EASY"
+      "MADE EASY",
+      "ADDA247"
     ];
 
     function getPortalPriorityRank(portalName) {
@@ -237,17 +237,17 @@
         locked: true
       },
       {
-        name: "ADDA247",
-        url: "https://www.adda247.com/jobs/latest-post/",
-        wpApi: "https://www.adda247.com/wp-json/wp/v2/posts?per_page=12",
-        stream: "NON-TECH",
-        locked: true
-      },
-      {
         name: "MADE EASY",
         url: "https://www.madeeasy.in/latest-govt-engineering-jobs",
         wpApi: "https://www.madeeasy.in/blog/wp-json/wp/v2/posts?per_page=12",
         stream: "ENGG",
+        locked: true
+      },
+      {
+        name: "ADDA247",
+        url: "https://www.adda247.com/jobs/latest-post/",
+        wpApi: "https://www.adda247.com/wp-json/wp/v2/posts?per_page=12",
+        stream: "NON-TECH",
         locked: true
       }
     ];
@@ -3607,7 +3607,7 @@
           : `${usedMb.toFixed(2)} MB synced`;
       }
       if (remEl) {
-        remEl.textContent = `${remMb.toFixed(2)} MB left`;
+        remEl.textContent = `${Math.round(MAX_BYTES / (1024 * 1024))} MB`;
       }
       if (totalBytes > 0 && segCards && segNotifs && segTrash && segLogs) {
         const displayTotalPct = Math.min(100, Math.max(8, (totalBytes / MAX_BYTES) * 100));
@@ -3730,13 +3730,20 @@
       const allSources = [...DEFAULT_PORTAL_SOURCES, ...customPortalSources];
       container.innerHTML = allSources.map((src, i) => {
         const customIdx = i - DEFAULT_PORTAL_SOURCES.length;
+        const isTech = src.stream === "ENGG";
         return `
-          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50/70 dark:bg-slate-900/90 dark:hover:bg-indigo-950/40 border border-slate-200/80 dark:border-slate-700/80 transition">
-            <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-[11px] font-extrabold uppercase text-slate-800 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-300 truncate flex items-center justify-between">
-              <span class="truncate">${escapeHtml(src.name)}</span>
-              <span class="text-[11px] text-indigo-600 dark:text-indigo-400 ml-1.5">↗</span>
+          <div class="group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50/80 hover:bg-indigo-50/90 dark:bg-slate-800/75 dark:hover:bg-indigo-950/50 border border-slate-200/80 hover:border-indigo-300 dark:border-slate-700/80 dark:hover:border-indigo-600 shadow-2xs transition-all duration-150">
+            <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-[11px] font-bold uppercase text-slate-800 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 truncate flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="w-1.5 h-1.5 rounded-full ${isTech ? "bg-indigo-500" : "bg-sky-500"} shrink-0"></span>
+                <span class="truncate">${escapeHtml(src.name)}</span>
+              </span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded-md text-[8.5px] font-bold ${isTech ? "bg-indigo-100/80 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300" : "bg-sky-100/80 text-sky-700 dark:bg-sky-950/80 dark:text-sky-300"}">${escapeHtml(src.stream || "PORTAL")}</span>
+                <span class="text-[11px] text-indigo-500 dark:text-indigo-400">↗</span>
+              </span>
             </a>
-            ${src.locked ? "" : `<button type="button" onclick="removeCustomPortalSource(${customIdx})" data-tip="Remove" aria-label="Remove" class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold">✕</button>`}
+            ${src.locked ? "" : `<button type="button" onclick="removeCustomPortalSource(${customIdx})" aria-label="Remove" class="px-1.5 py-0.5 rounded-md bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold transition">✕</button>`}
           </div>
         `;
       }).join("");

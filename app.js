@@ -1443,13 +1443,13 @@
       const hay = `${(rec && rec.title) || ""} ${(rec && rec.remarks) || ""} ${(rec && rec.eligibility) || ""}`.toLowerCase();
       if (/^both$/i.test(explicit) || /\b(fresher\s*(?:&|and|or|\/)\s*exp|experienced?\s*(?:&|and|\/)\s*fresher)\b/i.test(hay)) {
         return {
-          label: "FRESHER & EXP",
+          label: "ANY EXP",
           cls: "bg-teal-50/85 dark:bg-teal-950/45 text-teal-700 dark:text-teal-300 border-teal-200/70 dark:border-teal-800/50"
         };
       }
       if (/^experienced$/i.test(explicit) || (/\b(experience[d]?|post[- ]qualification|min\.?\s*\d+\s*yr|manager\s*grade|assistant\s*manager|senior\s*engineer|deputy\s*manager)\b/i.test(hay) && !/\bfresher\b/i.test(hay))) {
         return {
-          label: "EXPERIENCED",
+          label: "EXP",
           cls: "bg-amber-50/85 dark:bg-amber-950/45 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/50"
         };
       }
@@ -3925,11 +3925,8 @@
       if (streamVal === "TECH_UG") {
         return rec.stream === "TECH_UG" || /\b(b\.?tech|b\.?e\.?|bca|b\.?sc\s*(?:it|cs|computer)|tech\s*graduation)\b/i.test(qual);
       }
-      if (streamVal === "ENGG_CS") {
-        return rec.stream === "ENGG_CS" || rec.stream === "ENGG" || /\b(b\.?tech|b\.?e\.?|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|gate\s*cs)\b/i.test(hay);
-      }
-      if (streamVal === "ENGG_DA") {
-        return rec.stream === "ENGG_DA" || rec.stream === "ENGG" || /\b(data\s*scien|artificial\s*intelligence|\bai\b|machine\s*learning|\bml\b|\bda\b|gate\s*(?:da|cs)|b\.?tech.*cs|m\.?tech.*ai|pgee|iisc|iit)\b/i.test(hay);
+      if (streamVal === "ENGG_CS" || streamVal === "ENGG_DA") {
+        return rec.stream === "ENGG_CS" || rec.stream === "ENGG_DA" || rec.stream === "ENGG" || /\b(b\.?tech|b\.?e\.?|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|data\s*scien|artificial\s*intelligence|\bai\b|machine\s*learning|\bml\b|\bda\b|gate\s*(?:da|cs)|m\.?tech.*ai|pgee|iisc|iit)\b/i.test(hay);
       }
       if (streamVal === "NONTECH_PG") {
         return rec.stream === "NONTECH_PG" || /\b(post\s*graduate|master\s*of\s*(?:arts|science|commerce)|m\.?a\.|m\.?com|mba|ugc.*(?:tet|net))\b/i.test(qual);
@@ -4116,8 +4113,7 @@
           { val: "ALL", label: "STREAM: ALL" },
           { val: "TECH_PG", label: "TECH POST GRADUATION" },
           { val: "TECH_UG", label: "TECH GRADUATION" },
-          { val: "ENGG_CS", label: "ENGINEERING CS" },
-          { val: "ENGG_DA", label: "ENGINEERING DA (AI / DS)" },
+          { val: "ENGG_CS", label: "ENGINEERING CS & DA" },
           { val: "NONTECH_PG", label: "NON-TECH POST GRADUATE" },
           { val: "NONTECH_UG", label: "NON-TECH GRADUATION" },
           { val: "INTER_12TH", label: "INTERMEDIATE" },
@@ -5035,13 +5031,13 @@
       return `
         <article id="rec-card-${rec.id}" class="soft-glow-card rounded-2xl border ${theme.cardBorder} ${theme.cardBg} ${rec.pinned ? "ring-2 ring-indigo-400/80 dark:ring-indigo-400/70" : ""} glass-surface ${isCompact ? "p-2.5 sm:p-3" : "p-3.5 sm:p-4"} flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
           <div>
-            <div class="flex items-start justify-between gap-1.5 mb-2 min-h-[22px]">
-              <div class="flex flex-wrap items-center gap-1 min-w-0">
-                ${rec.pinned ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight bg-indigo-600 text-white shadow-2xs">Pinned</span>` : ""}
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium uppercase tracking-tight bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200/65 dark:border-slate-700/60">${escapeHtml(rec.selection)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight border ${expTag.cls}">${escapeHtml(expTag.label)}</span>
+            <div class="flex items-center justify-between gap-1.5 mb-2 min-h-[22px]">
+              <div class="flex items-center gap-1 min-w-0 flex-1 overflow-hidden">
+                ${rec.pinned ? `<span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded-md text-[9px] font-bold tracking-tight bg-indigo-600 text-white shadow-2xs">PIN</span>` : ""}
+                <span class="min-w-0 truncate px-1.5 py-0.5 rounded-md text-[9px] font-medium uppercase tracking-tight bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200/65 dark:border-slate-700/60">${escapeHtml(rec.selection)}</span>
+                <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-tight border ${expTag.cls}">${escapeHtml(expTag.label)}</span>
               </div>
-              <div class="flex items-center gap-1 shrink-0">
+              <div class="flex items-center gap-1 shrink-0 whitespace-nowrap">
                 ${topRightTimer}
                 <button
                   type="button"
@@ -5720,7 +5716,7 @@
       document.getElementById("f-title").value = rec.title;
       document.getElementById("f-month").value = rec.month;
       document.getElementById("f-category").value = rec.category;
-      document.getElementById("f-stream").value = rec.stream;
+      document.getElementById("f-stream").value = rec.stream === "ENGG_DA" ? "ENGG_CS" : rec.stream;
       document.getElementById("f-start").value = rec.start || "";
       document.getElementById("f-deadline").value = rec.deadlineTime && !/^(tba|soon)$/i.test(rec.deadlineTime.trim()) ? `${rec.deadline} (${rec.deadlineTime})` : (formatDisplayDateWithoutBrackets(rec.deadline) || "");
       document.getElementById("f-exam").value = formatDisplayDateWithoutBrackets(rec.exam) || "";

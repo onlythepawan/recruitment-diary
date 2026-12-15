@@ -130,6 +130,14 @@
           rec.title = cleanBaseTitle;
           mutated = true;
         }
+        if (rec.category === "ADMISSION" && typeof isStrictAdmissionTitle === "function" && !isStrictAdmissionTitle(rec.title, rec.remarks || "")) {
+          rec.category = "JOB";
+          mutated = true;
+        }
+        if (rec.experience === "Fresher" && /\b(sco|specialist\s*cadre|ldce|min\.?\s*\d+\s*yr|post[- ]qualification\s*exp)\b/i.test(`${rec.title} ${rec.eligibility || ""}`)) {
+          rec.experience = "Experienced";
+          mutated = true;
+        }
 
         if (milestone) {
           if (milestone === "ADMIT_CARD") rec.admitCardFlag = true;
@@ -508,9 +516,9 @@
 
     function isTechRecord(rec) {
       if (!rec) return false;
-      if (rec.stream === "TECH_PG" || rec.stream === "TECH_UG" || rec.stream === "ENGG_CS" || rec.stream === "ENGG") return true;
+      if (rec.stream === "TECH_PG" || rec.stream === "TECH_UG" || rec.stream === "ENGG_CS" || rec.stream === "ENGG_DA" || rec.stream === "ENGG") return true;
       const qual = `${getEligibilityLabel(rec)} ${rec.eligibility || ""} ${rec.title || ""}`.toLowerCase();
-      return /\b(b\.?tech|b\.?e\.?|m\.?tech|m\.?e\.?|bca|mca|b\.?sc\s*(?:it|cs|computer)|m\.?sc\s*(?:it|cs|computer)|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|gate\s*cs|scientist\s*\/?\s*engineer|software)\b/i.test(qual);
+      return /\b(b\.?tech|b\.?e\.?|m\.?tech|m\.?e\.?|bca|mca|b\.?sc\s*(?:it|cs|computer)|m\.?sc\s*(?:it|cs|computer)|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|gate\s*(?:cs|da)|data\s*scien|artificial\s*intelligence|\bai\b|machine\s*learning|scientist\s*\/?\s*engineer|software)\b/i.test(qual);
     }
 
     function setNewsChipFilter(val) {
@@ -1131,9 +1139,9 @@
       }
       const text = `${rec.title || ""} ${rec.remarks || ""} ${rec.stream || ""} ${rec.eligibility || ""}`.toLowerCase();
 
-      const hasBtechCsIt = /\b(b\.?tech|b\.?e\.?|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|it\s*officer|it\s*\/|systems|programmer|data\s*scientist|software|artificial\s*intelligence|\bai\b|gate\s*cs|csa)\b/i.test(text);
+      const hasBtechCsIt = /\b(b\.?tech|b\.?e\.?|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|it\s*officer|it\s*\/|systems|programmer|data\s*scien|software|artificial\s*intelligence|machine\s*learning|\bai\b|\bda\b|gate\s*(?:cs|da)|csa)\b/i.test(text);
       const hasMcaMention = /\b(mca|master\s*of\s*computer\s*applications)\b/i.test(text);
-      const hasExplicitBtechCs = /\b(b\.?tech|b\.?e\.?|computer\s*science|cse|cs\s*\/\s*it|cs\/it|gate\s*cs)\b/i.test(text);
+      const hasExplicitBtechCs = /\b(b\.?tech|b\.?e\.?|computer\s*science|cse|cs\s*\/\s*it|cs\/it|data\s*scien|artificial\s*intelligence|gate\s*(?:cs|da))\b/i.test(text);
 
       if (hasMcaMention && !hasExplicitBtechCs) {
         return false;
@@ -1873,9 +1881,22 @@
         rec.vacancy = meta.vacancy.replace(/\s*posts?/i, "").trim();
         updated = true;
       }
-      if (meta.experience && !rec.experience) {
-        rec.experience = meta.experience;
+      if (rec.experience === "Fresher" && /\b(sco|specialist\s*cadre|ldce|min\.?\s*\d+\s*yr|post[- ]qualification\s*exp)\b/i.test(rec.title + " " + (rec.eligibility || ""))) {
+        rec.experience = "Experienced";
         updated = true;
+      }
+      if (meta.experience && !rec.userEdited) {
+        if (meta.experience !== rec.experience && (meta.experience === "Experienced" || meta.experience === "Both" || !rec.experience)) {
+          rec.experience = meta.experience;
+          updated = true;
+        }
+      }
+      if (rec.title && typeof isStrictAdmissionTitle === "function") {
+        const expectedCat = isStrictAdmissionTitle(rec.title, rec.remarks || "") ? "ADMISSION" : "JOB";
+        if (!rec.userEdited && rec.category === "ADMISSION" && expectedCat === "JOB") {
+          rec.category = "JOB";
+          updated = true;
+        }
       }
       return updated;
     }
@@ -2078,14 +2099,22 @@
       }
     }
 
+    function isStrictAdmissionTitle(title = "", contextText = "") {
+      const combined = `${title} ${contextText}`.toLowerCase();
+      if (/\b(recruitment|vacanc|apprentice|constable|manager|officer|scientist|engineer|clerk|stenographer|technician|lecturer|ldce|non-teaching|sco|trainee\s*engineer|executive\s*recruitment)\b/i.test(title) && !/\b(admission|cadet\s*entry)\b/i.test(title)) {
+        return false;
+      }
+      return /\b(admission|admissions|entrance|cmat|jeecup|deled|d\.el\.ed|ncet|b\.?ed\s*admission|pgee|m\.?tech.*admission|gate\s+examination|teacher\s+eligibility\s+test|uptet|date\s*sheet|datesheet|time\s*table|timetable|board\s*exam|cadet\s*entry)\b/i.test(combined);
+    }
+
     function buildRecordFromPortalLink(cleanTitle, fullUrl, portal, viaLabel = "", contextText = "", officialUrlOverride = "", publishedAtIso = "") {
       const todayStr = new Date().toLocaleDateString("en-IN");
       const rawIncomingTitle = normalizeRecruitmentTitle(cleanTitle) || cleanTitle;
       const milestoneType = detectLifecycleMilestoneType(`${rawIncomingTitle} ${contextText}`);
       const formattedTitle = normalizeBaseRecruitmentTitle(rawIncomingTitle) || rawIncomingTitle;
-      const isCsIt = /\b(computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|it\s*officer|it\s*\/|systems|programmer|data\s*scientist|software|artificial\s*intelligence|gate\s*cs)\b/i.test(formattedTitle);
+      const isCsIt = /\b(computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|it\s*officer|it\s*\/|systems|programmer|data\s*scien|software|artificial\s*intelligence|\bai\b|\bda\b|gate\s*(?:cs|da))\b/i.test(formattedTitle);
       const isEngg = isCsIt || /(b\.?tech|engineer|gate|scientist|technical)/i.test(formattedTitle);
-      const isAdmission = /(admission|entrance|cmat|gate|net\b|b\.?ed|m\.?tech|pg|date\s*sheet|datesheet|time\s*table|timetable|board\s*exam|intermediate|12th|10th|matric|cbse|icse|bseb|up\s*board)/i.test(formattedTitle);
+      const isAdmission = isStrictAdmissionTitle(formattedTitle, contextText);
       const videoSearchUrl = getVerifiedVideoFallbackUrl(formattedTitle);
       const mappedOrg = resolveAuthenticOrgUrls(formattedTitle);
       const extractedOfficialUrl = isDirectOfficialApplyUrl(officialUrlOverride)
@@ -3899,17 +3928,17 @@
       if (streamVal === "ENGG_CS") {
         return rec.stream === "ENGG_CS" || rec.stream === "ENGG" || /\b(b\.?tech|b\.?e\.?|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|gate\s*cs)\b/i.test(hay);
       }
+      if (streamVal === "ENGG_DA") {
+        return rec.stream === "ENGG_DA" || rec.stream === "ENGG" || /\b(data\s*scien|artificial\s*intelligence|\bai\b|machine\s*learning|\bml\b|\bda\b|gate\s*(?:da|cs)|b\.?tech.*cs|m\.?tech.*ai|pgee|iisc|iit)\b/i.test(hay);
+      }
       if (streamVal === "NONTECH_PG") {
-        return rec.stream === "NONTECH_PG" || /\b(post\s*graduate|master\s*of\s*(?:arts|science|commerce)|m\.?a\.|m\.?com|mba)\b/i.test(qual);
+        return rec.stream === "NONTECH_PG" || /\b(post\s*graduate|master\s*of\s*(?:arts|science|commerce)|m\.?a\.|m\.?com|mba|ugc.*(?:tet|net))\b/i.test(qual);
       }
       if (streamVal === "NONTECH_UG") {
-        return rec.stream === "NONTECH_UG" || (
-          /\b(any\s*bachelor|bachelor|graduate|llb|law\s*graduate|mba)\b/i.test(qual) &&
-          !/\b(10\+2|12th|intermediate|10th|matric|m\.?tech|mca|b\.?ed|tgt|pgt)\b/i.test(qual)
+        return rec.stream === "NONTECH_UG" || (rec.stream === "TEACHING" && !isTechRecord(rec)) || (
+          /\b(any\s*bachelor|bachelor|graduate|llb|law\s*graduate|mba|b\.?ed|tet|uptet|ctet|stet|d\.?el\.?ed)\b/i.test(qual) &&
+          !/\b(10\+2|12th|intermediate|10th|matric|m\.?tech|mca)\b/i.test(qual)
         );
-      }
-      if (streamVal === "TEACHING") {
-        return rec.stream === "TEACHING" || /\b(teaching|teacher|tgt|pgt|prt|tet|uptet|ctet|stet|b\.?ed|ncet|itep|lecturer|tre)\b/i.test(hay);
       }
       if (streamVal === "INTER_12TH") {
         return rec.stream === "INTER_12TH" || /\b(10\+2|12th|intermediate|inter\s*level|higher\s*secondary|chsl)\b/i.test(qual);
@@ -4088,9 +4117,9 @@
           { val: "TECH_PG", label: "TECH POST GRADUATION" },
           { val: "TECH_UG", label: "TECH GRADUATION" },
           { val: "ENGG_CS", label: "ENGINEERING CS" },
+          { val: "ENGG_DA", label: "ENGINEERING DA (AI / DS)" },
           { val: "NONTECH_PG", label: "NON-TECH POST GRADUATE" },
           { val: "NONTECH_UG", label: "NON-TECH GRADUATION" },
-          { val: "TEACHING", label: "TEACHING" },
           { val: "INTER_12TH", label: "INTERMEDIATE" },
           { val: "MATRIC_10TH", label: "MATRIC" }
         ];
@@ -5009,7 +5038,6 @@
             <div class="flex items-start justify-between gap-1.5 mb-2 min-h-[22px]">
               <div class="flex flex-wrap items-center gap-1 min-w-0">
                 ${rec.pinned ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight bg-indigo-600 text-white shadow-2xs">Pinned</span>` : ""}
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight bg-sky-50/75 dark:bg-sky-950/45 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">${escapeHtml(rec.stream)}</span>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-medium uppercase tracking-tight bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200/65 dark:border-slate-700/60">${escapeHtml(rec.selection)}</span>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight border ${expTag.cls}">${escapeHtml(expTag.label)}</span>
               </div>

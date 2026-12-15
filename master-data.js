@@ -30,7 +30,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
-                "eligibility": "B.E./B.Tech CS/IT / MCA / Graduate / MBA",
+                "eligibility": "B.E./B.Tech CS/IT / MCA / MBA (Exp. for Mgr)",
                 "start": "27/11/2026",
                 "deadline": "20/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -222,7 +222,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "NON-TECH",
-                "eligibility": "Departmental Graduate / Skill",
+                "eligibility": "Departmental Graduate / Steno Service Experience",
                 "start": "-",
                 "deadline": "22/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -439,7 +439,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
-                "eligibility": "B.E./B.Tech CS/IT / MCA",
+                "eligibility": "B.E./B.Tech CS/IT / MCA + Post-Qual. Experience",
                 "start": "01/12/2026",
                 "deadline": "15/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -535,7 +535,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
-                "eligibility": "B.Tech CS/IT & Graduate",
+                "eligibility": "B.Tech CS/IT & Graduate (Exp. for Officer)",
                 "start": "01/12/2026",
                 "deadline": "18/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -559,7 +559,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
-                "eligibility": "B.Tech / B.E. CS/IT Eligible",
+                "eligibility": "B.Tech / B.E. CS/IT (Exp. for Officer-I)",
                 "start": "10/12/2026",
                 "deadline": "20/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -568,7 +568,7 @@ var MASTER_RECORDS = [
                 "fees": "₹150 / ₹0",
                 "vacancy": "155",
                 "selection": "WRITTEN + WALK-IN",
-                "experience": "Experienced",
+                "experience": "Both",
                 "status": "Pending",
                 "portal": "SARKARI ROJGAR",
                 "videoUrl": "https://www.youtube.com/results?search_query=BEL+Trainee+Engineer+Recruitment+2026+155",
@@ -607,7 +607,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
-                "eligibility": "B.Tech IT / CS / MBA",
+                "eligibility": "B.Tech IT / CS / MBA (Exp. for Mgr IT)",
                 "start": "10/12/2026",
                 "deadline": "31/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -703,7 +703,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "NON-TECH",
-                "eligibility": "Computer / Graduate / 12th",
+                "eligibility": "Computer / Graduate / 12th (Post-wise Exp.)",
                 "start": "12/11/2026",
                 "deadline": "17/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -864,7 +864,8 @@ var MASTER_RECORDS = [
                 "title": "SBI SCO Data Scientist Recruitment 2026",
                 "month": "DEC26",
                 "category": "JOB",
-                "stream": "ENGG",
+                "stream": "ENGG_DA",
+                "eligibility": "B.Tech CS/IT / MCA / M.Sc Data Science + Experience",
                 "start": "20/11/2026",
                 "deadline": "10/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -880,7 +881,7 @@ var MASTER_RECORDS = [
                 "applyUrl": "https://ibpsonline.ibps.in/sbiscooct26/",
                 "remarks": "Closes 10/12/2026 at 11:59 PM | Exam: Dec 2026 / Jan 2027",
                 "linkVerified": true,
-                "experience": "Fresher"
+                "experience": "Experienced"
           },
           {
                 "id": "nov26-12",
@@ -934,6 +935,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
+                "eligibility": "B.Tech / Graduate (Exp. for Grade B)",
                 "start": "21/11/2026",
                 "deadline": "11/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -957,6 +959,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "NON-TECH",
+                "eligibility": "B.E./B.Tech CS/IT / MCA / MBA (Exp. for Mgr)",
                 "start": "27/11/2026",
                 "deadline": "11/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -1003,6 +1006,7 @@ var MASTER_RECORDS = [
                 "month": "DEC26",
                 "category": "JOB",
                 "stream": "ENGG",
+                "eligibility": "Graduate / B.Tech CS/IT (Exp. for Mgr)",
                 "start": "21/11/2026",
                 "deadline": "14/12/2026",
                 "deadlineTime": "11:59 PM",
@@ -1652,6 +1656,7 @@ var MASTER_RECORDS = [
                 "month": "JUL26",
                 "category": "JOB",
                 "stream": "ENGG",
+                "eligibility": "B.E./B.Tech CS/IT / MCA (No Exp. Required)",
                 "start": "01/07/2026",
                 "deadline": "26/07/2026",
                 "deadlineTime": "11:59 PM",
@@ -1668,7 +1673,7 @@ var MASTER_RECORDS = [
                 "remarks": "Specialist Officer IT Scale-I (B.Tech CS/IT) - Prelims Result Declared",
                 "resultFlag": true,
                 "linkVerified": true,
-                "experience": "Both"
+                "experience": "Fresher"
           },
           {
                 "id": "may26-01",
@@ -1932,6 +1937,7 @@ var MASTER_RECORDS = [
                 "month": "MAR26",
                 "category": "JOB",
                 "stream": "ENGG",
+                "eligibility": "B.E./B.Tech CS/IT / M.Tech (Exp. Post-wise)",
                 "start": "13/02/2026",
                 "deadline": "12/03/2026",
                 "deadlineTime": "05:00 PM",
@@ -1978,6 +1984,7 @@ var MASTER_RECORDS = [
                 "month": "MAR26",
                 "category": "JOB",
                 "stream": "NON-TECH",
+                "eligibility": "Any Bachelor's Degree (No Exp. Required)",
                 "start": "06/03/2026",
                 "deadline": "19/03/2026",
                 "deadlineTime": "11:59 PM",
@@ -1993,7 +2000,7 @@ var MASTER_RECORDS = [
                 "applyUrl": "https://ibpsreg.ibps.in/idbijamfeb26/",
                 "remarks": "IDBI Bank JAM Grade 'O' Recruitment",
                 "linkVerified": true,
-                "experience": "Both"
+                "experience": "Fresher"
           },
           {
                 "id": "mar26-11",
@@ -2001,6 +2008,7 @@ var MASTER_RECORDS = [
                 "month": "MAR26",
                 "category": "JOB",
                 "stream": "NON-TECH",
+                "eligibility": "Any Bachelor's Degree (No Exp. Required)",
                 "start": "18/02/2026",
                 "deadline": "20/03/2026",
                 "deadlineTime": "11:59 PM",
@@ -2016,7 +2024,7 @@ var MASTER_RECORDS = [
                 "applyUrl": "https://ibpsreg.ibps.in/idbijamfeb26/",
                 "remarks": "JAM Grade O Batch",
                 "linkVerified": true,
-                "experience": "Both"
+                "experience": "Fresher"
           },
           {
                 "id": "mar26-12",
@@ -2185,6 +2193,7 @@ var MASTER_RECORDS = [
                 "month": "MAR26",
                 "category": "JOB",
                 "stream": "ENGG",
+                "eligibility": "B.E./B.Tech CS/IT / MCA (Exp. Post-wise)",
                 "start": "01/03/2026",
                 "deadline": "26/03/2026",
                 "deadlineTime": "06:00 PM",
@@ -2200,7 +2209,7 @@ var MASTER_RECORDS = [
                 "applyUrl": "https://www.cdac.in/index.aspx?id=current_jobs",
                 "remarks": "Centre for Development of Advanced Computing (B.Tech CS/IT)",
                 "linkVerified": true,
-                "experience": "Fresher"
+                "experience": "Both"
           },
           {
                 "id": "mar26-21",
@@ -2254,6 +2263,7 @@ var MASTER_RECORDS = [
                 "month": "FEB26",
                 "category": "JOB",
                 "stream": "ENGG",
+                "eligibility": "B.E./B.Tech CS/IT / MCA (Exp. Post-wise)",
                 "start": "05/02/2026",
                 "deadline": "26/02/2026",
                 "deadlineTime": "06:00 PM",
@@ -2269,7 +2279,7 @@ var MASTER_RECORDS = [
                 "applyUrl": "https://careers.cdac.in/",
                 "remarks": "Project Engineer & Project Technician (B.Tech CS/IT)",
                 "linkVerified": true,
-                "experience": "Fresher"
+                "experience": "Both"
           },
           {
                 "id": "jan26-01",

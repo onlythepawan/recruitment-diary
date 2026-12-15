@@ -3791,20 +3791,19 @@
     let silentSyncTimerId = null;
     const PAUSED_PORTALS_STORAGE_KEY = "rd_pro_paused_portals_v1";
 
+    let inMemoryPausedPortals = [];
+    let inMemoryDailyPortalSuccess = {};
+    let inMemorySlotHistory = {};
+    let inMemoryAutoBackupVault = null;
+    let inMemoryDeltaSyncTs = 0;
+
     function loadPausedPortals() {
-      try {
-        const raw = localStorage.getItem(PAUSED_PORTALS_STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        pausedPortalUrls = new Set(Array.isArray(arr) ? arr : []);
-      } catch {
-        pausedPortalUrls = new Set();
-      }
+      pausedPortalUrls = new Set(Array.isArray(inMemoryPausedPortals) ? inMemoryPausedPortals : []);
     }
 
     function persistPausedPortals() {
-      try {
-        localStorage.setItem(PAUSED_PORTALS_STORAGE_KEY, JSON.stringify(Array.from(pausedPortalUrls)));
-      } catch {}
+      inMemoryPausedPortals = Array.from(pausedPortalUrls);
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function isPortalSyncPaused(portalUrl) {
@@ -3882,6 +3881,7 @@
       try {
         function createPngAppIcon(size) {
           const canvas = document.createElement("canvas");
+          if (!canvas || typeof canvas.getContext !== "function") return "";
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext("2d");
@@ -4036,27 +4036,15 @@
     }
 
     function getDailyPortalSuccessMap() {
-      try {
-        const raw = localStorage.getItem(DAILY_PORTAL_SUCCESS_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        const todayKey = getTodayIsoKey();
-        return parsed[todayKey] || {};
-      } catch {
-        return {};
-      }
+      const todayKey = getTodayIsoKey();
+      return inMemoryDailyPortalSuccess[todayKey] || {};
     }
 
     function markPortalSucceededToday(portalUrl) {
       if (!portalUrl) return;
-      try {
-        const todayKey = getTodayIsoKey();
-        const raw = localStorage.getItem(DAILY_PORTAL_SUCCESS_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        const cleaned = {};
-        cleaned[todayKey] = parsed[todayKey] || {};
-        cleaned[todayKey][portalUrl] = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-        localStorage.setItem(DAILY_PORTAL_SUCCESS_KEY, JSON.stringify(cleaned));
-      } catch {}
+      const todayKey = getTodayIsoKey();
+      if (!inMemoryDailyPortalSuccess[todayKey]) inMemoryDailyPortalSuccess[todayKey] = {};
+      inMemoryDailyPortalSuccess[todayKey][portalUrl] = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
     }
 
     function formatCountdownSeconds(totalSec) {
@@ -4072,27 +4060,15 @@
     }
 
     function getSlotHistoryForToday() {
-      try {
-        const raw = localStorage.getItem(SLOT_HISTORY_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        const todayKey = getTodayIsoKey();
-        return parsed[todayKey] || {};
-      } catch {
-        return {};
-      }
+      const todayKey = getTodayIsoKey();
+      return inMemorySlotHistory[todayKey] || {};
     }
 
     function markSlotCompletedForToday(slotId) {
       if (!slotId) return;
-      try {
-        const todayKey = getTodayIsoKey();
-        const raw = localStorage.getItem(SLOT_HISTORY_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        const cleaned = {};
-        cleaned[todayKey] = parsed[todayKey] || {};
-        cleaned[todayKey][slotId] = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-        localStorage.setItem(SLOT_HISTORY_KEY, JSON.stringify(cleaned));
-      } catch {}
+      const todayKey = getTodayIsoKey();
+      if (!inMemorySlotHistory[todayKey]) inMemorySlotHistory[todayKey] = {};
+      inMemorySlotHistory[todayKey][slotId] = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
     }
 
     function renderLiveCalendarClockAndSlots() {
@@ -4211,35 +4187,12 @@
     }
 
     function loadTrashState() {
-      try {
-        const rawTrash = localStorage.getItem(TRASH_RECORDS_STORAGE_KEY);
-        const parsedTrash = rawTrash ? JSON.parse(rawTrash) : [];
-        trashedRecords = Array.isArray(parsedTrash) ? parsedTrash : [];
-      } catch {
-        trashedRecords = [];
-      }
-      try {
-        const rawNewsTrash = localStorage.getItem(TRASH_NEWS_STORAGE_KEY);
-        const parsedNewsTrash = rawNewsTrash ? JSON.parse(rawNewsTrash) : [];
-        trashedNews = Array.isArray(parsedNewsTrash) ? parsedNewsTrash : [];
-      } catch {
-        trashedNews = [];
-      }
-      try {
-        const rawPerm = localStorage.getItem(PERM_DELETED_KEYS_STORAGE_KEY);
-        const parsedPerm = rawPerm ? JSON.parse(rawPerm) : [];
-        permanentlyDeletedKeys = Array.isArray(parsedPerm) ? parsedPerm : [];
-      } catch {
-        permanentlyDeletedKeys = [];
-      }
+      if (!Array.isArray(trashedRecords)) trashedRecords = [];
+      if (!Array.isArray(trashedNews)) trashedNews = [];
+      if (!Array.isArray(permanentlyDeletedKeys)) permanentlyDeletedKeys = [];
     }
 
     function persistTrashState() {
-      try {
-        localStorage.setItem(TRASH_RECORDS_STORAGE_KEY, JSON.stringify(trashedRecords));
-        localStorage.setItem(TRASH_NEWS_STORAGE_KEY, JSON.stringify(trashedNews));
-        localStorage.setItem(PERM_DELETED_KEYS_STORAGE_KEY, JSON.stringify(permanentlyDeletedKeys.slice(-500)));
-      } catch {}
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
@@ -5998,27 +5951,9 @@
 
     // ==================== SMART NOTIFICATION & EXISTING-APPLICATION MATCHING ====================
     function loadNotificationsState() {
-      try {
-        const raw = localStorage.getItem(NOTIFICATIONS_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        appNotifications = Array.isArray(parsed) ? parsed : [];
-      } catch {
-        appNotifications = [];
-      }
-      try {
-        const rawArch = localStorage.getItem(ARCHIVED_NOTIFS_STORAGE_KEY);
-        const parsedArch = rawArch ? JSON.parse(rawArch) : [];
-        archivedNotifications = Array.isArray(parsedArch) ? parsedArch : [];
-      } catch {
-        archivedNotifications = [];
-      }
-      try {
-        const rawDismissed = localStorage.getItem(DISMISSED_NOTIFS_STORAGE_KEY);
-        const parsedDismissed = rawDismissed ? JSON.parse(rawDismissed) : [];
-        dismissedNotificationIds = Array.isArray(parsedDismissed) ? parsedDismissed : [];
-      } catch {
-        dismissedNotificationIds = [];
-      }
+      if (!Array.isArray(appNotifications)) appNotifications = [];
+      if (!Array.isArray(archivedNotifications)) archivedNotifications = [];
+      if (!Array.isArray(dismissedNotificationIds)) dismissedNotificationIds = [];
     }
 
     function trimNotificationStorage() {
@@ -6036,11 +5971,6 @@
 
     function persistNotificationsState() {
       trimNotificationStorage();
-      try {
-        localStorage.setItem(NOTIFICATIONS_STORAGE_KEY, JSON.stringify(appNotifications));
-        localStorage.setItem(ARCHIVED_NOTIFS_STORAGE_KEY, JSON.stringify(archivedNotifications));
-        localStorage.setItem(DISMISSED_NOTIFS_STORAGE_KEY, JSON.stringify(dismissedNotificationIds.slice(-250)));
-      } catch {}
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
@@ -6583,27 +6513,12 @@
     }
 
     function loadAutoBackupSettings() {
-      try {
-        const raw = localStorage.getItem(AUTO_BACKUP_SETTINGS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          autoBackupEnabled = parsed.enabled !== false;
-          autoBackupLastSavedAt = parsed.lastSavedAt || "";
-        }
-      } catch {
-        autoBackupEnabled = true;
-      }
       renderAutoBackupUi();
     }
 
     function persistAutoBackupSettings() {
-      try {
-        localStorage.setItem(AUTO_BACKUP_SETTINGS_KEY, JSON.stringify({
-          enabled: autoBackupEnabled,
-          lastSavedAt: autoBackupLastSavedAt
-        }));
-      } catch {}
       renderAutoBackupUi();
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function renderAutoBackupUi() {
@@ -6660,12 +6575,11 @@
     function runAutoBackupNow(isManualTrigger = false) {
       if (!autoBackupEnabled && !isManualTrigger) return;
       try {
-        const envelope = buildFullStateBackupEnvelope(isManualTrigger ? "manual-auto-vault" : "auto-change");
-        localStorage.setItem(AUTO_BACKUP_VAULT_KEY, JSON.stringify(envelope));
+        inMemoryAutoBackupVault = buildFullStateBackupEnvelope(isManualTrigger ? "manual-auto-vault" : "auto-change");
         autoBackupLastSavedAt = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         persistAutoBackupSettings();
         if (isManualTrigger) {
-          showToast(`⚡ Auto-Backup Vault updated (${records.length} cards, ${trashedRecords.length} trash).`);
+          showToast(`⚡ Cloud Auto-Backup updated (${records.length} cards, ${trashedRecords.length} trash).`);
         }
       } catch (e) {
         console.warn("Auto-backup vault save warning:", e);
@@ -6674,14 +6588,9 @@
 
     function restoreFromAutoBackupVault() {
       try {
-        const raw = localStorage.getItem(AUTO_BACKUP_VAULT_KEY);
-        if (!raw) {
-          showToast("No Auto-Backup snapshot found yet.");
-          return;
-        }
-        const parsed = JSON.parse(raw);
+        const parsed = inMemoryAutoBackupVault;
         if (!parsed || !Array.isArray(parsed.records)) {
-          showToast("Auto-Backup snapshot is empty or invalid.");
+          showToast("No Cloud Auto-Backup snapshot found yet in this session.");
           return;
         }
 
@@ -6721,38 +6630,22 @@
     }
 
     function loadTimeVersionHistory() {
-      try {
-        const raw = localStorage.getItem(TIME_VERSIONS_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (parsed && Array.isArray(parsed.versions) && parsed.versions.length > 0) {
-          timeVersionHistory = parsed.versions.slice(-MAX_TIME_VERSIONS);
-          currentTimeVersionIndex = typeof parsed.currentIndex === "number"
-            ? Math.max(0, Math.min(timeVersionHistory.length - 1, parsed.currentIndex))
-            : timeVersionHistory.length - 1;
-          renderTimeVersionsList();
-          return;
-        }
-      } catch {}
-      timeVersionHistory = [captureFullAppSnapshot("Initial Baseline")];
-      currentTimeVersionIndex = 0;
-      persistTimeVersionHistory();
+      if (!Array.isArray(timeVersionHistory) || timeVersionHistory.length === 0) {
+        timeVersionHistory = [captureFullAppSnapshot("Initial Baseline")];
+        currentTimeVersionIndex = 0;
+      } else {
+        currentTimeVersionIndex = Math.max(0, Math.min(timeVersionHistory.length - 1, currentTimeVersionIndex));
+      }
       renderTimeVersionsList();
     }
 
     function persistTimeVersionHistory() {
-      try {
-        if (timeVersionHistory.length > MAX_TIME_VERSIONS) {
-          const trimCount = timeVersionHistory.length - MAX_TIME_VERSIONS;
-          timeVersionHistory = timeVersionHistory.slice(trimCount);
-          currentTimeVersionIndex = Math.max(0, currentTimeVersionIndex - trimCount);
-        }
-        localStorage.setItem(TIME_VERSIONS_STORAGE_KEY, JSON.stringify({
-          versions: timeVersionHistory,
-          currentIndex: currentTimeVersionIndex
-        }));
-      } catch (e) {
-        console.warn("Time version storage trim:", e);
+      if (timeVersionHistory.length > MAX_TIME_VERSIONS) {
+        const trimCount = timeVersionHistory.length - MAX_TIME_VERSIONS;
+        timeVersionHistory = timeVersionHistory.slice(trimCount);
+        currentTimeVersionIndex = Math.max(0, currentTimeVersionIndex - trimCount);
       }
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function recordTimeVersionSnapshot(label = "Change Update") {
@@ -7200,9 +7093,17 @@
       }
     }
 
-    function getScopedRecordsStorageKey() {
-      const uid = currentCloudUser?.id || "";
-      return uid ? `rd_pro_records_user_${uid}` : "rd_pro_records_v12_exam_result_dates";
+    function purgeLegacyAppLocalStorageData() {
+      try {
+        const keysToDelete = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || "";
+          if (k.startsWith("rd_pro_") && k !== "rd_pro_supabase_auth_v1") {
+            keysToDelete.push(k);
+          }
+        }
+        keysToDelete.forEach(k => localStorage.removeItem(k));
+      } catch {}
     }
 
     function autoExpireClosedPendingRecords() {
@@ -7226,78 +7127,11 @@
     }
 
     function loadInitialData() {
-      const STORAGE_KEY = "rd_pro_records_v12_exam_result_dates";
-      const MASTER_SYNC_REV_KEY = "rd_pro_master_rev_v1";
-      const CURRENT_MASTER_REV = "2026-12-15-v9";
-      const storedEmail = getStoredSessionUserEmail();
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        const savedRev = localStorage.getItem(MASTER_SYNC_REV_KEY) || "";
-        const shouldRefreshDatesFromMaster = savedRev !== CURRENT_MASTER_REV;
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const masterMap = new Map(MASTER_RECORDS.map(item => [item.id, item]));
-            const merged = MASTER_RECORDS.filter(m => !isRecordTrashedOrDeleted(m)).map(m => {
-              const existing = parsed.find(p => p && p.id === m.id);
-              if (!existing) return { ...m };
-              if (existing.userEdited && !shouldRefreshDatesFromMaster) {
-                return {
-                  ...m,
-                  ...existing,
-                  detailsUrl: existing.detailsUrl && existing.detailsUrl.trim() ? existing.detailsUrl : m.detailsUrl,
-                  applyUrl: existing.applyUrl && existing.applyUrl.trim() ? existing.applyUrl : m.applyUrl,
-                  videoUrl: existing.videoUrl && existing.videoUrl.trim() ? existing.videoUrl : m.videoUrl
-                };
-              }
-              const isNonOwnerUneditedPersonalSeed = !existing.userEdited && storedEmail !== OWNER_ACCOUNT_EMAIL && Boolean(OWNER_SEED_STATUSES[m.id]);
-              const resolvedStatus = isNonOwnerUneditedPersonalSeed
-                ? m.status
-                : ((!existing.userEdited && existing.status === "Skipped" && m.status === "Pending" && !isDeadlineExpiredExact(m))
-                    ? "Pending"
-                    : (existing.status || m.status));
-              return {
-                ...m,
-                status: resolvedStatus,
-                pinned: Boolean(existing.pinned),
-                userEdited: Boolean(existing.userEdited)
-              };
-            });
-            parsed.forEach(p => {
-              if (p && p.id && p.title && !masterMap.has(p.id) && !isRecordTrashedOrDeleted(p) && isComputerScienceEligibleRecord(p)) {
-                if (/(sarkarihub\.net\/news\/|education-news-today|bbose|kanya-utthan)/i.test(`${p.detailsUrl || ""} ${p.title || ""}`)) {
-                  return;
-                }
-                const safeLinks = getSafeCardLinks(p);
-                merged.push({
-                  ...p,
-                  detailsUrl: safeLinks.detailsUrl,
-                  applyUrl: safeLinks.applyUrl,
-                  videoUrl: safeLinks.videoUrl
-                });
-              }
-            });
-            const validCsOnlyMerged = merged.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r));
-            if (validCsOnlyMerged.length > 0) {
-              records = validCsOnlyMerged;
-              sanitizeLegacyMilestoneRecords(records);
-              consolidateDuplicateRecordsByPriority();
-              autoExpireClosedPendingRecords();
-              persistData();
-              try { localStorage.setItem(MASTER_SYNC_REV_KEY, CURRENT_MASTER_REV); } catch {}
-              return;
-            }
-          }
-        }
-      } catch (e) {
-        console.warn("Storage fallback:", e);
-      }
       records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => ({ ...r }));
       sanitizeLegacyMilestoneRecords(records);
       consolidateDuplicateRecordsByPriority();
       autoExpireClosedPendingRecords();
-      persistData();
-      try { localStorage.setItem(MASTER_SYNC_REV_KEY, CURRENT_MASTER_REV); } catch {}
+      renderStorageCapacityIndicator();
     }
 
     function renderStorageCapacityIndicator() {
@@ -7310,25 +7144,17 @@
       const MAX_BYTES = 500 * 1024 * 1024;
       let totalBytes = 0;
       try {
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i) || "";
-          if (!k.startsWith("rd_pro_")) continue;
-          const v = localStorage.getItem(k) || "";
-          totalBytes += new Blob([k, v]).size;
-        }
-      } catch {
-        try {
-          const fallbackPayload = JSON.stringify({
-            records,
-            trashedRecords,
-            appNotifications,
-            archivedNotifications,
-            timeVersionHistory,
-            customPortalSources
-          });
-          totalBytes = new Blob([fallbackPayload]).size;
-        } catch {}
-      }
+        const cloudPayload = JSON.stringify({
+          records,
+          trashedRecords,
+          trashedNews,
+          appNotifications,
+          archivedNotifications,
+          timeVersionHistory,
+          customPortalSources
+        });
+        totalBytes = new Blob([cloudPayload]).size;
+      } catch {}
 
       const usedMb = totalBytes / (1024 * 1024);
       const remMb = Math.max(0, (MAX_BYTES - totalBytes) / (1024 * 1024));
@@ -7336,8 +7162,8 @@
 
       if (usedEl) {
         usedEl.textContent = usedMb < 0.1
-          ? `${(totalBytes / 1024).toFixed(1)} KB used`
-          : `${usedMb.toFixed(2)} MB used`;
+          ? `${(totalBytes / 1024).toFixed(1)} KB synced`
+          : `${usedMb.toFixed(2)} MB synced`;
       }
       if (remEl) {
         remEl.textContent = `${remMb.toFixed(2)} MB left`;
@@ -7351,30 +7177,16 @@
     }
 
     function persistData() {
-      try {
-        localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
-      } catch (e) {
-        console.warn("Unable to save to localStorage:", e);
-      }
       renderStorageCapacityIndicator();
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function loadPortalSources() {
-      try {
-        const saved = localStorage.getItem("rd_pro_custom_portals_v1");
-        const parsed = saved ? JSON.parse(saved) : [];
-        customPortalSources = Array.isArray(parsed) ? parsed : [];
-      } catch {
-        customPortalSources = [];
-      }
+      if (!Array.isArray(customPortalSources)) customPortalSources = [];
       renderCustomPortalList();
     }
 
     function persistPortalSources() {
-      try {
-        localStorage.setItem("rd_pro_custom_portals_v1", JSON.stringify(customPortalSources));
-      } catch {}
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
@@ -7975,11 +7787,9 @@
 
     function checkAndTriggerDeltaSync(force = false) {
       if (isFetchingLivePortals || document.hidden) return;
-      let lastTs = 0;
-      try { lastTs = Number(localStorage.getItem(DELTA_SYNC_TS_KEY) || "0"); } catch {}
       const nowMs = Date.now();
-      if (!force && lastTs && (nowMs - lastTs) < DELTA_SYNC_INTERVAL_MS) return;
-      try { localStorage.setItem(DELTA_SYNC_TS_KEY, String(nowMs)); } catch {}
+      if (!force && inMemoryDeltaSyncTs && (nowMs - inMemoryDeltaSyncTs) < DELTA_SYNC_INTERVAL_MS) return;
+      inMemoryDeltaSyncTs = nowMs;
       fetchAllPortalsDirectlyInBrowser(false, "15m Delta", null, true);
     }
 
@@ -9410,9 +9220,6 @@
         }
         if (s.theme === "dark" || s.theme === "light") {
           document.documentElement.classList.toggle("dark", s.theme === "dark");
-          try {
-            localStorage.setItem("rd_pro_theme_v6", s.theme);
-          } catch {}
         }
 
         currentTimeVersionIndex = targetIndex;
@@ -9550,9 +9357,6 @@
             }
             if (parsed.theme === "dark" || parsed.theme === "light") {
               document.documentElement.classList.toggle("dark", parsed.theme === "dark");
-              try {
-                localStorage.setItem("rd_pro_theme_v6", parsed.theme);
-              } catch {}
             }
             if (Array.isArray(parsed.timeVersionHistory) && parsed.timeVersionHistory.length > 0) {
               timeVersionHistory = parsed.timeVersionHistory.slice(-MAX_TIME_VERSIONS);
@@ -9621,10 +9425,8 @@
     }
 
     function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle("dark");
-      try {
-        localStorage.setItem("rd_pro_theme_v6", isDark ? "dark" : "light");
-      } catch (e) {}
+      document.documentElement.classList.toggle("dark");
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function setupIconOnlyHoverTooltips() {
@@ -9704,18 +9506,11 @@
     }
 
     function init() {
+      purgeLegacyAppLocalStorageData();
       setupDesktopPwaSupport();
       setupKeyboardShortcuts();
       setupIconOnlyHoverTooltips();
-
-      try {
-        const savedTheme = localStorage.getItem("rd_pro_theme_v6");
-        if (savedTheme === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-      } catch (e) {}
+      document.documentElement.classList.remove("dark");
 
       loadTrashState();
       loadInitialData();
@@ -10076,21 +9871,18 @@
       appNotifications = [];
       archivedNotifications = [];
       dismissedNotificationIds = [];
-      try {
-        localStorage.removeItem("rd_pro_records_v12_exam_result_dates");
-        localStorage.removeItem(TRASH_RECORDS_STORAGE_KEY);
-        localStorage.removeItem(TRASH_NEWS_STORAGE_KEY);
-        localStorage.removeItem(PERM_DELETED_KEYS_STORAGE_KEY);
-      } catch {}
+      customPortalSources = [];
+      pausedPortalUrls = new Set();
+      inMemoryAutoBackupVault = null;
+      purgeLegacyAppLocalStorageData();
       records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => ({ ...r }));
       sanitizeLegacyMilestoneRecords(records);
       consolidateDuplicateRecordsByPriority();
       autoExpireClosedPendingRecords();
-      try {
-        localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
-      } catch {}
+      renderCustomPortalList();
       renderTrashBinList();
       renderMonthPills();
+      renderStorageCapacityIndicator();
       renderApp();
     }
 
@@ -10103,10 +9895,17 @@
       showToast("Signed out. Switched to neutral guest view (0 submissions).");
     }
 
+    let guestSyncHintShown = false;
     function scheduleCloudPush() {
-      if (!currentCloudUser) return;
+      if (!currentCloudUser) {
+        if (!guestSyncHintShown) {
+          guestSyncHintShown = true;
+          showToast("Tip: Sign in via Smart Command Hub -> Cloud Account to sync changes across all devices.");
+        }
+        return;
+      }
       if (cloudSyncDebounceId) clearTimeout(cloudSyncDebounceId);
-      cloudSyncDebounceId = setTimeout(() => { pushAllToSupabaseCloud(); }, 1000);
+      cloudSyncDebounceId = setTimeout(() => { pushAllToSupabaseCloud(); }, 450);
     }
 
     async function loadGlobalRemovedItems(reRender = false) {
@@ -10233,23 +10032,34 @@
           app_notifications: appNotifications,
           archived_notifications: archivedNotifications,
           dismissed_notification_ids: dismissedNotificationIds.slice(-250),
-          custom_portal_sources: { customPortals: customPortalSources, trashedNews },
+          custom_portal_sources: {
+            customPortals: customPortalSources,
+            trashedNews,
+            theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+            pausedPortals: Array.from(pausedPortalUrls),
+            autoBackupEnabled,
+            autoBackupLastSavedAt
+          },
           client_updated_at: Date.now(),
           updated_at: new Date().toISOString()
         }, { onConflict: "user_id" });
         if (stateErr) throw stateErr;
         setCloudSyncBadge("Synced", false, false);
         const lbl = document.getElementById("cloud-last-sync-label");
-        if (lbl) lbl.textContent = `Last synced: ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} (${records.length} personal cards saved)`;
+        if (lbl) lbl.textContent = `Last synced: ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} (${records.length} personal cards saved in Supabase)`;
       } catch (err) {
         console.warn("Cloud push deferred:", err);
         setCloudSyncBadge("Sync Error", false, true);
       }
     }
 
+    let isPullingOrPushingCloud = false;
+    let lastCloudFocusRefreshAt = 0;
+
     async function pullOrPushCloudState(showToastMsg = false) {
       const client = await ensureSupabaseClient();
-      if (!client || !currentCloudUser) return;
+      if (!client || !currentCloudUser || isPullingOrPushingCloud) return;
+      isPullingOrPushingCloud = true;
       try {
         setCloudSyncBadge("Syncing...", true);
         const uid = currentCloudUser.id;
@@ -10295,10 +10105,19 @@
           if (Array.isArray(cloudState.archived_notifications)) {
             archivedNotifications = cloudState.archived_notifications;
           }
+          if (Array.isArray(cloudState.dismissed_notification_ids)) {
+            dismissedNotificationIds = cloudState.dismissed_notification_ids;
+          }
           if (cloudState.custom_portal_sources) {
             const cps = cloudState.custom_portal_sources;
             if (Array.isArray(cps.customPortals)) customPortalSources = cps.customPortals;
             if (Array.isArray(cps.trashedNews)) trashedNews = cps.trashedNews;
+            if (Array.isArray(cps.pausedPortals)) pausedPortalUrls = new Set(cps.pausedPortals);
+            if (typeof cps.autoBackupEnabled === "boolean") autoBackupEnabled = cps.autoBackupEnabled;
+            if (cps.autoBackupLastSavedAt) autoBackupLastSavedAt = cps.autoBackupLastSavedAt;
+            if (cps.theme === "dark" || cps.theme === "light") {
+              document.documentElement.classList.toggle("dark", cps.theme === "dark");
+            }
           }
         }
 
@@ -10326,21 +10145,20 @@
           records = baseList.filter(r => !isRecordTrashedOrDeleted(r));
           sanitizeLegacyMilestoneRecords(records);
           autoExpireClosedPendingRecords();
-          try {
-            localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
-            localStorage.setItem(TRASH_RECORDS_STORAGE_KEY, JSON.stringify(trashedRecords));
-            localStorage.setItem(TRASH_NEWS_STORAGE_KEY, JSON.stringify(trashedNews));
-            localStorage.setItem(PERM_DELETED_KEYS_STORAGE_KEY, JSON.stringify(permanentlyDeletedKeys.slice(-500)));
-          } catch {}
+          renderAutoBackupUi();
+          renderCustomPortalList();
           renderTrashBinList();
           renderMonthPills();
+          renderStorageCapacityIndicator();
           renderApp();
         }
         await pushAllToSupabaseCloud();
-        if (showToastMsg) showToast("Cloud sync complete!");
+        if (showToastMsg) showToast("Cloud sync complete across devices!");
       } catch (err) {
         console.warn("Cloud pull deferred:", err);
         setCloudSyncBadge("Sync Error", false, true);
+      } finally {
+        isPullingOrPushingCloud = false;
       }
     }
 
@@ -10355,7 +10173,6 @@
       try {
         const { data } = await client.auth.getSession();
         const nextUser = data?.session?.user || null;
-        const prevUserId = currentCloudUser?.id || "";
         currentCloudUser = nextUser;
         updateCloudAuthUi();
         if (currentCloudUser) {
@@ -10367,7 +10184,23 @@
           currentCloudUser = incomingUser;
           if (switchedUser) resetWorkspaceToNeutralForUserSwitch();
           updateCloudAuthUi();
-          if (currentCloudUser) await pullOrPushCloudState(false);
+          if (currentCloudUser && switchedUser) await pullOrPushCloudState(false);
+        });
+
+        const refreshOnDeviceResume = () => {
+          if (!document.hidden && currentCloudUser && Date.now() - lastCloudFocusRefreshAt > 15000) {
+            lastCloudFocusRefreshAt = Date.now();
+            pullOrPushCloudState(false);
+          }
+        };
+        document.addEventListener("visibilitychange", refreshOnDeviceResume);
+        window.addEventListener("focus", refreshOnDeviceResume);
+        window.addEventListener("pagehide", () => {
+          if (cloudSyncDebounceId && currentCloudUser) {
+            clearTimeout(cloudSyncDebounceId);
+            cloudSyncDebounceId = null;
+            pushAllToSupabaseCloud();
+          }
         });
       } catch (err) {
         console.warn("Supabase init skipped:", err);

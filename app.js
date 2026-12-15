@@ -3501,12 +3501,11 @@
     function renderStorageCapacityIndicator() {
       const usedEl = document.getElementById("hub-storage-used-text");
       const remEl = document.getElementById("hub-storage-remaining-text");
-      const breakdownEl = document.getElementById("hub-storage-breakdown-text");
       const segCards = document.getElementById("hub-seg-cards");
       const segNotifs = document.getElementById("hub-seg-notifs");
       const segTrash = document.getElementById("hub-seg-trash");
       const segLogs = document.getElementById("hub-seg-logs");
-      if (!usedEl && !remEl && !breakdownEl) return;
+      if (!usedEl && !remEl) return;
 
       const MAX_BYTES = 500 * 1024 * 1024;
       const calcBytes = (obj) => {
@@ -3540,9 +3539,6 @@
         segNotifs.style.width = `${((notifsBytes / totalBytes) * displayTotalPct).toFixed(2)}%`;
         segTrash.style.width = `${((trashBytes / totalBytes) * displayTotalPct).toFixed(2)}%`;
         segLogs.style.width = `${((logsBytes / totalBytes) * displayTotalPct).toFixed(2)}%`;
-      }
-      if (breakdownEl) {
-        breakdownEl.textContent = `${records.length}C (${(cardsBytes / 1024).toFixed(0)}K) • ${appNotifications.length}N (${(notifsBytes / 1024).toFixed(0)}K) • ${trashedRecords.length}T • ${activityLog.length}L`;
       }
     }
 

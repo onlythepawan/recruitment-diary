@@ -9,20 +9,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Recruitment Diary</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -140,184 +131,6 @@
             <span id="logo-active-filter-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900"></span>
           </div>
         </button>
-
-        <!-- ALL-IN-ONE NESTED POPOVER HUB -->
-        <div id="logo-portal-popup" onclick="event.stopPropagation()" class="hidden absolute left-0 top-11 z-50 w-max min-w-[240px] max-w-[92vw] rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 shadow-[0_22px_50px_-10px_rgba(15,23,42,0.28)] p-2.5 space-y-1.5">
-          <div class="flex items-center justify-between gap-3 px-1 pb-1.5 border-b border-indigo-100 dark:border-slate-800 whitespace-nowrap">
-            <div class="flex items-center gap-1.5">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
-              <span class="text-[11px] font-bold tracking-wide text-slate-800 dark:text-slate-100">Smart Command Hub</span>
-            </div>
-            <button type="button" onclick="closeLogoPortalPopup()" data-tip="Close" aria-label="Close" class="px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">✕</button>
-          </div>
-
-          <!-- ADD NEW RECRUITMENT -->
-          <button type="button" onclick="closeLogoPortalPopup(); openAddModal();" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-[11px] font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-[0_4px_14px_-2px_rgba(99,102,241,0.4)] transition whitespace-nowrap">
-            <span>＋</span>
-            <span>Add New Recruitment</span>
-          </button>
-
-          <!-- SECTION 1: PORTAL SOURCES -->
-          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-            <button type="button" onclick="toggleHubSection('hub-sec-portals')" class="w-full px-2.5 py-2 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition whitespace-nowrap">
-              <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span class="text-indigo-500 dark:text-indigo-400">🌐</span> Portal Sources
-              </span>
-              <span id="chev-hub-sec-portals" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
-            </button>
-            <div id="hub-sec-portals" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
-              <div id="logo-popup-portals-list" class="max-h-40 overflow-y-auto space-y-1"></div>
-              <button type="button" onclick="togglePopupAddForm()" class="w-full py-1.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 text-[10.5px] font-semibold text-indigo-700 dark:text-indigo-300 flex items-center justify-center gap-1 transition whitespace-nowrap">
-                <span>＋</span> Add Custom Website
-              </button>
-              <div id="logo-popup-add-form" class="hidden pt-1 space-y-1.5">
-                <input id="custom-portal-name" type="text" placeholder="Website Name (e.g. ISRO Careers)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-                <input id="custom-portal-url" type="url" placeholder="https://www.isro.gov.in/Careers.html" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-                <button type="button" onclick="addCustomPortalSource()" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-[10.5px] font-bold tracking-wide shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)] transition">Save Website</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- SECTION 2: BACKUP & RESTORE -->
-          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-            <button type="button" onclick="toggleHubSection('hub-sec-backup')" class="w-full px-2.5 py-2 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition whitespace-nowrap">
-              <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span class="text-emerald-500 dark:text-emerald-400">💾</span> Backup & Storage
-              </span>
-              <span id="chev-hub-sec-backup" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
-            </button>
-            <div id="hub-sec-backup" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
-              <!-- 500 MB STORAGE CAPACITY & REMAINING SPACE INDICATOR -->
-              <div class="p-2 rounded-xl bg-indigo-50/75 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/60 space-y-1.5">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[10px] font-bold tracking-wide text-indigo-800 dark:text-indigo-300 flex items-center gap-1">
-                    <span>🗄️</span> Storage (500 MB)
-                  </span>
-                  <span id="hub-storage-used-text" class="text-[9.5px] font-semibold tabular-nums text-indigo-700 dark:text-indigo-200">0.00 MB used</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-slate-200/90 dark:bg-slate-800 overflow-hidden">
-                  <div id="hub-storage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-indigo-500 transition-all duration-300" style="width: 1%;"></div>
-                </div>
-                <div class="flex items-center justify-between gap-1.5 text-[9.5px] font-medium">
-                  <span id="hub-storage-remaining-text" class="text-emerald-700 dark:text-emerald-300 font-semibold tabular-nums">500.00 MB left</span>
-                  <span id="hub-storage-breakdown-text" class="text-slate-500 dark:text-slate-400 truncate">0C • 0T • 0N</span>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-800 dark:text-slate-200 transition text-center whitespace-nowrap">
-                  Export JSON
-                </button>
-                <label class="py-1.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10.5px] font-semibold transition text-center cursor-pointer shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)] whitespace-nowrap">
-                  Restore JSON
-                  <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
-                </label>
-              </div>
-
-              <!-- AUTOMATIC BACKUP CONTROL STRIP -->
-              <div class="p-2 rounded-xl bg-emerald-50/75 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
-                <div class="flex items-center justify-between gap-1.5">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-bold tracking-wide text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
-                      <span>⚡</span> Auto-Backup
-                    </div>
-                    <div id="hub-autobackup-status-text" class="text-[9px] font-medium text-slate-600 dark:text-slate-400 truncate">
-                      Active • Ready
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    id="hub-autobackup-toggle-btn"
-                    onclick="toggleAutoBackupSetting()"
-                    class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[9.5px] font-bold tracking-wide shadow-2xs transition shrink-0"
-                  >
-                    ON
-                  </button>
-                </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onclick="runAutoBackupNow(true)"
-                    class="py-1 px-2 rounded-lg bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-emerald-200/80 dark:border-slate-700 text-[9.5px] font-semibold text-emerald-700 dark:text-emerald-300 transition text-center whitespace-nowrap"
-                  >
-                    Save Auto Now
-                  </button>
-                  <button
-                    type="button"
-                    onclick="restoreFromAutoBackupVault()"
-                    class="py-1 px-2 rounded-lg bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-indigo-200/80 dark:border-slate-700 text-[9.5px] font-semibold text-indigo-700 dark:text-indigo-300 transition text-center whitespace-nowrap"
-                  >
-                    Load Auto Vault
-                  </button>
-                </div>
-              </div>
-
-              <!-- TIME-VERSION CONTROL PANEL -->
-              <div class="pt-1.5 border-t border-indigo-100/80 dark:border-slate-800 space-y-1.5">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[10px] font-bold tracking-wide text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                    <span>🕒</span> Change Versions
-                  </span>
-                  <span id="hub-version-pointer-label" class="px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-[9px] font-semibold text-indigo-700 dark:text-indigo-300 tabular-nums">v0/0</span>
-                </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" id="hub-version-prev-btn" onclick="stepTimeVersion(-1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center whitespace-nowrap">
-                    ◀ Prev
-                  </button>
-                  <button type="button" id="hub-version-next-btn" onclick="stepTimeVersion(1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center whitespace-nowrap">
-                    Next ▶
-                  </button>
-                </div>
-                <div id="hub-time-versions-list" class="max-h-36 overflow-y-auto space-y-1"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- SECTION 3: TRASH BIN (RECOVER / PERMANENT DELETE) -->
-          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-            <button type="button" onclick="toggleHubSection('hub-sec-trash')" class="w-full px-2.5 py-2 flex items-center justify-between gap-3 text-left hover:bg-rose-50/70 dark:hover:bg-slate-800 transition whitespace-nowrap">
-              <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span class="text-rose-500 dark:text-rose-400">🗑️</span>
-                <span>Trash Bin</span>
-                <span id="hub-trash-count-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-bold tabular-nums">0</span>
-              </span>
-              <span id="chev-hub-sec-trash" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
-            </button>
-            <div id="hub-sec-trash" class="hidden px-2.5 pb-2.5 pt-1.5 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
-              <div id="hub-trash-list" class="max-h-44 overflow-y-auto space-y-1.5"></div>
-              <button type="button" id="hub-empty-trash-btn" onclick="emptyTrashPermanently()" class="hidden w-full py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 text-[10px] font-semibold text-rose-700 dark:text-rose-300 transition text-center whitespace-nowrap">
-                Empty Trash Forever
-              </button>
-            </div>
-          </div>
-
-          <!-- SECTION 4: CLOUD ACCOUNT & SYNC (ALL BUTTONS INSIDE HUB) -->
-          <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-            <button type="button" onclick="toggleHubSection('hub-sec-cloud')" class="w-full px-2.5 py-2 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition whitespace-nowrap">
-              <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span class="text-sky-500 dark:text-sky-400">☁️</span>
-                <span>Cloud Account & Sync</span>
-                <span id="hub-cloud-status-pill" class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 text-[8.5px] font-bold">Guest</span>
-              </span>
-              <span id="chev-hub-sec-cloud" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
-            </button>
-            <div id="hub-sec-cloud" class="hidden px-2.5 pb-2.5 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
-              <div id="hub-cloud-signed-in-summary" class="hidden space-y-1.5">
-                <div class="text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-300 truncate" id="hub-cloud-email-text">Connected</div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" onclick="syncCloudFullNow(true)" class="py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold transition">↻ Sync Now</button>
-                  <button type="button" onclick="signOutCloudAccount()" class="py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[10px] font-semibold transition">Sign Out</button>
-                </div>
-              </div>
-              <div id="hub-cloud-signed-out-actions" class="space-y-1.5">
-                <button type="button" onclick="closeLogoPortalPopup(); openCloudAuthModal();" class="w-full py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white text-[10.5px] font-semibold shadow-2xs transition">
-                  Sign In / Sign Up (Email & Google)
-                </button>
-                <p class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-snug">Stays logged in automatically across visits until you Sign Out.</p>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <div class="relative flex-1 min-w-0">
           <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -638,7 +451,7 @@
           <span class="w-7 h-7 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-sm">☁️</span>
           <div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Cloud Account & Sync</h3>
-            <p class="text-[10.5px] text-slate-500 dark:text-slate-400">Supabase Postgres (500 MB) • Instant Local First</p>
+            <p class="text-[10.5px] text-slate-500 dark:text-slate-400">Personal Supabase Sync • Zero Cross-Account Leakage</p>
           </div>
         </div>
         <button type="button" onclick="closeCloudAuthModal()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-slate-600 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold">✕</button>
@@ -651,7 +464,7 @@
             <span id="cloud-sync-state-badge" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-semibold">Synced</span>
           </div>
           <div id="cloud-user-identity" class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">user@email.com</div>
-          <div id="cloud-last-sync-label" class="text-[10.5px] text-slate-500 dark:text-slate-400">All statuses, submitted records, news & trash synced.</div>
+          <div id="cloud-last-sync-label" class="text-[10.5px] text-slate-500 dark:text-slate-400">Personal applications, submitted statuses, news & trash synced.</div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="syncCloudFullNow(true)" class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition">
@@ -664,30 +477,226 @@
       </div>
 
       <div id="cloud-auth-signed-out-view" class="space-y-3">
-        <button type="button" onclick="signInWithGoogleCloud()" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.5l3.7 2.9c2.2-2 3.7-5 3.7-8.6z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
+        <button type="button" id="cloud-google-btn" onclick="signInWithGoogleCloud()" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.5l3.7 2.9c2.2-2 3.7-5 3.7-8.6z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
           <span>Continue with Google</span>
+          <span id="cloud-google-status-pill" class="hidden px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 text-[9px] font-bold">Checking</span>
         </button>
 
         <div class="flex items-center gap-2 text-[10px] font-semibold uppercase text-slate-400">
           <span class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></span>
-          <span>or Email & Password</span>
+          <span>Email & Password</span>
           <span class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></span>
         </div>
 
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+          <button type="button" id="auth-tab-signin" onclick="setCloudAuthMode('signin')" class="py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-2xs transition">Sign In</button>
+          <button type="button" id="auth-tab-signup" onclick="setCloudAuthMode('signup')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 transition">Sign Up</button>
+          <button type="button" id="auth-tab-reset" onclick="setCloudAuthMode('reset')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 transition">Reset</button>
+        </div>
+
         <form onsubmit="handleCloudEmailAuth(event)" class="space-y-2.5">
-          <input id="cloud-auth-email" type="email" required placeholder="Email address" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-          <input id="cloud-auth-password" type="password" required minlength="6" placeholder="Password (min 6 characters)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-          <div id="cloud-auth-feedback" class="hidden text-[11px] font-medium px-2.5 py-1.5 rounded-lg"></div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="submit" onclick="window._cloudAuthMode='signin'" class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition">
-              Sign In
-            </button>
-            <button type="submit" onclick="window._cloudAuthMode='signup'" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition">
-              Create Account
-            </button>
+          <input id="cloud-auth-email" type="email" autocomplete="email" required placeholder="Email address" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+          <div id="cloud-auth-password-wrap">
+            <input id="cloud-auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Password (min 6 characters)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
           </div>
+          <div id="cloud-auth-feedback" class="hidden text-[11px] font-medium px-2.5 py-2 rounded-lg leading-snug"></div>
+          <button type="button" id="cloud-auth-resend-btn" onclick="resendCloudConfirmation()" class="hidden w-full py-1.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 text-[11px] font-semibold transition">
+            ↻ Resend Verification Email
+          </button>
+          <button type="submit" id="cloud-auth-submit-btn" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition">
+            Sign In to Sync Account
+          </button>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SMART COMMAND HUB (FULL-PAGE DRAWER OVERLAY) ==================== -->
+  <div id="logo-portal-popup" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs" onclick="closeLogoPortalPopup()"></div>
+    <div onclick="event.stopPropagation()" class="relative mr-auto w-full max-w-md h-full bg-white/[0.97] dark:bg-slate-900/[0.97] glass-surface border-r border-indigo-100 dark:border-slate-800 p-4 sm:p-5 flex flex-col shadow-2xl space-y-3 overflow-hidden">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100/80 dark:border-slate-800 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <img src="./icon.svg" alt="Recruitment Diary Logo" class="w-7 h-7 rounded-xl shadow-2xs shrink-0" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)] shrink-0"></span>
+              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-800 dark:text-white leading-none truncate">SMART COMMAND HUB</h3>
+            </div>
+            <p class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 truncate">Storage, Account Sync, Sources, Trash & App Install</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeLogoPortalPopup()" data-tip="Close" aria-label="Close Command Hub" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/60 text-slate-600 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">✕</button>
+      </div>
+
+      <!-- ALWAYS-VISIBLE STORAGE GRAPH & AUTO-BACKUP DIRECTLY UNDER HUB HEADER -->
+      <div class="p-2.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 space-y-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10.5px] font-bold tracking-wide text-indigo-800 dark:text-indigo-200 flex items-center gap-1.5">
+            <span>🗄️</span> Storage Quota (500 MB)
+          </span>
+          <span id="hub-storage-used-text" class="text-[10px] font-bold tabular-nums text-indigo-700 dark:text-indigo-200">0.00 MB used</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200/90 dark:bg-slate-800 overflow-hidden shadow-inner">
+          <div id="hub-storage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-500 transition-all duration-300" style="width: 1%;"></div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[10px] font-medium">
+          <span id="hub-storage-remaining-text" class="text-emerald-700 dark:text-emerald-300 font-semibold tabular-nums">500.00 MB left</span>
+          <span id="hub-storage-breakdown-text" class="text-slate-600 dark:text-slate-300 truncate">0C • 0T • 0N</span>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto space-y-2 pr-0.5">
+        <!-- PRIMARY QUICK ACTIONS: ADD ENTRY & PWA APP INSTALL WITH LOGO -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" onclick="closeLogoPortalPopup(); openAddModal();" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-[0_4px_14px_-2px_rgba(99,102,241,0.4)] transition">
+            <span>＋</span>
+            <span>Add Recruitment</span>
+          </button>
+          <button type="button" id="hub-install-app-btn" onclick="triggerPwaAppInstall()" class="py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-emerald-200 dark:border-emerald-700/70 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-2 shadow-2xs transition">
+            <img src="./icon.svg" alt="" class="w-5 h-5 rounded-md shrink-0" />
+            <span class="truncate">Install Mobile App</span>
+          </button>
+        </div>
+
+        <!-- SECTION 1: CLOUD ACCOUNT & SYNC (OPENED FIRST FOR FAST ACCESS) -->
+        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+          <button type="button" onclick="toggleHubSection('hub-sec-cloud')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <span class="text-sky-500 dark:text-sky-400">☁️</span>
+              <span>Cloud Account & Personal Sync</span>
+              <span id="hub-cloud-status-pill" class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 text-[9px] font-bold">Sign In</span>
+            </span>
+            <span id="chev-hub-sec-cloud" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+          </button>
+          <div id="hub-sec-cloud" class="px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-cloud-signed-in-summary" class="hidden space-y-2">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 truncate" id="hub-cloud-email-text">Connected</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="syncCloudFullNow(true)" class="py-1.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition">↻ Sync Now</button>
+                <button type="button" onclick="signOutCloudAccount()" class="py-1.5 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-semibold transition">Sign Out</button>
+              </div>
+            </div>
+            <div id="hub-cloud-signed-out-actions" class="space-y-1.5">
+              <button type="button" onclick="closeLogoPortalPopup(); openCloudAuthModal();" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white text-xs font-semibold shadow-2xs transition">
+                Sign In / Sign Up (Personal Sync)
+              </button>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Your Pending, Submitted, Skipped & Trash stay private to your account across devices until you Sign Out.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: TRASH BIN (PERSONAL vs GLOBAL DELETE) -->
+        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+          <button type="button" onclick="toggleHubSection('hub-sec-trash')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-rose-50/70 dark:hover:bg-slate-800 transition">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <span class="text-rose-500 dark:text-rose-400">🗑️</span>
+              <span>Trash Bin (Personal & Global)</span>
+              <span id="hub-trash-count-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9.5px] font-bold tabular-nums">0</span>
+            </span>
+            <span id="chev-hub-sec-trash" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+          </button>
+          <div id="hub-sec-trash" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-trash-list" class="max-h-60 overflow-y-auto space-y-2"></div>
+            <button type="button" id="hub-empty-trash-btn" onclick="emptyTrashPermanently()" class="hidden w-full py-1.5 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 text-[10.5px] font-semibold text-rose-700 dark:text-rose-300 transition text-center">
+              Empty My Trash Forever
+            </button>
+            <div id="hub-global-hidden-wrap" class="hidden pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">Globally Hidden on Live Site</div>
+              <div id="hub-global-hidden-list" class="max-h-36 overflow-y-auto space-y-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: PORTAL SOURCES -->
+        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+          <button type="button" onclick="toggleHubSection('hub-sec-portals')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <span class="text-indigo-500 dark:text-indigo-400">🌐</span> Portal Sources
+            </span>
+            <span id="chev-hub-sec-portals" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+          </button>
+          <div id="hub-sec-portals" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="logo-popup-portals-list" class="max-h-48 overflow-y-auto space-y-1"></div>
+            <button type="button" onclick="togglePopupAddForm()" class="w-full py-1.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 flex items-center justify-center gap-1 transition">
+              <span>＋</span> Add Custom Website
+            </button>
+            <div id="logo-popup-add-form" class="hidden pt-1 space-y-1.5">
+              <input id="custom-portal-name" type="text" placeholder="Website Name (e.g. ISRO Careers)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              <input id="custom-portal-url" type="url" placeholder="https://www.isro.gov.in/Careers.html" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              <button type="button" onclick="addCustomPortalSource()" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-[11px] font-bold tracking-wide shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)] transition">Save Website</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: BACKUP, RESTORE & VERSIONS -->
+        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+          <button type="button" onclick="toggleHubSection('hub-sec-backup')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <span class="text-emerald-500 dark:text-emerald-400">💾</span> Backup, Restore & Versions
+            </span>
+            <span id="chev-hub-sec-backup" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+          </button>
+          <div id="hub-sec-backup" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-800 dark:text-slate-200 transition text-center">
+                Export JSON
+              </button>
+              <label class="py-1.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition text-center cursor-pointer shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)]">
+                Restore JSON
+                <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="p-2 rounded-xl bg-emerald-50/75 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="min-w-0">
+                  <div class="text-[10.5px] font-bold tracking-wide text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
+                    <span>⚡</span> Auto-Backup
+                  </div>
+                  <div id="hub-autobackup-status-text" class="text-[9.5px] font-medium text-slate-600 dark:text-slate-400 truncate">
+                    Active • Ready
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="hub-autobackup-toggle-btn"
+                  onclick="toggleAutoBackupSetting()"
+                  class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[9.5px] font-bold tracking-wide shadow-2xs transition shrink-0"
+                >
+                  ON
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="runAutoBackupNow(true)" class="py-1 px-2 rounded-lg bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-emerald-200/80 dark:border-slate-700 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 transition text-center">
+                  Save Auto Now
+                </button>
+                <button type="button" onclick="restoreFromAutoBackupVault()" class="py-1 px-2 rounded-lg bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-indigo-200/80 dark:border-slate-700 text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 transition text-center">
+                  Load Auto Vault
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-1.5 border-t border-indigo-100/80 dark:border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[10.5px] font-bold tracking-wide text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
+                  <span>🕒</span> Change Versions
+                </span>
+                <span id="hub-version-pointer-label" class="px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-[9.5px] font-semibold text-indigo-700 dark:text-indigo-300 tabular-nums">v0/0</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" id="hub-version-prev-btn" onclick="stepTimeVersion(-1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center">
+                  ◀ Prev
+                </button>
+                <button type="button" id="hub-version-next-btn" onclick="stepTimeVersion(1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center">
+                  Next ▶
+                </button>
+              </div>
+              <div id="hub-time-versions-list" class="max-h-36 overflow-y-auto space-y-1"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -998,11 +1007,19 @@
           const milestone = detectLifecycleMilestoneType(clean);
           if (milestone === "RESULT") result.resultDate = anyDate[1];
           else if (milestone === "ADMIT_CARD" || milestone === "EXAM_DATE" || milestone === "ANSWER_KEY") result.exam = anyDate[1];
-          else result.deadline = anyDate[1];
+          // Never guess an unlabeled date (like Starting Date / Updated On) as an application Deadline
         }
       }
 
       return result;
+    }
+
+    function isHistoricalYearMismatchDeadline(title = "", deadlineStr = "") {
+      const mYear = String(title || "").match(/\b(202[0-7])\b/g);
+      const dd = parseIndianDate(deadlineStr);
+      if (!mYear || !dd) return false;
+      const maxTitleYear = Math.max(...mYear.map(Number));
+      return maxTitleYear <= 2025 && dd.getFullYear() >= 2026 && dd.getMonth() >= 2;
     }
 
     function sanitizeLegacyMilestoneRecords(recordList) {
@@ -1981,7 +1998,7 @@
                 "fees": "₹0 / ₹0",
                 "vacancy": "8",
                 "selection": "VIA CBT",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=IFFCO+Trainee+Recruitment+2026+Notification+Apply+Online",
                 "detailsUrl": "https://sarkarinetwork.com/iffco-agt-recruitment-2026/",
@@ -2004,7 +2021,7 @@
                 "fees": "₹850 / ₹175",
                 "vacancy": "837",
                 "selection": "VIA INTERVIEW",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "ADDA247",
                 "videoUrl": "https://www.youtube.com/results?search_query=Bank+of+Baroda+WMS+Recruitment+2026+Form+Fill+Up",
                 "detailsUrl": "https://www.bankersadda.com/bank-of-baroda-recruitment-2026/",
@@ -2027,7 +2044,7 @@
                 "fees": "₹750 / ₹0",
                 "vacancy": "20",
                 "selection": "VIA CBT",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=SBI+SCO+Data+Scientist+Recruitment+2026+Form+Fill+Up",
                 "detailsUrl": "https://sarkarinetwork.com/sbi-specialist-officer-recruitment-2026/",
@@ -2050,7 +2067,7 @@
                 "fees": "₹1000 / ₹600",
                 "vacancy": "215",
                 "selection": "VIA CBT",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=Delhi+University+DU+Assistant+Recruitment+2026+Form+Fill+Up",
                 "detailsUrl": "https://sarkarinetwork.com/delhi-university-du-assistant-recruitment-2026/",
@@ -2096,7 +2113,7 @@
                 "fees": "₹1100 / ₹175",
                 "vacancy": "68",
                 "selection": "VIA CBT",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=SIDBI+Grade+A+B+Recruitment+2026+Form+Fill+Up",
                 "detailsUrl": "https://sarkarinetwork.com/sidbi-assistant-manager-manager-recruitment-2026/",
@@ -2119,7 +2136,7 @@
                 "fees": "₹600 / ₹100",
                 "vacancy": "120",
                 "selection": "VIA CBT",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=Exim+Bank+MT+Recruitment+2026+Form+Fill+Up",
                 "detailsUrl": "https://sarkarinetwork.com/exim-bank-mt-recruitment-2026/",
@@ -2142,7 +2159,7 @@
                 "fees": "₹0 / ₹0",
                 "vacancy": "242",
                 "selection": "VIA INTERVIEW",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=ECIL+Graduate+Apprentice+Recruitment+2026+Form+Fill+Up",
                 "detailsUrl": "https://sarkarinetwork.com/hyderabad-ecil-apprentice-recruitment-2026/",
@@ -2165,7 +2182,7 @@
                 "fees": "₹1500 / ₹0",
                 "vacancy": "83",
                 "selection": "VIA GATE & CBT",
-                "status": "Pending",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=NSIC+Assistant+Manager+Recruitment+2026+Form+Fill+Up",
                 "detailsUrl": "https://sarkarinetwork.com/nsic-recruitment-2026/",
@@ -2441,7 +2458,7 @@
                 "fees": "₹500 / ₹250",
                 "vacancy": "3548",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=RRB+NTPC+Graduate+Level+2026+Exam+Date+Application+Status",
                 "detailsUrl": "https://sarkarinetwork.com/railway-rrb-ntpc-graduate-level-recruitment-2026/",
@@ -2487,7 +2504,7 @@
                 "fees": "₹1350 / ₹500",
                 "vacancy": "327",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=CWC+Admit+Card+2026+Download+Exam+Date",
                 "detailsUrl": "https://sarkarinetwork.com/cwc-recruitment-2026/",
@@ -2511,7 +2528,7 @@
                 "fees": "₹2000 / ₹1000",
                 "vacancy": "-",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=GATE+2027+Branch+Wise+Exam+Dates+CS+Schedule",
                 "detailsUrl": "https://sarkarinetwork.com/gate-2027/",
@@ -2557,7 +2574,7 @@
                 "fees": "₹800 / ₹0",
                 "vacancy": "376",
                 "selection": "VIA GATE",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "OFFICIAL PORTAL",
                 "videoUrl": "https://www.youtube.com/results?search_query=NIC+Scientist+B+Scientific+Technical+Assistant+2026+Result",
                 "detailsUrl": "https://www.calicut.nielit.in/",
@@ -2790,7 +2807,7 @@
                 "fees": "₹100 / ₹0",
                 "vacancy": "675",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=DSSSB+TGT+Computer+Science+Exam+2026+Admit+Card",
                 "detailsUrl": "https://sarkarinetwork.com/dsssb-tgt-teacher-vacancy-2024/",
@@ -2814,7 +2831,7 @@
                 "fees": "₹850 / ₹175",
                 "vacancy": "376",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=IBPS+SO+IT+Officer+2026+Result+Cut+Off",
                 "detailsUrl": "https://sarkarinetwork.com/ibps-so-2026/",
@@ -2907,7 +2924,7 @@
                 "fees": "₹1650 / ₹850",
                 "vacancy": "-",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "OFFICIAL PORTAL",
                 "videoUrl": "https://www.youtube.com/results?search_query=UP+BEd+Entrance+Exam+2026+Result+Counselling",
                 "detailsUrl": "https://www.bujhansi.ac.in/",
@@ -2977,7 +2994,7 @@
                 "fees": "₹400 / ₹250",
                 "vacancy": "22195",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=RRB+Group+D+2026+Result+Cut+Off",
                 "detailsUrl": "https://sarkarinetwork.com/railway-rrb-group-d-recruitment-2026/",
@@ -3393,7 +3410,7 @@
                 "fees": "₹100 / ₹100",
                 "vacancy": "26426",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=BSSC+Inter+Level+Exam+Date+2026+Latest+Update",
                 "detailsUrl": "https://sarkarinetwork.com/bihar-bssc-inter-level-recruitment-2025/",
@@ -3439,7 +3456,7 @@
                 "fees": "₹1800 / ₹900",
                 "vacancy": "-",
                 "selection": "VIA CBT",
-                "status": "Qualified",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=GATE+2026+Scorecard+COAP+CCMT+Counselling",
                 "detailsUrl": "https://sarkarinetwork.com/guwahati-iit-gate-2026/",
@@ -3463,7 +3480,7 @@
                 "fees": "₹100 / ₹0",
                 "vacancy": "764",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI RESULT CM",
                 "videoUrl": "https://www.youtube.com/results?search_query=DRDO+CEPTAM+11+STA+B+2026+Result",
                 "detailsUrl": "https://sarkariresult.com.cm/drdo-ceptam-11-2026/",
@@ -3487,7 +3504,7 @@
                 "fees": "₹1180 / ₹0",
                 "vacancy": "232",
                 "selection": "VIA CBT",
-                "status": "Submitted",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=BEL+Probationary+Engineer+2026+Result",
                 "detailsUrl": "https://sarkarinetwork.com/bel-probationary-engineer-recruitment-2026/",
@@ -3511,7 +3528,7 @@
                 "fees": "₹850 / ₹175",
                 "vacancy": "896",
                 "selection": "VIA CBT",
-                "status": "Not Qualified",
+                "status": "Skipped",
                 "portal": "SARKARI NETWORK",
                 "videoUrl": "https://www.youtube.com/results?search_query=IBPS+SO+IT+Officer+Final+Result+2026",
                 "detailsUrl": "https://sarkarinetwork.com/ibps-so-2026/",
@@ -3964,20 +3981,8 @@
           ]
         };
 
-        const manifestDataUri = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
-        const manifestLink = document.createElement("link");
-        manifestLink.rel = "manifest";
-        manifestLink.href = manifestDataUri;
-        document.head.appendChild(manifestLink);
-
         if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
-          const swCode = [
-            "self.addEventListener('install', function(e) { self.skipWaiting(); });",
-            "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });",
-            "self.addEventListener('fetch', function(e) { e.respondWith(fetch(e.request).catch(function() { return new Response('', { status: 503 }); })); });"
-          ].join("\n");
-          const swUrl = "data:application/javascript;charset=utf-8," + encodeURIComponent(swCode);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
         }
       } catch (e) {
         console.warn("PWA init safe fallback:", e);
@@ -3986,6 +3991,8 @@
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
+        const btn = document.getElementById("hub-install-app-btn");
+        if (btn) btn.classList.add("ring-2", "ring-emerald-400/70");
       });
     }
 
@@ -4253,6 +4260,11 @@
       const candidateTokens = new Set(getDeletedRecordTokens(item));
       if (candidateTokens.size === 0) return false;
 
+      if (typeof globalRemovedKeySet !== "undefined" && globalRemovedKeySet.size > 0) {
+        for (const tok of candidateTokens) {
+          if (globalRemovedKeySet.has(tok)) return true;
+        }
+      }
       for (const tr of trashedRecords) {
         const trTokens = getDeletedRecordTokens(tr);
         if (trTokens.some(tok => candidateTokens.has(tok))) return true;
@@ -4263,11 +4275,19 @@
       return false;
     }
 
+    function isCurrentUserOwnerAccount() {
+      const em = String(currentCloudUser?.email || "").trim().toLowerCase();
+      return em === "pawanofficial2020@gmail.com";
+    }
+
     function renderTrashBinList() {
       const listEl = document.getElementById("hub-trash-list");
       const badgeEl = document.getElementById("hub-trash-count-badge");
       const emptyBtn = document.getElementById("hub-empty-trash-btn");
+      const globalWrap = document.getElementById("hub-global-hidden-wrap");
+      const globalListEl = document.getElementById("hub-global-hidden-list");
       const totalTrashCount = trashedRecords.length + trashedNews.length;
+      const isOwner = isCurrentUserOwnerAccount();
       if (badgeEl) {
         badgeEl.textContent = totalTrashCount;
         badgeEl.classList.toggle("hidden", totalTrashCount === 0);
@@ -4278,49 +4298,68 @@
       if (!listEl) return;
 
       if (totalTrashCount === 0) {
-        listEl.innerHTML = `<div class="py-2.5 px-2 text-center text-[10px] font-semibold text-slate-400">Trash Bin is empty.</div>`;
-        return;
+        listEl.innerHTML = `<div class="py-2.5 px-2 text-center text-[10.5px] font-semibold text-slate-400">Personal Trash Bin is empty.</div>`;
+      } else {
+        const cardsHtml = trashedRecords.map(item => `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
+              ${escapeHtml(normalizeRecruitmentTitle(item.title))}
+            </div>
+            <div class="text-[9.5px] font-semibold uppercase text-slate-400 truncate">CARD • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <button type="button" onclick="restoreRecordFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9.5px] font-bold uppercase transition">
+                Restore
+              </button>
+              <button type="button" onclick="permanentlyDeleteFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold uppercase transition">
+                Delete (My Account)
+              </button>
+              ${isOwner ? `
+                <button type="button" onclick="permanentlyDeleteGloballyFromTrash('record','${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold uppercase shadow-2xs transition">
+                  Delete Global (Live)
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        const newsHtml = trashedNews.map(item => `
+          <div class="p-2.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/60 space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
+              📰 ${escapeHtml(item.title)}
+            </div>
+            <div class="text-[9.5px] font-semibold uppercase text-purple-600 dark:text-purple-300 truncate">NEWS • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <button type="button" onclick="restoreNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9.5px] font-bold uppercase transition">
+                Restore
+              </button>
+              <button type="button" onclick="permanentlyDeleteNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold uppercase transition">
+                Delete (My Account)
+              </button>
+              ${isOwner ? `
+                <button type="button" onclick="permanentlyDeleteGloballyFromTrash('news','${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold uppercase shadow-2xs transition">
+                  Delete Global (Live)
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        listEl.innerHTML = cardsHtml + newsHtml;
       }
 
-      const cardsHtml = trashedRecords.map(item => `
-        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
-          <div class="text-[10.5px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
-            ${escapeHtml(normalizeRecruitmentTitle(item.title))}
-          </div>
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="text-[9px] font-semibold uppercase text-slate-400 truncate">CARD • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</span>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="restoreRecordFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9px] font-bold uppercase transition">
-                RESTORE
-              </button>
-              <button type="button" onclick="permanentlyDeleteFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9px] font-bold uppercase transition">
-                DELETE
-              </button>
+      if (globalWrap && globalListEl) {
+        if (isOwner && Array.isArray(globalRemovedEntries) && globalRemovedEntries.length > 0) {
+          globalWrap.classList.remove("hidden");
+          globalListEl.innerHTML = globalRemovedEntries.map(g => `
+            <div class="p-2 rounded-lg bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/50 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(g.title || g.record_id || g.item_key)}</span>
+              <button type="button" onclick="restoreGlobalRemovedItem('${escapeHtml(g.item_key)}')" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[9px] font-bold uppercase shrink-0">Unhide Live</button>
             </div>
-          </div>
-        </div>
-      `).join("");
-
-      const newsHtml = trashedNews.map(item => `
-        <div class="p-2 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/60 space-y-1.5">
-          <div class="text-[10.5px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
-            📰 ${escapeHtml(item.title)}
-          </div>
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="text-[9px] font-semibold uppercase text-purple-600 dark:text-purple-300 truncate">NEWS • ${escapeHtml(item.portal || "PORTAL")} • ${escapeHtml(item.trashedAt || "")}</span>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="restoreNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[9px] font-bold uppercase transition">
-                RESTORE
-              </button>
-              <button type="button" onclick="permanentlyDeleteNewsFromTrash('${escapeHtml(item.id)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9px] font-bold uppercase transition">
-                DELETE
-              </button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      listEl.innerHTML = cardsHtml + newsHtml;
+          `).join("");
+        } else {
+          globalWrap.classList.add("hidden");
+        }
+      }
     }
 
     // ==================== LIVE URL VERIFICATION & AUTO-REPAIR ENGINE ====================
@@ -5383,41 +5422,11 @@
       }
 
       if (isCurrentAlive) {
-        const meta = verifiedUrlMetaCache.get(candidateDetails);
+          const meta = verifiedUrlMetaCache.get(candidateDetails);
         if (meta) {
-          const bestOfficial = meta.officialUrl || meta.notificationUrl || "";
-          if (bestOfficial && !isDirectOfficialApplyUrl(rec.applyUrl)) {
-            rec.applyUrl = bestOfficial;
-            updated = true;
-          }
-          if (meta.deadline && !hasDecidedDeadline(rec)) {
-            const normD = extractStructuredDatesFromContext(`last date: ${meta.deadline}`).deadline || meta.deadline;
-            if (normD) {
-              rec.deadline = normD;
-              updated = true;
-            }
-          }
-          if (meta.fees && (!rec.fees || /^(check\s*portal|-|soon|n\/a)$/i.test(String(rec.fees).trim()))) {
-            rec.fees = meta.fees;
-            updated = true;
-          }
-          if (meta.examDate && (!rec.exam || /^(soon|tba|-|completed|admit\s*card\s*out)$/i.test(String(rec.exam).trim()))) {
-            rec.exam = meta.examDate;
-            updated = true;
-          }
-          if (meta.resultDate && (!rec.resultDate || /^(soon|tba|-|declared)$/i.test(String(rec.resultDate).trim()))) {
-            rec.resultDate = meta.resultDate;
-            updated = true;
-          }
-          if (meta.vacancy && (!rec.vacancy || rec.vacancy === "-")) {
-            rec.vacancy = meta.vacancy.replace(/\s*posts?/i, "").trim();
-            updated = true;
-          }
-          if (meta.experience && !rec.experience) {
-            rec.experience = meta.experience;
-            updated = true;
-          }
+          if (applyVerifiedMetaToRecord(rec, meta)) updated = true;
         }
+        rec._metaCheckedAt = Date.now();
         const matchedPortalFromUrl = inferPortalNameFromUrl(candidateDetails, rec.portal);
         if (matchedPortalFromUrl && rec.portal !== matchedPortalFromUrl) {
           rec.portal = matchedPortalFromUrl;
@@ -5478,23 +5487,90 @@
       return { rec, updated };
     }
 
+    function applyVerifiedMetaToRecord(rec, meta) {
+      if (!rec || !meta) return false;
+      let updated = false;
+      const bestOfficial = meta.officialUrl || meta.notificationUrl || "";
+      if (bestOfficial && !isDirectOfficialApplyUrl(rec.applyUrl)) {
+        rec.applyUrl = bestOfficial;
+        updated = true;
+      }
+      if (meta.startDate && (!rec.start || rec.start === "-" || rec.start === rec.deadline)) {
+        rec.start = meta.startDate;
+        updated = true;
+      }
+      if (meta.deadline && !hasDecidedDeadline(rec)) {
+        const normD = extractStructuredDatesFromContext(`last date: ${meta.deadline}`).deadline || meta.deadline;
+        if (normD && normD !== rec.start && !isHistoricalYearMismatchDeadline(rec.title, normD)) {
+          rec.deadline = normD;
+          rec.deadlineTime = rec.deadlineTime && rec.deadlineTime !== "-" ? rec.deadlineTime : "11:59 PM";
+          if (rec.status === "Pending" && isDeadlineExpiredExact(rec)) {
+            rec.status = "Skipped";
+          }
+          updated = true;
+        }
+      }
+      if (rec.deadline && isHistoricalYearMismatchDeadline(rec.title, rec.deadline)) {
+        rec.deadline = "-";
+        rec.deadlineTime = "-";
+        if (rec.status === "Pending") rec.status = "Skipped";
+        updated = true;
+      }
+      if (meta.fees && (!rec.fees || /^(check\s*portal|-|soon|n\/a)$/i.test(String(rec.fees).trim()))) {
+        rec.fees = meta.fees;
+        updated = true;
+      }
+      if (meta.examDate && (!rec.exam || /^(soon|tba|-|completed|admit\s*card\s*out)$/i.test(String(rec.exam).trim()))) {
+        rec.exam = meta.examDate;
+        updated = true;
+      }
+      if (meta.resultDate && (!rec.resultDate || /^(soon|tba|-|declared)$/i.test(String(rec.resultDate).trim()))) {
+        rec.resultDate = meta.resultDate;
+        updated = true;
+      }
+      if (meta.vacancy && (!rec.vacancy || rec.vacancy === "-")) {
+        rec.vacancy = meta.vacancy.replace(/\s*posts?/i, "").trim();
+        updated = true;
+      }
+      if (meta.experience && !rec.experience) {
+        rec.experience = meta.experience;
+        updated = true;
+      }
+      return updated;
+    }
+
     async function verifyAndRepairAllRecordsBatch(forceAll = false) {
       let anyUpdated = false;
-      const queue = forceAll
+      const now = Date.now();
+      const missingMetaQueue = !forceAll
+        ? records.filter(r =>
+            r && r.detailsUrl && !r._metaCheckedAt && r.status === "Pending" &&
+            (!r.fees || r.fees === "-" || !r.vacancy || r.vacancy === "-" || isHistoricalYearMismatchDeadline(r.title, r.deadline))
+          ).slice(0, 8)
+        : [];
+      const linkQueue = forceAll
         ? [...records]
         : records.filter(r => r && r.linkVerified !== true && (!r.detailsUrl || !DIRECT_RECORD_VERIFIED_LINKS[r.id]));
+      const seenIds = new Set();
+      const queue = [...linkQueue, ...missingMetaQueue].filter(r => {
+        if (!r || seenIds.has(r.id)) return false;
+        seenIds.add(r.id);
+        return true;
+      });
       if (queue.length === 0) return;
       const concurrency = 4;
       async function worker() {
         while (queue.length > 0) {
           const rec = queue.shift();
           if (!rec) break;
+          rec._metaCheckedAt = now;
           const res = await verifyAndRepairRecordLinks(rec);
           if (res && res.updated) anyUpdated = true;
         }
       }
       await Promise.all(Array.from({ length: concurrency }, worker));
       if (anyUpdated) {
+        autoExpireClosedPendingRecords();
         persistData();
         renderMonthPills();
         renderApp();
@@ -5680,21 +5756,20 @@
       const structuredDates = extractStructuredDatesFromContext(`${rawIncomingTitle} ${contextText}`);
       const extractedDeadline = structuredDates.deadline || extractDeadlineFromContext(`${rawIncomingTitle} ${contextText}`);
       const isDateSheetOrSchedule = /\b(date\s*sheet|datesheet|time\s*table|timetable|board\s*exam)\b/i.test(`${rawIncomingTitle} ${contextText}`);
+      const isVacancyOrFollowupNotice = /\b(updated\s*final\s*vacanc|final\s*vacanc|revised\s*vacanc|tentative\s*vacanc|shortlist|document\s*verification|dv\s*schedule|skill\s*test)\b/i.test(`${rawIncomingTitle} ${contextText}`);
 
-      const isMilestonePost = Boolean(milestoneType) && !isDateSheetOrSchedule;
-      const resolvedDeadline = isMilestonePost
-        ? (structuredDates.deadline || "-")
-        : (extractedDeadline || (isDateSheetOrSchedule ? todayStr : "-"));
+      const isMilestonePost = (Boolean(milestoneType) || isVacancyOrFollowupNotice) && !isDateSheetOrSchedule;
+      let resolvedDeadline = (extractedDeadline && extractedDeadline !== structuredDates.startDate && !isHistoricalYearMismatchDeadline(rawIncomingTitle, extractedDeadline))
+        ? extractedDeadline
+        : "-";
 
-      const resolvedExam = structuredDates.exam || (
-        isDateSheetOrSchedule ? (extractedDeadline || "-") : "-"
-      );
+      const resolvedExam = structuredDates.exam || "-";
 
       const resolvedResultDate = structuredDates.resultDate || "-";
       const feeSnippetMatch = String(contextText || "").match(/(?:₹|rs\.?)\s*\d[\d,]*(?:\s*\/\s*(?:₹|rs\.?)\s*\d[\d,]*)?/i);
       const resolvedFees = isDateSheetOrSchedule ? "-" : (feeSnippetMatch ? feeSnippetMatch[0].replace(/rs\.?\s*/gi, "₹") : "-");
 
-      return {
+      const tempRec = {
         id: createStableHashId(fullUrl),
         title: formattedTitle,
         rawAnnouncementTitle: rawIncomingTitle,
@@ -5702,7 +5777,7 @@
         month: getCurrentMonthCode(),
         category: isAdmission ? "ADMISSION" : "JOB",
         stream: isEngg ? "ENGG" : (portal.stream || "NON-TECH"),
-        start: isMilestonePost ? "-" : todayStr,
+        start: structuredDates.startDate || "-",
         deadline: resolvedDeadline,
         deadlineTime: resolvedDeadline === "-" ? "-" : "11:59 PM",
         exam: resolvedExam,
@@ -5723,6 +5798,10 @@
         publishedAtLabel: formatPortalTimestampIst(publishedAtIso),
         remarks: `Live Fetched from ${portal.name}${viaLabel ? ` (${viaLabel})` : ""} on ${todayStr}`
       };
+      if (tempRec.status === "Pending" && (isDeadlineExpiredExact(tempRec) || /\b202[0-5]\b/.test(formattedTitle) && resolvedDeadline === "-")) {
+        tempRec.status = "Skipped";
+      }
+      return tempRec;
     }
 
     async function tryFetchViaWordPressApi(portal) {
@@ -7093,9 +7172,48 @@
         .replace(/"/g, "&quot;");
     }
 
+    const OWNER_ACCOUNT_EMAIL = "pawanofficial2020@gmail.com";
+    const OWNER_SEED_STATUSES = {
+      "nov26-01": "Submitted",
+      "nov26-04": "Submitted",
+      "sep26-08": "Submitted",
+      "sep26-13": "Submitted",
+      "jul26-01": "Submitted",
+      "jul26-02": "Submitted",
+      "apr26-01": "Submitted",
+      "mar26-02": "Submitted",
+      "feb26-01": "Submitted",
+      "jan26-01": "Qualified",
+      "jan26-02": "Submitted",
+      "jan26-03": "Submitted",
+      "jan26-04": "Not Qualified"
+    };
+
+    function getStoredSessionUserEmail() {
+      try {
+        const raw = localStorage.getItem("rd_pro_supabase_auth_v1");
+        if (!raw) return "";
+        const parsed = JSON.parse(raw);
+        return String(parsed?.user?.email || "").trim().toLowerCase();
+      } catch {
+        return "";
+      }
+    }
+
+    function getScopedRecordsStorageKey() {
+      const uid = currentCloudUser?.id || "";
+      return uid ? `rd_pro_records_user_${uid}` : "rd_pro_records_v12_exam_result_dates";
+    }
+
     function autoExpireClosedPendingRecords() {
       let changed = false;
       records.forEach(rec => {
+        if (rec.deadline && isHistoricalYearMismatchDeadline(rec.title, rec.deadline)) {
+          rec.deadline = "-";
+          rec.deadlineTime = "-";
+          if (rec.status === "Pending") rec.status = "Skipped";
+          changed = true;
+        }
         if (rec.status === "Pending" && isDeadlineExpiredExact(rec)) {
           rec.status = "Skipped";
           changed = true;
@@ -7110,7 +7228,8 @@
     function loadInitialData() {
       const STORAGE_KEY = "rd_pro_records_v12_exam_result_dates";
       const MASTER_SYNC_REV_KEY = "rd_pro_master_rev_v1";
-      const CURRENT_MASTER_REV = "2026-12-15-v8";
+      const CURRENT_MASTER_REV = "2026-12-15-v9";
+      const storedEmail = getStoredSessionUserEmail();
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         const savedRev = localStorage.getItem(MASTER_SYNC_REV_KEY) || "";
@@ -7131,9 +7250,12 @@
                   videoUrl: existing.videoUrl && existing.videoUrl.trim() ? existing.videoUrl : m.videoUrl
                 };
               }
-              const resolvedStatus = (!existing.userEdited && existing.status === "Skipped" && m.status === "Pending" && !isDeadlineExpiredExact(m))
-                ? "Pending"
-                : (existing.status || m.status);
+              const isNonOwnerUneditedPersonalSeed = !existing.userEdited && storedEmail !== OWNER_ACCOUNT_EMAIL && Boolean(OWNER_SEED_STATUSES[m.id]);
+              const resolvedStatus = isNonOwnerUneditedPersonalSeed
+                ? m.status
+                : ((!existing.userEdited && existing.status === "Skipped" && m.status === "Pending" && !isDeadlineExpiredExact(m))
+                    ? "Pending"
+                    : (existing.status || m.status));
               return {
                 ...m,
                 status: resolvedStatus,
@@ -7265,6 +7387,7 @@
       renderTrashBinList();
       renderMonthPills();
       renderStorageCapacityIndicator();
+      if (typeof updateCloudAuthUi === "function") updateCloudAuthUi();
       popup.classList.toggle("hidden");
     }
 
@@ -7966,13 +8089,24 @@
                     for (const rawPost of pResult.posts) {
                       if (!isAuthenticNotificationHeadline(rawPost.title)) continue;
                       const bestOfficial = rawPost.officialUrl || rawPost.notificationUrl || "";
-                      const candidateRec = buildRecordFromPortalLink(rawPost.title, rawPost.link, matchedSrc, "Vercel-API", rawPost.excerpt || "", bestOfficial, rawPost.publishedAt || "");
+                      const rawCtx = [
+                        rawPost.excerpt || "",
+                        rawPost.startDate ? `Start Date: ${rawPost.startDate}` : "",
+                        rawPost.deadline ? `Last Date: ${rawPost.deadline}` : "",
+                        rawPost.examDate ? `Exam Date: ${rawPost.examDate}` : "",
+                        rawPost.resultDate ? `Result Date: ${rawPost.resultDate}` : "",
+                        rawPost.fees ? `Application Fee: ${rawPost.fees}` : "",
+                        rawPost.vacancy ? `Total Post: ${rawPost.vacancy}` : ""
+                      ].filter(Boolean).join(" ");
+                      const candidateRec = buildRecordFromPortalLink(rawPost.title, rawPost.link, matchedSrc, "Vercel-API", rawCtx, bestOfficial, rawPost.publishedAt || "");
+                      applyVerifiedMetaToRecord(candidateRec, rawPost);
                       if (!isDirectPortalArticleUrl(candidateRec.detailsUrl)) continue;
                       if (!isComputerScienceEligibleRecord(candidateRec) || isRecordTrashedOrDeleted(candidateRec)) continue;
                       const incomingMilestone = candidateRec.incomingMilestoneType || detectLifecycleMilestoneType(candidateRec.rawAnnouncementTitle || candidateRec.title);
                       candidateRec.title = normalizeBaseRecruitmentTitle(candidateRec.title) || candidateRec.title;
                       const matchedExisting = existingMap.get(candidateRec.id) || findMatchingExistingApplication(candidateRec.title, records);
                       if (matchedExisting) {
+                        if (applyVerifiedMetaToRecord(matchedExisting, rawPost)) pNew++;
                         if (notifyOrUpdateExistingApplication(matchedExisting, candidateRec, matchedSrc.name)) pNew++;
                       } else {
                         if (verifyBudgetRemaining <= 0) continue;
@@ -7982,24 +8116,7 @@
                         const verifiedOk = await verifyUrlLive(candidateRec.detailsUrl, extractVerificationKeywords(candidateRec.title));
                         if (!verifiedOk) continue;
                         const meta = verifiedUrlMetaCache.get(candidateRec.detailsUrl);
-                        if (meta) {
-                          const metaOfficial = meta.officialUrl || meta.notificationUrl || "";
-                          if (metaOfficial && !isDirectOfficialApplyUrl(candidateRec.applyUrl)) {
-                            candidateRec.applyUrl = metaOfficial;
-                          }
-                          if (meta.deadline && !hasDecidedDeadline(candidateRec)) {
-                            const normD = extractStructuredDatesFromContext(`last date: ${meta.deadline}`).deadline || meta.deadline;
-                            if (normD) {
-                              candidateRec.deadline = normD;
-                              candidateRec.deadlineTime = "11:59 PM";
-                            }
-                          }
-                          if (meta.fees && candidateRec.fees === "-") candidateRec.fees = meta.fees;
-                          if (meta.examDate && candidateRec.exam === "-") candidateRec.exam = meta.examDate;
-                          if (meta.resultDate && candidateRec.resultDate === "-") candidateRec.resultDate = meta.resultDate;
-                          if (meta.vacancy && candidateRec.vacancy === "-") candidateRec.vacancy = meta.vacancy.replace(/\s*posts?/i, "").trim();
-                          if (meta.experience) candidateRec.experience = meta.experience;
-                        }
+                        if (meta) applyVerifiedMetaToRecord(candidateRec, meta);
                         candidateRec.portal = inferPortalNameFromUrl(candidateRec.detailsUrl, matchedSrc.name);
                         if (!incomingMilestone && !hasDecidedDeadline(candidateRec)) continue;
                         candidateRec.linkVerified = true;
@@ -8312,8 +8429,10 @@
         if (!e || !e.id) return;
         // Cascade rule: never display News for a deleted/trashed Recruitment card
         if (e.recordId && !activeRecordIds.has(e.recordId)) return;
+        const newsTok = `news:${e.id}`;
+        if (typeof globalRemovedKeySet !== "undefined" && (globalRemovedKeySet.has(newsTok) || (e.recordId && globalRemovedKeySet.has(`id:${e.recordId}`)))) return;
         if (!includeTrashed) {
-          if (trashedNewsIds.has(e.id) || permanentlyDeletedKeys.includes(`news:${e.id}`)) return;
+          if (trashedNewsIds.has(e.id) || permanentlyDeletedKeys.includes(newsTok)) return;
         }
         const key = `${e.recordId || ""}::${(e.title || "").toLowerCase().slice(0, 48)}`;
         if (seen.has(key)) return;
@@ -8459,31 +8578,47 @@
               : "bg-emerald-600 text-white";
             const portalLink = item.url || linked?.detailsUrl || "";
             const officialLink = (item.applyUrl || linked?.applyUrl || "").trim();
-            const showDistinctOfficial = officialLink && officialLink !== portalLink && !/google\.com\/search/i.test(officialLink);
-            const secondBtnLabel = /SCHEDULE|EXAM\s*DATE/i.test(item.tag)
-              ? "Schedule / Official ↗"
-              : /ADMIT/i.test(item.tag)
-              ? "Admit Card / Official ↗"
+            const showDistinctOfficial = isDirectOfficialApplyUrl(officialLink) && officialLink !== portalLink;
+            const secondBtnLabel = /ADMIT/i.test(item.tag)
+              ? "Official Admit Card ↗"
               : /RESULT|MERIT/i.test(item.tag)
-              ? "Result / Official ↗"
-              : "Official / Apply ↗";
+              ? "Official Result / Scorecard ↗"
+              : /ANSWER/i.test(item.tag)
+              ? "Official Answer Key ↗"
+              : /SCHEDULE|EXAM\s*DATE/i.test(item.tag)
+              ? "Official Schedule / Notice ↗"
+              : "Official Notification / Apply ↗";
             return `
               <article
                 ${linked ? `onclick="openRecordFromNews('${linked.id}')"` : ""}
-                class="rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface border border-indigo-200/75 dark:border-indigo-500/25 p-4 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.16)] transition-all ${linked ? "cursor-pointer hover:border-indigo-400/80 hover:-translate-y-0.5" : ""} space-y-2.5"
+                class="group rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface border border-indigo-200/75 dark:border-indigo-500/25 p-3.5 sm:p-4 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.16)] transition-all ${linked ? "cursor-pointer hover:border-indigo-400/80 hover:-translate-y-0.5" : ""} space-y-2"
               >
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
                     <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide ${tagCls}">${escapeHtml(item.tag)}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50">${escapeHtml(item.portal)}</span>
-                    <span class="text-[10.5px] font-medium text-slate-500 dark:text-slate-400">🕒 ${escapeHtml(item.createdAt)}</span>
+                    ${portalLink ? `
+                      <a
+                        href="${escapeHtml(portalLink)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="event.stopPropagation()"
+                        title="Open verified ${escapeHtml(item.portal)} notification"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/70 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 transition"
+                      >
+                        <span>${escapeHtml(item.portal)}</span>
+                        <span class="text-[9px]">↗</span>
+                      </a>
+                    ` : `
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50">${escapeHtml(item.portal)}</span>
+                    `}
+                    <span class="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">🕒 ${escapeHtml(item.createdAt)}</span>
                   </div>
                   <button
                     type="button"
                     onclick="event.stopPropagation(); moveNewsItemToTrash('${escapeHtml(item.id)}')"
                     data-tip="Move to Trash"
                     aria-label="Move News to Trash"
-                    class="w-7 h-7 rounded-lg bg-rose-50/80 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 flex items-center justify-center transition shrink-0"
+                    class="w-7 h-7 rounded-lg bg-rose-50/85 hover:bg-rose-100 dark:bg-rose-950/45 dark:hover:bg-rose-900/65 text-rose-600 dark:text-rose-300 border border-rose-200/75 dark:border-rose-800/60 flex items-center justify-center transition shrink-0"
                   >
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14M10 11v6M14 11v6"></path>
@@ -8491,40 +8626,31 @@
                   </button>
                 </div>
 
-                <h3 class="text-[14.5px] font-bold text-slate-900 dark:text-slate-50 leading-snug tracking-tight">${escapeHtml(item.title)}</h3>
+                <h3 class="text-[14px] sm:text-[14.5px] font-bold text-slate-900 dark:text-slate-50 ${linked ? "group-hover:text-indigo-600 dark:group-hover:text-indigo-300" : ""} leading-snug tracking-tight transition-colors">${escapeHtml(item.title)}</h3>
 
-                <div class="px-3 py-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-indigo-200/70 dark:border-slate-700/80 space-y-2">
-                  <p class="text-[12px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed flex items-start gap-2">
+                <div class="px-3 py-2 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-indigo-200/70 dark:border-slate-700/80 space-y-1.5">
+                  <p class="text-[11.5px] sm:text-[12px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed flex items-start gap-2">
                     <span class="text-indigo-600 dark:text-indigo-300 shrink-0 mt-0.5">▸</span>
-                    <span>${escapeHtml(item.summary)}</span>
+                    <span>${highlightCardSentenceKeywords(item.summary)}</span>
                   </p>
                   ${linked ? `
-                    <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
-                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Card: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.title)}</strong></span>
-                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Vacancy: ${escapeHtml(linked.vacancy || "-")}</span>
-                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Fees: ${escapeHtml(linked.fees || "-")}</span>
-                      <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Status: ${escapeHtml(linked.status)}</span>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-medium text-slate-600 dark:text-slate-300">
+                      ${linked.deadline && linked.deadline !== "-" ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Deadline: ${highlightCardSentenceKeywords(linked.deadline)}</span>` : ""}
+                      ${linked.exam && linked.exam !== "-" ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Exam: ${highlightCardSentenceKeywords(linked.exam)}</span>` : ""}
+                      <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Vacancy: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.vacancy || "-")}</strong></span>
+                      <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Fees: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.fees || "-")}</strong></span>
+                      <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Status: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.status)}</strong></span>
                     </div>
                   ` : ""}
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 pt-0.5" onclick="event.stopPropagation()">
-                  ${portalLink ? `
-                    <a href="${escapeHtml(portalLink)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sky-50/80 hover:bg-sky-100 dark:bg-sky-950/45 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 text-[11px] font-semibold transition whitespace-nowrap">
-                      ${escapeHtml(item.portal)} ↗
+                ${showDistinctOfficial ? `
+                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5" onclick="event.stopPropagation()">
+                    <a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold transition whitespace-nowrap shadow-2xs">
+                      <span>✓ ${secondBtnLabel}</span>
                     </a>
-                  ` : ""}
-                  ${showDistinctOfficial ? `
-                    <a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition whitespace-nowrap shadow-2xs">
-                      ${secondBtnLabel}
-                    </a>
-                  ` : ""}
-                  ${linked ? `
-                    <button type="button" onclick="openRecordFromNews('${linked.id}')" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/50 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-700/60 text-[11px] font-semibold transition whitespace-nowrap ml-auto">
-                      Open Main Card →
-                    </button>
-                  ` : ""}
-                </div>
+                  </div>
+                ` : ""}
               </article>
             `;
           }).join("")}
@@ -9642,17 +9768,23 @@
       navigateTo("dashboard");
       setTimeout(() => {
         if (typeof initCloudAuthAndSync === "function") initCloudAuthAndSync();
+      }, 120);
+      setTimeout(() => {
         verifyAndRepairAllRecordsBatch(false);
         checkAndTriggerDeltaSync(false);
       }, 2800);
     }
 
-    // ==================== SUPABASE CLOUD DATABASE & AUTH (EMAIL + GOOGLE) ====================
+    // ==================== SUPABASE CLOUD DATABASE & AUTH (EMAIL + GOOGLE + GLOBAL REMOVALS) ====================
     const SUPABASE_URL = "https://lknhgnlgcqjqcjwxheut.supabase.co";
     const SUPABASE_KEY = "sb_publishable_u7yUtB36FCxar9GiAcUzbQ_8i_vymMS";
     let sbClient = null;
     let currentCloudUser = null;
     let cloudSyncDebounceId = null;
+    let currentCloudAuthMode = "signin";
+    let authProviderSettingsCache = null;
+    let globalRemovedEntries = [];
+    const globalRemovedKeySet = new Set();
 
     function getSupabaseClient() {
       if (sbClient) return sbClient;
@@ -9670,10 +9802,105 @@
       return sbClient;
     }
 
+    async function ensureSupabaseClient() {
+      const existing = getSupabaseClient();
+      if (existing) return existing;
+      const cdnUrls = [
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js",
+        "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+      ];
+      for (const srcUrl of cdnUrls) {
+        if (getSupabaseClient()) return getSupabaseClient();
+        await new Promise((resolve) => {
+          const s = document.createElement("script");
+          s.src = srcUrl;
+          s.async = true;
+          const timer = setTimeout(resolve, 4500);
+          s.onload = () => { clearTimeout(timer); resolve(); };
+          s.onerror = () => { clearTimeout(timer); resolve(); };
+          document.head.appendChild(s);
+        });
+        if (getSupabaseClient()) return getSupabaseClient();
+      }
+      return null;
+    }
+
+    async function refreshAuthProviderSettings(force = false) {
+      if (authProviderSettingsCache && !force) return authProviderSettingsCache;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+          headers: { apikey: SUPABASE_KEY }
+        });
+        if (res.ok) {
+          authProviderSettingsCache = await res.json();
+        }
+      } catch {}
+      const pill = document.getElementById("cloud-google-status-pill");
+      if (pill && authProviderSettingsCache?.external) {
+        const googleOn = Boolean(authProviderSettingsCache.external.google);
+        pill.classList.remove("hidden");
+        if (googleOn) {
+          pill.textContent = "Ready";
+          pill.className = "px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 text-[9px] font-bold";
+        } else {
+          pill.textContent = "Disabled in Supabase";
+          pill.className = "px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 text-[9px] font-bold";
+        }
+      }
+      return authProviderSettingsCache;
+    }
+
+    function setCloudAuthFeedback(msg, tone = "error") {
+      const fb = document.getElementById("cloud-auth-feedback");
+      if (!fb) return;
+      if (!msg) {
+        fb.classList.add("hidden");
+        fb.textContent = "";
+        return;
+      }
+      fb.textContent = msg;
+      fb.className = tone === "success"
+        ? "text-[11px] font-medium px-2.5 py-2 rounded-lg leading-snug bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-800"
+        : "text-[11px] font-medium px-2.5 py-2 rounded-lg leading-snug bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-800";
+      fb.classList.remove("hidden");
+    }
+
+    function setCloudAuthMode(mode = "signin") {
+      currentCloudAuthMode = ["signin", "signup", "reset"].includes(mode) ? mode : "signin";
+      window._cloudAuthMode = currentCloudAuthMode;
+      const pwWrap = document.getElementById("cloud-auth-password-wrap");
+      const pwInput = document.getElementById("cloud-auth-password");
+      const submitBtn = document.getElementById("cloud-auth-submit-btn");
+      const resendBtn = document.getElementById("cloud-auth-resend-btn");
+      if (resendBtn) resendBtn.classList.add("hidden");
+      setCloudAuthFeedback("");
+
+      ["signin", "signup", "reset"].forEach(m => {
+        const tab = document.getElementById(`auth-tab-${m}`);
+        if (!tab) return;
+        tab.className = m === currentCloudAuthMode
+          ? "py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-2xs transition"
+          : "py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 transition";
+      });
+
+      if (pwWrap) pwWrap.classList.toggle("hidden", currentCloudAuthMode === "reset");
+      if (pwInput) {
+        pwInput.required = currentCloudAuthMode !== "reset";
+        pwInput.setAttribute("autocomplete", currentCloudAuthMode === "signup" ? "new-password" : "current-password");
+      }
+      if (submitBtn) {
+        submitBtn.textContent = currentCloudAuthMode === "signup"
+          ? "Create Personal Account"
+          : (currentCloudAuthMode === "reset" ? "Send Password Reset Email" : "Sign In to Sync Account");
+      }
+    }
+
     function openCloudAuthModal() {
       const m = document.getElementById("cloud-auth-modal");
       if (m) m.classList.remove("hidden");
+      setCloudAuthMode(currentCloudAuthMode);
       updateCloudAuthUi();
+      refreshAuthProviderSettings(true);
     }
 
     function closeCloudAuthModal() {
@@ -9681,13 +9908,15 @@
       if (m) m.classList.add("hidden");
     }
 
-    function setCloudSyncBadge(label, isBusy = false) {
+    function setCloudSyncBadge(label, isBusy = false, isError = false) {
       const b = document.getElementById("cloud-sync-state-badge");
       if (b) {
         b.textContent = label;
         b.className = isBusy
           ? "px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9.5px] font-semibold animate-pulse"
-          : "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-semibold";
+          : (isError
+            ? "px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9.5px] font-semibold"
+            : "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-semibold");
       }
     }
 
@@ -9706,7 +9935,7 @@
         if (idEl) idEl.textContent = displayId;
         if (hubPill) {
           hubPill.textContent = "Synced";
-          hubPill.className = "px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[8.5px] font-bold";
+          hubPill.className = "px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[9px] font-bold";
         }
         if (hubIn) hubIn.classList.remove("hidden");
         if (hubOut) hubOut.classList.add("hidden");
@@ -9716,72 +9945,162 @@
         if (outView) outView.classList.remove("hidden");
         if (hubPill) {
           hubPill.textContent = "Sign In";
-          hubPill.className = "px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 text-[8.5px] font-bold";
+          hubPill.className = "px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 text-[9px] font-bold";
         }
         if (hubIn) hubIn.classList.add("hidden");
         if (hubOut) hubOut.classList.remove("hidden");
       }
+      renderTrashBinList();
     }
 
     async function signInWithGoogleCloud() {
-      const client = getSupabaseClient();
+      const client = await ensureSupabaseClient();
       if (!client) {
-        showToast("Cloud client still loading, please retry in 2 seconds.");
+        setCloudAuthFeedback("Cloud SDK failed to load. Check internet connection and retry.", "error");
         return;
       }
-      const fb = document.getElementById("cloud-auth-feedback");
-      if (fb) fb.classList.add("hidden");
-      const { error } = await client.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: window.location.origin + "/" }
+      setCloudAuthFeedback("");
+      const settings = await refreshAuthProviderSettings(true);
+      if (settings && settings.external && settings.external.google !== true) {
+        setCloudAuthFeedback(
+          "Google OAuth is disabled in Supabase (would return 400). Use Email & Password below right now, or enable Google Provider + Client ID/Secret in Supabase Dashboard -> Authentication -> Providers.",
+          "error"
+        );
+        return;
+      }
+      try {
+        const { error } = await client.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.origin + "/" }
+        });
+        if (error) {
+          setCloudAuthFeedback(error.message || "Google sign-in error.", "error");
+        }
+      } catch (err) {
+        setCloudAuthFeedback(err?.message || "Unable to start Google Sign-In.", "error");
+      }
+    }
+
+    async function resendCloudConfirmation() {
+      const client = await ensureSupabaseClient();
+      const email = (document.getElementById("cloud-auth-email")?.value || "").trim();
+      if (!client || !email) {
+        setCloudAuthFeedback("Enter your email address first.", "error");
+        return;
+      }
+      const { error } = await client.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: window.location.origin + "/" }
       });
-      if (error && fb) {
-        fb.textContent = error.message || "Google sign-in requires Google OAuth provider enabled in Supabase.";
-        fb.className = "text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
-        fb.classList.remove("hidden");
+      if (error) {
+        setCloudAuthFeedback(error.message, "error");
+      } else {
+        setCloudAuthFeedback("Verification link sent! Check Inbox/Spam, then click Sign In.", "success");
       }
     }
 
     async function handleCloudEmailAuth(e) {
       e.preventDefault();
-      const client = getSupabaseClient();
-      if (!client) return;
-      const email = (document.getElementById("cloud-auth-email")?.value || "").trim();
-      const password = document.getElementById("cloud-auth-password")?.value || "";
-      const fb = document.getElementById("cloud-auth-feedback");
-      const mode = window._cloudAuthMode === "signup" ? "signup" : "signin";
-      const res = mode === "signup"
-        ? await client.auth.signUp({ email, password })
-        : await client.auth.signInWithPassword({ email, password });
+      const submitBtn = document.getElementById("cloud-auth-submit-btn");
+      const resendBtn = document.getElementById("cloud-auth-resend-btn");
+      if (resendBtn) resendBtn.classList.add("hidden");
+      if (submitBtn) submitBtn.disabled = true;
+      setCloudAuthFeedback("");
 
-      if (res.error) {
-        if (fb) {
-          fb.textContent = res.error.message;
-          fb.className = "text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200";
-          fb.classList.remove("hidden");
+      try {
+        const client = await ensureSupabaseClient();
+        if (!client) {
+          setCloudAuthFeedback("Cloud authentication library could not be loaded. Refresh and try again.", "error");
+          return;
         }
-        return;
-      }
-      if (mode === "signup" && !res.data?.session) {
-        if (fb) {
-          fb.textContent = "Account created! Check your email to confirm, then Sign In.";
-          fb.className = "text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200";
-          fb.classList.remove("hidden");
+        const email = (document.getElementById("cloud-auth-email")?.value || "").trim();
+        const password = document.getElementById("cloud-auth-password")?.value || "";
+        if (!email) {
+          setCloudAuthFeedback("Please enter a valid email address.", "error");
+          return;
         }
-        return;
+
+        if (currentCloudAuthMode === "reset") {
+          const { error } = await client.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + "/"
+          });
+          if (error) {
+            setCloudAuthFeedback(error.message, "error");
+          } else {
+            setCloudAuthFeedback("Password reset link emailed! Check your inbox/spam.", "success");
+          }
+          return;
+        }
+
+        const res = currentCloudAuthMode === "signup"
+          ? await client.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/" } })
+          : await client.auth.signInWithPassword({ email, password });
+
+        if (res.error) {
+          const msg = res.error.message || "Authentication failed.";
+          if (/email\s*not\s*confirmed/i.test(msg)) {
+            setCloudAuthFeedback("Please confirm your email address first (check Inbox/Spam) or resend confirmation below.", "error");
+            if (resendBtn) resendBtn.classList.remove("hidden");
+          } else if (/invalid\s*login\s*credentials/i.test(msg) && currentCloudAuthMode === "signin") {
+            setCloudAuthFeedback("Invalid email or password. If you are new here, switch to the Sign Up tab or use Reset.", "error");
+          } else {
+            setCloudAuthFeedback(msg, "error");
+          }
+          return;
+        }
+
+        if (currentCloudAuthMode === "signup" && !res.data?.session) {
+          setCloudAuthFeedback("Account created! Confirm the email link sent to your inbox, then click Sign In.", "success");
+          if (resendBtn) resendBtn.classList.remove("hidden");
+          return;
+        }
+
+        currentCloudUser = res.data?.user || null;
+        resetWorkspaceToNeutralForUserSwitch();
+        updateCloudAuthUi();
+        await pullOrPushCloudState(true);
+        closeCloudAuthModal();
+        showToast("Signed in & personal data synced with Supabase Cloud!");
+      } catch (err) {
+        setCloudAuthFeedback(err?.message || "Unexpected authentication error.", "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-      currentCloudUser = res.data?.user || null;
-      updateCloudAuthUi();
-      await pullOrPushCloudState(true);
-      showToast("Signed in & synced with Supabase Cloud!");
+    }
+
+    function resetWorkspaceToNeutralForUserSwitch() {
+      trashedRecords = [];
+      trashedNews = [];
+      permanentlyDeletedKeys = [];
+      appNotifications = [];
+      archivedNotifications = [];
+      dismissedNotificationIds = [];
+      try {
+        localStorage.removeItem("rd_pro_records_v12_exam_result_dates");
+        localStorage.removeItem(TRASH_RECORDS_STORAGE_KEY);
+        localStorage.removeItem(TRASH_NEWS_STORAGE_KEY);
+        localStorage.removeItem(PERM_DELETED_KEYS_STORAGE_KEY);
+      } catch {}
+      records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => ({ ...r }));
+      sanitizeLegacyMilestoneRecords(records);
+      consolidateDuplicateRecordsByPriority();
+      autoExpireClosedPendingRecords();
+      try {
+        localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
+      } catch {}
+      renderTrashBinList();
+      renderMonthPills();
+      renderApp();
     }
 
     async function signOutCloudAccount() {
-      const client = getSupabaseClient();
+      const client = await ensureSupabaseClient();
       if (client) await client.auth.signOut();
       currentCloudUser = null;
+      resetWorkspaceToNeutralForUserSwitch();
       updateCloudAuthUi();
-      showToast("Signed out (local data stays cached).");
+      showToast("Signed out. Switched to neutral guest view (0 submissions).");
     }
 
     function scheduleCloudPush() {
@@ -9790,8 +10109,92 @@
       cloudSyncDebounceId = setTimeout(() => { pushAllToSupabaseCloud(); }, 1000);
     }
 
+    async function loadGlobalRemovedItems(reRender = false) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/global_removed_items?select=item_key,item_type,record_id,title,details_url`, {
+          headers: { apikey: SUPABASE_KEY }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return;
+        globalRemovedEntries = rows;
+        globalRemovedKeySet.clear();
+        rows.forEach(r => {
+          if (r?.item_key) globalRemovedKeySet.add(r.item_key);
+        });
+        const beforeCount = records.length;
+        records = records.filter(r => !isRecordTrashedOrDeleted(r));
+        if (records.length !== beforeCount) {
+          persistData();
+        }
+        if (reRender || records.length !== beforeCount) {
+          renderTrashBinList();
+          renderMonthPills();
+          renderApp();
+        }
+      } catch {}
+    }
+
+    async function permanentlyDeleteGloballyFromTrash(kind, itemId) {
+      if (!isCurrentUserOwnerAccount()) {
+        showToast("Global live delete is restricted to the Owner account.");
+        return;
+      }
+      const client = await ensureSupabaseClient();
+      if (!client || !currentCloudUser) return;
+      const isNews = kind === "news";
+      const target = isNews
+        ? trashedNews.find(t => t.id === itemId)
+        : trashedRecords.find(t => t.id === itemId);
+      if (!target) return;
+
+      const tokens = isNews ? [`news:${target.id}`] : getDeletedRecordTokens(target);
+      const rows = tokens.map(tok => ({
+        item_key: tok,
+        item_type: isNews ? "news" : "record",
+        record_id: String(target.id || ""),
+        title: String(target.title || ""),
+        details_url: String(target.detailsUrl || target.url || ""),
+        removed_by: currentCloudUser.id
+      }));
+
+      const { error } = await client.from("global_removed_items").upsert(rows, { onConflict: "item_key" });
+      if (error) {
+        showToast("Global delete failed: " + error.message);
+        return;
+      }
+      if (isNews) {
+        permanentlyDeleteNewsFromTrash(itemId);
+      } else {
+        permanentlyDeleteFromTrash(itemId);
+      }
+      await loadGlobalRemovedItems(true);
+      showToast("Deleted globally across the live website!");
+    }
+
+    async function restoreGlobalRemovedItem(itemKey) {
+      if (!isCurrentUserOwnerAccount()) return;
+      const client = await ensureSupabaseClient();
+      if (!client) return;
+      const entry = globalRemovedEntries.find(e => e.item_key === itemKey);
+      const recordId = entry?.record_id || "";
+      const q = recordId
+        ? client.from("global_removed_items").delete().eq("record_id", recordId)
+        : client.from("global_removed_items").delete().eq("item_key", itemKey);
+      const { error } = await q;
+      if (error) {
+        showToast("Failed to unhide live item: " + error.message);
+        return;
+      }
+      await loadGlobalRemovedItems(true);
+      loadInitialData();
+      renderMonthPills();
+      renderApp();
+      showToast("Unhidden globally on the live site.");
+    }
+
     async function pushAllToSupabaseCloud() {
-      const client = getSupabaseClient();
+      const client = await ensureSupabaseClient();
       if (!client || !currentCloudUser) return;
       try {
         setCloudSyncBadge("Syncing...", true);
@@ -9820,9 +10223,10 @@
           updated_at: new Date().toISOString()
         }));
         if (rows.length > 0) {
-          await client.from("user_applications").upsert(rows, { onConflict: "user_id,record_id" });
+          const { error: appsErr } = await client.from("user_applications").upsert(rows, { onConflict: "user_id,record_id" });
+          if (appsErr) throw appsErr;
         }
-        await client.from("user_diary_state").upsert({
+        const { error: stateErr } = await client.from("user_diary_state").upsert({
           user_id: uid,
           trashed_records: trashedRecords,
           permanently_deleted_keys: permanentlyDeletedKeys.slice(-500),
@@ -9833,30 +10237,47 @@
           client_updated_at: Date.now(),
           updated_at: new Date().toISOString()
         }, { onConflict: "user_id" });
-        setCloudSyncBadge("Synced", false);
+        if (stateErr) throw stateErr;
+        setCloudSyncBadge("Synced", false, false);
         const lbl = document.getElementById("cloud-last-sync-label");
-        if (lbl) lbl.textContent = `Last synced: ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} (${records.length} cards saved)`;
+        if (lbl) lbl.textContent = `Last synced: ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} (${records.length} personal cards saved)`;
       } catch (err) {
         console.warn("Cloud push deferred:", err);
-        setCloudSyncBadge("Offline", false);
+        setCloudSyncBadge("Sync Error", false, true);
       }
     }
 
     async function pullOrPushCloudState(showToastMsg = false) {
-      const client = getSupabaseClient();
+      const client = await ensureSupabaseClient();
       if (!client || !currentCloudUser) return;
       try {
         setCloudSyncBadge("Syncing...", true);
         const uid = currentCloudUser.id;
+        const userEmail = String(currentCloudUser.email || "").trim().toLowerCase();
+        const isOwner = userEmail === OWNER_ACCOUNT_EMAIL;
         const [appsRes, stateRes] = await Promise.all([
           client.from("user_applications").select("record_id, status, pinned, user_edited, data").eq("user_id", uid),
           client.from("user_diary_state").select("*").eq("user_id", uid).maybeSingle()
         ]);
+        if (appsRes?.error) throw appsRes.error;
+        if (stateRes?.error) throw stateRes.error;
 
         const cloudRows = Array.isArray(appsRes?.data) ? appsRes.data : [];
         const cloudState = stateRes?.data || null;
 
+        // First login seed for Owner: restore all personal Submitted/Qualified/Not Qualified + expired Skipped
         if (cloudRows.length === 0 && !cloudState) {
+          if (isOwner) {
+            records.forEach(r => {
+              if (OWNER_SEED_STATUSES[r.id]) {
+                r.status = OWNER_SEED_STATUSES[r.id];
+                r.userEdited = true;
+              }
+            });
+            persistData();
+            renderMonthPills();
+            renderApp();
+          }
           await pushAllToSupabaseCloud();
           return;
         }
@@ -9865,46 +10286,51 @@
           if (Array.isArray(cloudState.permanently_deleted_keys)) {
             permanentlyDeletedKeys = [...new Set([...permanentlyDeletedKeys, ...cloudState.permanently_deleted_keys])].slice(-500);
           }
-          if (Array.isArray(cloudState.trashed_records) && cloudState.trashed_records.length > 0 && trashedRecords.length === 0) {
+          if (Array.isArray(cloudState.trashed_records)) {
             trashedRecords = cloudState.trashed_records;
           }
-          if (Array.isArray(cloudState.app_notifications) && cloudState.app_notifications.length > appNotifications.length) {
+          if (Array.isArray(cloudState.app_notifications) && cloudState.app_notifications.length > 0) {
             appNotifications = cloudState.app_notifications;
           }
-          if (Array.isArray(cloudState.archived_notifications) && cloudState.archived_notifications.length > archivedNotifications.length) {
+          if (Array.isArray(cloudState.archived_notifications)) {
             archivedNotifications = cloudState.archived_notifications;
           }
           if (cloudState.custom_portal_sources) {
             const cps = cloudState.custom_portal_sources;
-            if (Array.isArray(cps.customPortals) && cps.customPortals.length > customPortalSources.length) {
-              customPortalSources = cps.customPortals;
-            }
-            if (Array.isArray(cps.trashedNews) && cps.trashedNews.length > trashedNews.length) {
-              trashedNews = cps.trashedNews;
-            }
+            if (Array.isArray(cps.customPortals)) customPortalSources = cps.customPortals;
+            if (Array.isArray(cps.trashedNews)) trashedNews = cps.trashedNews;
           }
         }
 
         if (cloudRows.length > 0) {
-          const localMap = new Map(records.map(r => [r.id, r]));
+          const cloudMap = new Map(cloudRows.map(cr => [cr.record_id, cr]));
+          const baseList = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => {
+            const cr = cloudMap.get(r.id);
+            const copy = { ...r };
+            if (cr) {
+              copy.status = cr.status || copy.status;
+              copy.pinned = Boolean(cr.pinned);
+              copy.userEdited = Boolean(cr.user_edited);
+            } else if (isOwner && OWNER_SEED_STATUSES[copy.id]) {
+              copy.status = OWNER_SEED_STATUSES[copy.id];
+              copy.userEdited = true;
+            }
+            return copy;
+          });
           cloudRows.forEach(cr => {
             const payload = cr.data && cr.data.id ? cr.data : null;
-            const localRec = localMap.get(cr.record_id);
-            if (localRec) {
-              if (cr.user_edited || (cr.status && cr.status !== "Pending" && localRec.status === "Pending")) {
-                localRec.status = cr.status;
-                localRec.pinned = Boolean(cr.pinned);
-                localRec.userEdited = Boolean(cr.user_edited);
-              }
-            } else if (payload && !isRecordTrashedOrDeleted(payload)) {
-              records.push(payload);
+            if (payload && !baseList.some(b => b.id === cr.record_id) && !isRecordTrashedOrDeleted(payload) && isComputerScienceEligibleRecord(payload)) {
+              baseList.push(payload);
             }
           });
-          records = records.filter(r => !isRecordTrashedOrDeleted(r));
+          records = baseList.filter(r => !isRecordTrashedOrDeleted(r));
+          sanitizeLegacyMilestoneRecords(records);
+          autoExpireClosedPendingRecords();
           try {
             localStorage.setItem("rd_pro_records_v12_exam_result_dates", JSON.stringify(records));
             localStorage.setItem(TRASH_RECORDS_STORAGE_KEY, JSON.stringify(trashedRecords));
             localStorage.setItem(TRASH_NEWS_STORAGE_KEY, JSON.stringify(trashedNews));
+            localStorage.setItem(PERM_DELETED_KEYS_STORAGE_KEY, JSON.stringify(permanentlyDeletedKeys.slice(-500)));
           } catch {}
           renderTrashBinList();
           renderMonthPills();
@@ -9914,7 +10340,7 @@
         if (showToastMsg) showToast("Cloud sync complete!");
       } catch (err) {
         console.warn("Cloud pull deferred:", err);
-        setCloudSyncBadge("Local Only", false);
+        setCloudSyncBadge("Sync Error", false, true);
       }
     }
 
@@ -9923,17 +10349,23 @@
     }
 
     async function initCloudAuthAndSync() {
-      const client = getSupabaseClient();
+      loadGlobalRemovedItems(true);
+      const client = await ensureSupabaseClient();
       if (!client) return;
       try {
         const { data } = await client.auth.getSession();
-        currentCloudUser = data?.session?.user || null;
+        const nextUser = data?.session?.user || null;
+        const prevUserId = currentCloudUser?.id || "";
+        currentCloudUser = nextUser;
         updateCloudAuthUi();
         if (currentCloudUser) {
           await pullOrPushCloudState(false);
         }
         client.auth.onAuthStateChange(async (_event, session) => {
-          currentCloudUser = session?.user || null;
+          const incomingUser = session?.user || null;
+          const switchedUser = (incomingUser?.id || "") !== (currentCloudUser?.id || "");
+          currentCloudUser = incomingUser;
+          if (switchedUser) resetWorkspaceToNeutralForUserSwitch();
           updateCloudAuthUi();
           if (currentCloudUser) await pullOrPushCloudState(false);
         });

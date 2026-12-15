@@ -91,6 +91,61 @@ function stripHtmlChrome(html = "") {
     .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, " ");
 }
 
+function extractMainArticleHtml(strippedHtml = "") {
+  let scope = String(strippedHtml || "")
+    .replace(/<header\b[^>]*>[\s\S]*?<\/header>/gi, " ")
+    .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, " ")
+    .replace(/<aside\b[^>]*>[\s\S]*?<\/aside>/gi, " ")
+    .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, " ");
+
+  const containerMatch =
+    scope.match(/<(?:article|div|section)\b[^>]*(?:entry-content|td-post-content|post-content|article-content|the-content)[^>]*>[\s\S]{300,}/i) ||
+    scope.match(/<main\b[^>]*>[\s\S]{300,}/i) ||
+    scope.match(/<article\b[^>]*>[\s\S]{300,}/i);
+  if (containerMatch) {
+    scope = containerMatch[0];
+  } else {
+    const h1Idx = scope.search(/<h1\b[^>]*>/i);
+    if (h1Idx > 0) scope = scope.slice(h1Idx);
+  }
+
+  // Strip site-wide sidebar/header ticker text if still present before "Important Dates"
+  const impIdx = scope.search(/Important\s*Dates|Short\s*Details\s*Of\s*Advt/i);
+  if (impIdx > 2500) {
+    const h1Before = scope.lastIndexOf("<h1", impIdx);
+    scope = scope.slice(h1Before > 0 ? h1Before : Math.max(0, impIdx - 1200));
+  }
+  const endCut = scope.search(/(?:Related\s*Posts|Latest\s*Posts|Disclaimer\s*:|Leave\s+a\s+Reply|Comments\s*<\/h)/i);
+  if (endCut > 250) {
+    scope = scope.slice(0, endCut);
+  }
+  return scope;
+}
+
+function normalizeExtractedDateStr(rawDate = "") {
+  const s = String(rawDate || "").trim();
+  if (!s) return "";
+  const slashMatch = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+  if (slashMatch) {
+    const dd = slashMatch[1].padStart(2, "0");
+    const mm = slashMatch[2].padStart(2, "0");
+    let yyyy = slashMatch[3];
+    if (yyyy.length === 2) yyyy = `20${yyyy}`;
+    return `${dd}/${mm}/${yyyy}`;
+  }
+  const months = {
+    jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06",
+    jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12"
+  };
+  const named = s.match(/^(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{4})$/i);
+  if (named) {
+    const dd = named[1].padStart(2, "0");
+    const mm = months[named[2].toLowerCase().slice(0, 3)] || "01";
+    return `${dd}/${mm}/${named[3]}`;
+  }
+  return s;
+}
+
 function isLandingOrCategoryUrl(rawUrl = "", portal = null) {
   try {
     const parsed = new URL(String(rawUrl).trim());
@@ -146,16 +201,19 @@ function buildKeywords(text = "") {
 }
 
 function extractStructuredMetadataFromText(visibleText = "") {
-  const txt = String(visibleText || "");
+  // Remove top marquee/ticker phrases like "Various Applications Last Date : ..." if any remain
+  const txt = String(visibleText || "")
+    .replace(/Various\s+Applications\s+Last\s+Date\s*[:\-–]?\s*\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}/gi, " ")
+    .replace(/(?:All\s+Today's\s+Updates|Last\s+Date\s+Calendar|Updates\s+Calendar)[\s\S]{0,600}?(?=Important\s*Dates|Short\s*Details|Notification\s*Out|Starting\s*Date)/i, " ");
   const datePattern = "(\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{2,4}|\\d{1,2}\\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+\\d{4})";
   const matchDate = (labelRe) => {
     const m = txt.match(new RegExp(`${labelRe}\\s*[:\\-–]?\\s*${datePattern}`, "i"));
-    return m ? m[1].trim() : "";
+    return m ? normalizeExtractedDateStr(m[1]) : "";
   };
-  const startDate = matchDate("(?:apply\\s+start(?:\\s+date)?|start\\s+date|starting\\s+date|online\\s+apply\\s+start)");
-  const deadline = matchDate("(?:last\\s*date(?:\\s+for\\s+apply(?:\\s+online)?)?|apply\\s+last\\s*date|closing\\s*date|submission\\s*deadline|last\\s*date\\s*to\\s*apply)");
-  const examDate = matchDate("(?:exam(?:ination)?\\s*date|cbt\\s*exam\\s*date|date\\s+of\\s+exam)");
-  const resultDate = matchDate("(?:result\\s*(?:declared|date|out)|merit\\s*list\\s*(?:release|date))");
+  const startDate = matchDate("(?:apply\\s+start(?:\\s+date)?|start\\s+date|starting\\s+date|online\\s+apply\\s+start|registration\\s+starts?(?:\\s+from)?)");
+  const deadline = matchDate("(?:last\\s*date(?:\\s+(?:for|to)\\s+apply(?:\\s+online)?)?|apply\\s+last\\s*date|closing\\s*date|submission\\s*deadline|form\\s+last\\s+date)");
+  const examDate = matchDate("(?:exam(?:ination)?\\s*date|cbt\\s*exam\\s*date|date\\s+of\\s+exam|written\\s+exam\\s+date)");
+  const resultDate = matchDate("(?:result\\s*(?:declared|date|out|published)|merit\\s*list\\s*(?:release|date))");
 
   let fees = "";
   const feeMatch = txt.match(/(?:general\s*(?:\/|\s*&\s*|\s+and\s+)?obc(?:\s*\/|\s*,\s*ews)?|gen\s*\/\s*obc(?:\s*\/\s*ews)?|application\s*fee)\s*[:\-–]?\s*(?:rs\.?|₹|inr)?\s*(\d{1,5})(?:\s*(?:\/-|rupees))?/i);
@@ -329,11 +387,22 @@ async function fetchSinglePortal(portal, isDelta = false) {
       const rawContent = `${post?.excerpt?.rendered || ""} ${post?.content?.rendered || ""}`;
       const excerpt = decodeHtmlEntities(post?.excerpt?.rendered || "");
       const { officialUrl, notificationUrl } = extractOfficialLinksFromHtml(rawContent);
+      const articleMeta = post?.content?.rendered
+        ? extractStructuredMetadataFromText(decodeHtmlEntities(stripHtmlChrome(post.content.rendered)))
+        : null;
       const link = String(post?.link || "").trim();
       const publishedAt = String(post?.modified || post?.date || "").trim();
       if (!isAuthenticRecruitmentTitle(title)) continue;
       if (isLandingOrCategoryUrl(link, portal)) continue;
-      posts.push({ title, link, excerpt, officialUrl, notificationUrl, publishedAt });
+      posts.push({
+        title,
+        link,
+        excerpt,
+        officialUrl,
+        notificationUrl,
+        publishedAt,
+        ...(articleMeta || {})
+      });
     }
 
     if (posts.length === 0) {
@@ -378,9 +447,10 @@ async function verifySingleUrlOnServer(targetUrl, queryText = "") {
     const isOfficialDomain = OFFICIAL_DOMAIN_RE.test(finalUrl);
     const rawHtml = (await response.text()).slice(0, 700000);
     const strippedHtml = stripHtmlChrome(rawHtml);
+    const articleHtml = extractMainArticleHtml(strippedHtml);
     const titleTag = decodeHtmlEntities(rawHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
     const h1Text = decodeHtmlEntities(strippedHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "");
-    const visibleText = decodeHtmlEntities(strippedHtml);
+    const visibleText = decodeHtmlEntities(articleHtml);
     const rawMeta = rawHtml.slice(0, 12000).replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ");
     const lowerText = `${titleTag} ${h1Text} ${visibleText} ${finalUrl} ${isOfficialDomain ? decodeHtmlEntities(rawMeta) : ""}`
       .toLowerCase()
@@ -402,7 +472,7 @@ async function verifySingleUrlOnServer(targetUrl, queryText = "") {
       }
     }
 
-    const { officialUrl, notificationUrl } = extractOfficialLinksFromHtml(strippedHtml);
+    const { officialUrl, notificationUrl } = extractOfficialLinksFromHtml(articleHtml);
     const extracted = extractStructuredMetadataFromText(visibleText);
     const pubDateMatch =
       rawHtml.match(/<meta[^>]+property=["']article:(?:modified_time|published_time)["'][^>]+content=["']([^"']+)["']/i) ||

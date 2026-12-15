@@ -34,7 +34,7 @@ const PORTAL_ENDPOINTS = [
     mode: "html",
     searchHtmlUrl: (q) => `https://sarkarihub.net/?s=${q}`,
     allowedHosts: ["sarkarihub.net", "www.sarkarihub.net"],
-    rejectPathRe: /^\/(tools\/|privacy|contact|about|disclaimer|terms|category\/|tag\/|$)/i
+    rejectPathRe: /^\/(tools\/|news\/|privacy|contact|about|disclaimer|terms|category\/|tag\/|$)/i
   },
   {
     name: "ADDA247",
@@ -63,7 +63,7 @@ const RECRUITMENT_KEYWORDS =
   /(recruitment|vacancy|vacancies|exam|admit card|result|answer key|gate|ssc|rrb|ibps|drdo|isro|bhel|bel|nic|barc|nhpc|rcfl|tnpsc|upsssc|bpsc|uppsc|assistant|engineer|officer|apprentice|admission|notification|online form|date\s*sheet|datesheet|time\s*table|timetable|intermediate|12th|10th|matric|board\s*exam|cbse|bseb|up\s*board)/i;
 
 const NON_NOTIFICATION_GUIDE_RE =
-  /\b(without\s+gate|complete\s+list\s+of|complete\s+guide|last\s*minute\s*tips|preparation\s+tips|career\s+tips|top\s+colleges|how\s+to\s+prepare|microsoft\s+outage|kanya\s+utthan\s+yojana|daily\s+\d+\s+minutes|meditation|rank\s*predictor|classroom\s+course|flexi\s+classroom|best\s+books)\b/i;
+  /\b(without\s+gate|complete\s+list\s+of|complete\s+guide|last\s*minute\s*tips|preparation\s+tips|career\s+tips|top\s+colleges|how\s+to\s+prepare|microsoft\s+outage|kanya\s+utthan\s+yojana|education\s+news\s+today|daily\s+\d+\s+minutes|meditation|rank\s*predictor|classroom\s+course|flexi\s+classroom|best\s+books)\b/i;
 
 const AGGREGATOR_HOST_RE =
   /(sarkarinetwork\.com|sarkari\.network|sarkariresult\.|sarkariresulttools\.|sarkarirojgar\.|sarkarihub\.|adda247\.com|bankersadda\.com|madeeasy\.in|madeeasyprime\.com|resultbharat\.com|testbook\.com|youtube\.com|youtu\.be|google\.com|t\.me|whatsapp\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|linkedin\.com|play\.google\.com|apple\.com)/i;
@@ -256,7 +256,7 @@ function extractPostsFromHtml(html, portal) {
   return posts;
 }
 
-async function fetchPortalHtmlFallback(portal, customUrl = "") {
+async function fetchPortalHtmlFallback(portal, customUrl = "", limit = 20) {
   const targetUrl = customUrl || portal.url;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 4500);
@@ -274,7 +274,7 @@ async function fetchPortalHtmlFallback(portal, customUrl = "") {
       return { name: portal.name, url: portal.url, ok: false, status: response.status, via: "html-fallback", posts: [] };
     }
     const html = await response.text();
-    const posts = extractPostsFromHtml(html, portal);
+    const posts = extractPostsFromHtml(html, portal).slice(0, limit);
     return {
       name: portal.name,
       url: portal.url,
@@ -296,14 +296,18 @@ async function fetchPortalHtmlFallback(portal, customUrl = "") {
   }
 }
 
-async function fetchSinglePortal(portal) {
+async function fetchSinglePortal(portal, isDelta = false) {
+  const postLimit = isDelta ? 5 : 15;
   if (portal.mode === "html" || !portal.wpApi) {
-    return await fetchPortalHtmlFallback(portal);
+    return await fetchPortalHtmlFallback(portal, "", postLimit);
   }
+  const wpEndpoint = isDelta
+    ? `${portal.wpApi.split("?")[0]}?per_page=5&_fields=id,date,modified,link,title,excerpt`
+    : portal.wpApi;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 4200);
   try {
-    const response = await fetch(portal.wpApi, {
+    const response = await fetch(wpEndpoint, {
       signal: controller.signal,
       headers: {
         "User-Agent": BROWSER_UA,
@@ -312,11 +316,11 @@ async function fetchSinglePortal(portal) {
     });
     clearTimeout(timeoutId);
     if (!response.ok) {
-      return await fetchPortalHtmlFallback(portal);
+      return await fetchPortalHtmlFallback(portal, "", postLimit);
     }
     const rawPosts = await response.json();
     if (!Array.isArray(rawPosts)) {
-      return await fetchPortalHtmlFallback(portal);
+      return await fetchPortalHtmlFallback(portal, "", postLimit);
     }
 
     const posts = [];
@@ -326,18 +330,19 @@ async function fetchSinglePortal(portal) {
       const excerpt = decodeHtmlEntities(post?.excerpt?.rendered || "");
       const { officialUrl, notificationUrl } = extractOfficialLinksFromHtml(rawContent);
       const link = String(post?.link || "").trim();
+      const publishedAt = String(post?.modified || post?.date || "").trim();
       if (!isAuthenticRecruitmentTitle(title)) continue;
       if (isLandingOrCategoryUrl(link, portal)) continue;
-      posts.push({ title, link, excerpt, officialUrl, notificationUrl });
+      posts.push({ title, link, excerpt, officialUrl, notificationUrl, publishedAt });
     }
 
     if (posts.length === 0) {
-      return await fetchPortalHtmlFallback(portal);
+      return await fetchPortalHtmlFallback(portal, "", postLimit);
     }
-    return { name: portal.name, url: portal.url, ok: true, status: 200, via: "wp-api", posts };
+    return { name: portal.name, url: portal.url, ok: true, status: 200, via: isDelta ? "wp-delta" : "wp-api", posts };
   } catch {
     clearTimeout(timeoutId);
-    return await fetchPortalHtmlFallback(portal);
+    return await fetchPortalHtmlFallback(portal, "", postLimit);
   }
 }
 
@@ -399,6 +404,11 @@ async function verifySingleUrlOnServer(targetUrl, queryText = "") {
 
     const { officialUrl, notificationUrl } = extractOfficialLinksFromHtml(strippedHtml);
     const extracted = extractStructuredMetadataFromText(visibleText);
+    const pubDateMatch =
+      rawHtml.match(/<meta[^>]+property=["']article:(?:modified_time|published_time)["'][^>]+content=["']([^"']+)["']/i) ||
+      rawHtml.match(/<time[^>]+datetime=["']([^"']+)["']/i) ||
+      rawHtml.match(/"date(?:Modified|Published)"\s*:\s*"([^"]+)"/i);
+    const publishedAt = pubDateMatch ? pubDateMatch[1].trim() : "";
     const hasNotificationSignals =
       isOfficialDomain ||
       Boolean(notificationUrl || officialUrl || extracted.deadline || extracted.examDate || extracted.vacancy) ||
@@ -411,6 +421,7 @@ async function verifySingleUrlOnServer(targetUrl, queryText = "") {
       title: h1Text || titleTag,
       officialUrl: officialUrl || (isOfficialDomain ? finalUrl : ""),
       notificationUrl,
+      publishedAt,
       deadline: extracted.deadline,
       startDate: extracted.startDate,
       examDate: extracted.examDate,
@@ -540,14 +551,19 @@ export default async function handler(req, res) {
     return res.status(200).json(result);
   }
 
-  res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=900");
+  const mode = (urlObj.searchParams.get("mode") || "full").toLowerCase();
+  const isDelta = mode === "delta";
+  res.setHeader(
+    "Cache-Control",
+    isDelta ? "s-maxage=900, stale-while-revalidate=600" : "s-maxage=1800, stale-while-revalidate=900"
+  );
   const singlePortalName = String(urlObj.searchParams.get("portal") || "").toUpperCase().trim();
   const targetEndpoints = singlePortalName
     ? PORTAL_ENDPOINTS.filter((p) => p.name === singlePortalName)
     : PORTAL_ENDPOINTS;
 
   const settledResults = await Promise.allSettled(
-    targetEndpoints.map((portal) => fetchSinglePortal(portal))
+    targetEndpoints.map((portal) => fetchSinglePortal(portal, isDelta))
   );
 
   const portals = settledResults.map((item, idx) => {

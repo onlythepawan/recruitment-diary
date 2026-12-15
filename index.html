@@ -115,7 +115,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F4F7FC] text-slate-800 dark:bg-[#070B19] dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
+<body class="bg-[#F4F7FC] text-slate-800 dark:bg-[#070B19] dark:text-slate-100 min-h-screen pb-28 transition-colors duration-300">
 
   <!-- ==================== STICKY ROOM 1: PRIMARY TOP BAR ==================== -->
   <header class="sticky top-0 z-40 min-h-14 bg-white/75 dark:bg-slate-900/75 glass-surface border-b border-indigo-100/80 dark:border-indigo-500/20 shadow-[0_6px_30px_-8px_rgba(99,102,241,0.16)] flex items-center py-1.5">
@@ -4911,6 +4911,8 @@
         if (/madeeasy\.in$/i.test(host) && /(\.aspx$|coursedetail|faculty-panel|solutions_pdf|^\/(exams\/(ese|gate|psus)\/?$|whats-new\/?$|home\/))/i.test(path)) {
           return true;
         }
+        if (/sarkarihub\.net$/i.test(host) && /^\/news\//i.test(path)) return true;
+        if (/(education-news-today|kanya-utthan|bbose)/i.test(path)) return true;
         if (/adda247\.com$/i.test(host)) {
           if (!/^\/(jobs|exams|engineering-jobs|teaching-jobs-exam)\//i.test(path)) return true;
           const segs = path.split("/").filter(Boolean);
@@ -5461,7 +5463,25 @@
       return isValidHttpUrl(url) && !/google\.com\/search/i.test(url);
     }
 
-    function buildRecordFromPortalLink(cleanTitle, fullUrl, portal, viaLabel = "", contextText = "", officialUrlOverride = "") {
+    function formatPortalTimestampIst(rawIso = "") {
+      if (!rawIso) return "";
+      const ts = Date.parse(rawIso);
+      if (!ts || Number.isNaN(ts)) return "";
+      try {
+        return new Date(ts).toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch {
+        return new Date(ts).toLocaleString("en-IN");
+      }
+    }
+
+    function buildRecordFromPortalLink(cleanTitle, fullUrl, portal, viaLabel = "", contextText = "", officialUrlOverride = "", publishedAtIso = "") {
       const todayStr = new Date().toLocaleDateString("en-IN");
       const rawIncomingTitle = normalizeRecruitmentTitle(cleanTitle) || cleanTitle;
       const milestoneType = detectLifecycleMilestoneType(`${rawIncomingTitle} ${contextText}`);
@@ -5519,6 +5539,8 @@
         admitCardFlag: milestoneType === "ADMIT_CARD",
         answerKeyFlag: milestoneType === "ANSWER_KEY",
         resultFlag: milestoneType === "RESULT",
+        publishedAt: publishedAtIso || "",
+        publishedAtLabel: formatPortalTimestampIst(publishedAtIso),
         remarks: `Live Fetched from ${portal.name}${viaLabel ? ` (${viaLabel})` : ""} on ${todayStr}`
       };
     }
@@ -5967,18 +5989,22 @@
         ];
       }
 
+      const portalTs = incomingItem.publishedAt ? Date.parse(incomingItem.publishedAt) : NaN;
+      const validPortalTs = portalTs && !Number.isNaN(portalTs) ? portalTs : Date.now();
+      const displayTime = formatPortalTimestampIst(incomingItem.publishedAt) || existingRec.publishedAtLabel || new Date(validPortalTs).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
       const changed = upsertLatestApplicationNotification(existingRec.id, {
         id: notifKey,
         recordId: existingRec.id,
         type: "portal_update",
         tag: updateTag,
         portal: (existingRec.portal || sourcePortalName || "SARKARI NETWORK").toUpperCase(),
-        title: existingRec.title,
+        title: incomingTitle || existingRec.title,
         lines: lines,
         message: lines.join("\n"),
         url: existingRec.detailsUrl || incomingItem.detailsUrl,
-        timestampMs: Date.now(),
-        createdAt: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }),
+        timestampMs: validPortalTs,
+        createdAt: displayTime,
         read: false,
         starred: false
       });
@@ -6903,7 +6929,7 @@
     function loadInitialData() {
       const STORAGE_KEY = "rd_pro_records_v12_exam_result_dates";
       const MASTER_SYNC_REV_KEY = "rd_pro_master_rev_v1";
-      const CURRENT_MASTER_REV = "2026-12-15-v5";
+      const CURRENT_MASTER_REV = "2026-12-15-v6";
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         const savedRev = localStorage.getItem(MASTER_SYNC_REV_KEY) || "";
@@ -6936,6 +6962,9 @@
             });
             parsed.forEach(p => {
               if (p && p.id && p.title && !masterMap.has(p.id) && !isRecordTrashedOrDeleted(p) && isComputerScienceEligibleRecord(p)) {
+                if (/(sarkarihub\.net\/news\/|education-news-today|bbose|kanya-utthan)/i.test(`${p.detailsUrl || ""} ${p.title || ""}`)) {
+                  return;
+                }
                 const safeLinks = getSafeCardLinks(p);
                 merged.push({
                   ...p,
@@ -7227,7 +7256,7 @@
         jobs: "JOB APPLICATIONS",
         admissions: "ADMISSION APPLICATIONS",
         submitted: "SUBMITTED APPLICATIONS",
-        results: "RECRUITMENT NEWS & UPDATES (LATEST FIRST)"
+        results: "NEWS & UPDATES"
       };
       return titles[tabKey] || "ALL APPLICATIONS";
     }
@@ -7635,12 +7664,23 @@
       await fetchAllPortalsDirectlyInBrowser(true, "", [target]);
     }
 
+    const DELTA_SYNC_TS_KEY = "rd_pro_last_delta_sync_ts_v1";
+    const DELTA_SYNC_INTERVAL_MS = 15 * 60 * 1000;
+
+    function checkAndTriggerDeltaSync(force = false) {
+      if (isFetchingLivePortals || document.hidden) return;
+      let lastTs = 0;
+      try { lastTs = Number(localStorage.getItem(DELTA_SYNC_TS_KEY) || "0"); } catch {}
+      const nowMs = Date.now();
+      if (!force && lastTs && (nowMs - lastTs) < DELTA_SYNC_INTERVAL_MS) return;
+      try { localStorage.setItem(DELTA_SYNC_TS_KEY, String(nowMs)); } catch {}
+      fetchAllPortalsDirectlyInBrowser(false, "15m Delta", null, true);
+    }
+
     function checkAndTriggerBlockedOrUnfetchedPortals() {
-      if (isFetchingLivePortals) return;
-      const now = new Date();
-      const nowMs = now.getTime();
+      if (isFetchingLivePortals || document.hidden) return;
+      const nowMs = Date.now();
       const allSources = [...DEFAULT_PORTAL_SOURCES, ...customPortalSources];
-      const dailySuccessMap = getDailyPortalSuccessMap();
 
       const dueRetryPortals = allSources.filter(src => {
         if (isPortalSyncPaused(src.url)) return false;
@@ -7649,24 +7689,7 @@
       });
 
       if (dueRetryPortals.length > 0) {
-        fetchAllPortalsDirectlyInBrowser(false, "Auto-Retry", dueRetryPortals);
-        return;
-      }
-
-      const isAfter6AM = now.getHours() >= 6;
-      if (isAfter6AM) {
-        const neverSucceededToday = allSources.filter(src => {
-          if (isPortalSyncPaused(src.url)) return false;
-          if (dailySuccessMap[src.url]) return false;
-          const diag = portalFetchDiagnostics[src.url];
-          if (diag && (diag.state === "fetching" || diag.state === "stopped")) return false;
-          if (diag && diag.state === "failed" && diag.nextRetryAt && nowMs < diag.nextRetryAt) return false;
-          return true;
-        });
-
-        if (neverSucceededToday.length > 0) {
-          fetchAllPortalsDirectlyInBrowser(false, "Daily Guarantee", neverSucceededToday);
-        }
+        fetchAllPortalsDirectlyInBrowser(false, "Auto-Retry", dueRetryPortals, true);
       }
     }
 
@@ -7680,7 +7703,7 @@
       await fetchAllPortalsDirectlyInBrowser(true, "", failedList);
     }
 
-    async function fetchAllPortalsDirectlyInBrowser(isManualClick = false, slotLabel = "", targetPortalsOverride = null) {
+    async function fetchAllPortalsDirectlyInBrowser(isManualClick = false, slotLabel = "", targetPortalsOverride = null, isDeltaMode = false) {
       if (isFetchingLivePortals) {
         if (isManualClick) showToast("Already syncing live portals, please wait...");
         return;
@@ -7732,12 +7755,17 @@
         let serverApiHandledUrls = new Set();
         if (/^https?:$/i.test(window.location.protocol)) {
           try {
-            const singlePortalQuery = (Array.isArray(targetPortalsOverride) && targetPortalsOverride.length === 1)
-              ? `?portal=${encodeURIComponent(targetPortalsOverride[0].name)}`
-              : "";
+            const qsParts = [];
+            if (Array.isArray(targetPortalsOverride) && targetPortalsOverride.length === 1) {
+              qsParts.push(`portal=${encodeURIComponent(targetPortalsOverride[0].name)}`);
+            }
+            if (isDeltaMode && !isManualClick) {
+              qsParts.push("mode=delta");
+            }
+            const queryStr = qsParts.length ? `?${qsParts.join("&")}` : "";
             const srvCtrl = new AbortController();
             const srvTimer = setTimeout(() => srvCtrl.abort(), 9500);
-            const srvRes = await fetch(`/api/fetch-portals${singlePortalQuery}`, { signal: srvCtrl.signal });
+            const srvRes = await fetch(`/api/fetch-portals${queryStr}`, { signal: srvCtrl.signal });
             clearTimeout(srvTimer);
             if (srvRes.ok) {
               const srvData = await srvRes.json();
@@ -7746,6 +7774,7 @@
                 const sortedServerPortals = [...srvData.portals].sort(
                   (a, b) => getPortalPriorityRank(a.name) - getPortalPriorityRank(b.name)
                 );
+                let verifyBudgetRemaining = isManualClick ? 12 : 4;
                 for (const pResult of sortedServerPortals) {
                   const matchedSrc = portalsToFetch.find(s => s.name === pResult.name || s.url === pResult.url);
                   if (!matchedSrc) continue;
@@ -7754,7 +7783,7 @@
                     for (const rawPost of pResult.posts) {
                       if (!isAuthenticNotificationHeadline(rawPost.title)) continue;
                       const bestOfficial = rawPost.officialUrl || rawPost.notificationUrl || "";
-                      const candidateRec = buildRecordFromPortalLink(rawPost.title, rawPost.link, matchedSrc, "Vercel-API", rawPost.excerpt || "", bestOfficial);
+                      const candidateRec = buildRecordFromPortalLink(rawPost.title, rawPost.link, matchedSrc, "Vercel-API", rawPost.excerpt || "", bestOfficial, rawPost.publishedAt || "");
                       if (!isDirectPortalArticleUrl(candidateRec.detailsUrl)) continue;
                       if (!isComputerScienceEligibleRecord(candidateRec) || isRecordTrashedOrDeleted(candidateRec)) continue;
                       const incomingMilestone = candidateRec.incomingMilestoneType || detectLifecycleMilestoneType(candidateRec.rawAnnouncementTitle || candidateRec.title);
@@ -7763,8 +7792,10 @@
                       if (matchedExisting) {
                         if (notifyOrUpdateExistingApplication(matchedExisting, candidateRec, matchedSrc.name)) pNew++;
                       } else {
+                        if (verifyBudgetRemaining <= 0) continue;
                         const fp = getCoreApplicationFingerprint(candidateRec.title);
                         if (fp && fingerprintSet.has(fp)) continue;
+                        verifyBudgetRemaining--;
                         const verifiedOk = await verifyUrlLive(candidateRec.detailsUrl, extractVerificationKeywords(candidateRec.title));
                         if (!verifiedOk) continue;
                         const meta = verifiedUrlMetaCache.get(candidateRec.detailsUrl);
@@ -7899,11 +7930,6 @@
 
         if (stopFetchingRequested) {
           return;
-        }
-
-        const cloudRes = await fallbackToCloudSyncedJson();
-        if (cloudRes.added > 0) {
-          addedCount += cloudRes.added;
         }
 
         const activeSlot = getActiveCalendarSlot(new Date());
@@ -8126,20 +8152,46 @@
       seedUpdates.forEach(pushEntry);
 
       records.forEach((r) => {
-        if (r.resultFlag || r.admitCardFlag || r.answerKeyFlag) {
-          const dParsed = parseIndianDate(r.resultDate) || parseIndianDate(r.exam) || parseIndianDate(r.deadline);
-          const tag = r.resultFlag ? "RESULT DECLARED" : (r.admitCardFlag ? "ADMIT CARD OUT" : "ANSWER KEY OUT");
-          const detailDate = r.resultFlag ? (r.resultDate && r.resultDate !== "-" ? `Result Date: ${r.resultDate}` : "") : (r.exam && r.exam !== "-" ? `Exam Date: ${r.exam}` : "");
+        const isAdmissionNews = r.category === "ADMISSION" && /(dec26|jan27)/i.test(r.month || "");
+        const isScheduleNews = /schedule|time\s*table|exam\s*date/i.test(`${r.remarks || ""} ${r.title || ""}`);
+        if (r.resultFlag || r.admitCardFlag || r.answerKeyFlag || isAdmissionNews || isScheduleNews) {
+          const dParsed = (r.publishedAt && Date.parse(r.publishedAt))
+            ? new Date(Date.parse(r.publishedAt))
+            : (parseIndianDate(r.resultDate) || parseIndianDate(r.exam) || parseIndianDate(r.start) || parseIndianDate(r.deadline));
+          let tag = "NEW UPDATE";
+          let exactSummary = "";
+          if (r.resultFlag) {
+            tag = /merit/i.test(`${r.title} ${r.remarks}`) ? "MERIT LIST OUT" : "RESULT DECLARED";
+            const rd = r.resultDate && r.resultDate !== "-" ? ` on ${r.resultDate}` : "";
+            exactSummary = `Result / Scorecard has been released for ${r.title}${rd}. Click View Card for status & official links.`;
+          } else if (r.admitCardFlag) {
+            tag = "ADMIT CARD OUT";
+            const ex = r.exam && r.exam !== "-" ? ` (Exam Date: ${r.exam})` : "";
+            exactSummary = `Admit Card / Hall Ticket has been released for ${r.title}${ex}. Download directly via official link.`;
+          } else if (r.answerKeyFlag) {
+            tag = "ANSWER KEY OUT";
+            const ex = r.exam && r.exam !== "-" ? ` (Exam Held: ${r.exam})` : "";
+            exactSummary = `Official Answer Key & Response Sheet released for ${r.title}${ex}.`;
+          } else if (isAdmissionNews) {
+            tag = "ADMISSION UPDATE";
+            const dl = r.deadline && r.deadline !== "-" ? `Last Date: ${r.deadline}` : "Check dates on card";
+            exactSummary = `Admission notification & online form open for ${r.title} (${dl}).`;
+          } else {
+            tag = "EXAM SCHEDULE";
+            const ex = r.exam && r.exam !== "-" ? `Exam Date: ${r.exam}` : (r.deadline && r.deadline !== "-" ? `Closing: ${r.deadline}` : "Schedule updated");
+            exactSummary = `Examination / process schedule updated for ${r.title} (${ex}).`;
+          }
+          const origDateLabel = r.publishedAtLabel || (r.resultFlag && r.resultDate && r.resultDate !== "-" ? r.resultDate : (r.exam && r.exam !== "-" ? r.exam : (r.start && r.start !== "-" ? r.start : r.month)));
           pushEntry({
             id: `rec-news-${r.id}`,
             recordId: r.id,
             tag,
             title: r.title,
-            summary: `${r.remarks || "Latest official update available."}${detailDate ? ` (${detailDate})` : ""}`,
+            summary: exactSummary,
             portal: r.detailsUrl ? inferPortalNameFromUrl(r.detailsUrl, r.portal) : (r.portal || "SARKARI NETWORK"),
             url: r.detailsUrl || r.applyUrl || "",
-            createdAt: (r.resultDate && r.resultDate !== "-") ? r.resultDate : ((r.exam && r.exam !== "-") ? r.exam : r.month),
-            ts: dParsed ? dParsed.getTime() : Date.parse("2026-10-01T10:00:00+05:30")
+            createdAt: origDateLabel,
+            ts: (dParsed && !Number.isNaN(dParsed.getTime())) ? dParsed.getTime() : Date.parse("2026-10-01T10:00:00+05:30")
           });
         }
       });
@@ -8202,9 +8254,13 @@
             const linked = records.find(r => r.id === item.recordId);
             const tagCls = /MERIT|RESULT/i.test(item.tag)
               ? "bg-purple-600 text-white"
-              : /ADMIT/i.test(item.tag)
+              : /ADMIT\s*CARD/i.test(item.tag)
               ? "bg-sky-600 text-white"
-              : /EXTENDED/i.test(item.tag)
+              : /ADMISSION/i.test(item.tag)
+              ? "bg-indigo-600 text-white"
+              : /SCHEDULE|EXAM\s*DATE/i.test(item.tag)
+              ? "bg-teal-600 text-white"
+              : /EXTENDED|ALERT/i.test(item.tag)
               ? "bg-amber-600 text-white"
               : "bg-emerald-600 text-white";
             return `
@@ -8262,8 +8318,8 @@
       return `
         <article id="rec-card-${rec.id}" class="soft-glow-card rounded-2xl border ${theme.cardBorder} ${theme.cardBg} ${rec.pinned ? "ring-2 ring-indigo-400/80 dark:ring-indigo-400/70" : ""} glass-surface p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
           <div>
-            <div class="flex items-center justify-between gap-1.5 mb-2 min-h-[22px]">
-              <div class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
+            <div class="flex items-start justify-between gap-1.5 mb-2 min-h-[22px]">
+              <div class="flex flex-wrap items-center gap-1 min-w-0">
                 ${rec.pinned ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight bg-indigo-600 text-white shadow-2xs">Pinned</span>` : ""}
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight bg-indigo-50/75 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50">${escapeHtml(rec.category)}</span>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight bg-sky-50/75 dark:bg-sky-950/45 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">${escapeHtml(rec.stream)}</span>
@@ -8527,13 +8583,13 @@
       let lastFingerprint = getRealtimeStateFingerprint();
 
       silentSyncTimerId = setInterval(() => {
+        if (document.hidden) return;
         const calDropdown = document.getElementById("calendar-fetch-dropdown");
         if (calDropdown && !calDropdown.classList.contains("hidden")) {
           renderLiveCalendarClockAndSlots();
           renderPortalFetchDiagnostics();
         }
-        checkAndTriggerScheduledSlotFetch();
-        checkAndTriggerBlockedOrUnfetchedPortals();
+        checkAndTriggerDeltaSync(false);
 
         const expiredChanged = autoExpireClosedPendingRecords();
         const currentFingerprint = getRealtimeStateFingerprint();
@@ -8542,7 +8598,7 @@
           renderMonthPills();
           renderApp();
         }
-      }, 1000);
+      }, 15000);
 
       window.addEventListener("storage", (e) => {
         if (e.key === "rd_pro_records_v12_exam_result_dates") {
@@ -8560,7 +8616,7 @@
       });
 
       window.addEventListener("online", () => {
-        checkAndTriggerBlockedOrUnfetchedPortals();
+        checkAndTriggerDeltaSync(false);
       });
 
       document.addEventListener("visibilitychange", () => {
@@ -8572,7 +8628,7 @@
             renderMonthPills();
             renderApp();
           }
-          checkAndTriggerBlockedOrUnfetchedPortals();
+          checkAndTriggerDeltaSync(false);
         }
       });
     }
@@ -9354,8 +9410,8 @@
       navigateTo("dashboard");
       setTimeout(() => {
         verifyAndRepairAllRecordsBatch(false);
-        checkAndTriggerScheduledSlotFetch();
-      }, 1800);
+        checkAndTriggerDeltaSync(false);
+      }, 3500);
     }
 
     if (document.readyState === "loading") {

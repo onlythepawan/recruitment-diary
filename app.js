@@ -6141,31 +6141,6 @@
       return null;
     }
 
-    async function refreshAuthProviderSettings(force = false) {
-      if (authProviderSettingsCache && !force) return authProviderSettingsCache;
-      try {
-        const res = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
-          headers: { apikey: SUPABASE_KEY }
-        });
-        if (res.ok) {
-          authProviderSettingsCache = await res.json();
-        }
-      } catch (_err) {}
-      const pill = document.getElementById("cloud-google-status-pill");
-      if (pill && (authProviderSettingsCache && authProviderSettingsCache.external)) {
-        const googleOn = Boolean(authProviderSettingsCache.external.google);
-        pill.classList.remove("hidden");
-        if (googleOn) {
-          pill.textContent = "Ready";
-          pill.className = "px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 text-[9px] font-bold";
-        } else {
-          pill.textContent = "Disabled in Supabase";
-          pill.className = "px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 text-[9px] font-bold";
-        }
-      }
-      return authProviderSettingsCache;
-    }
-
     function setCloudAuthFeedback(msg, tone = "error") {
       const fb = document.getElementById("cloud-auth-feedback");
       if (!fb) return;
@@ -6216,7 +6191,6 @@
       if (m) m.classList.remove("hidden");
       setCloudAuthMode(currentCloudAuthMode);
       updateCloudAuthUi();
-      refreshAuthProviderSettings(true);
     }
 
     function closeCloudAuthModal() {
@@ -6297,34 +6271,6 @@
           : "Connected • Ready to sync";
       }
       renderSystemHealthUi();
-    }
-
-    async function signInWithGoogleCloud() {
-      const client = await ensureSupabaseClient();
-      if (!client) {
-        setCloudAuthFeedback("Cloud SDK failed to load. Check internet connection and retry.", "error");
-        return;
-      }
-      setCloudAuthFeedback("");
-      const settings = await refreshAuthProviderSettings(true);
-      if (settings && settings.external && settings.external.google !== true) {
-        setCloudAuthFeedback(
-          "Google OAuth is disabled in Supabase (would return 400). Use Email & Password below right now, or enable Google Provider + Client ID/Secret in Supabase Dashboard -> Authentication -> Providers.",
-          "error"
-        );
-        return;
-      }
-      try {
-        const { error } = await client.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: window.location.origin + "/" }
-        });
-        if (error) {
-          setCloudAuthFeedback(error.message || "Google sign-in error.", "error");
-        }
-      } catch (err) {
-        setCloudAuthFeedback((err && err.message) || "Unable to start Google Sign-In.", "error");
-      }
     }
 
     async function resendCloudConfirmation() {

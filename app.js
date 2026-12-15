@@ -4105,11 +4105,11 @@
       if (statusSelect) {
         const currentStatus = statusSelect.value || "ALL";
         const statusOptions = [
-          { val: "ALL", label: "STATUS: ALL", count: records.length },
-          { val: "Pending", label: "PENDING APPLICATIONS", count: records.filter(r => r.status === "Pending").length },
-          { val: "Skipped", label: "SKIPPED APPLICATIONS", count: records.filter(r => r.status === "Skipped").length },
-          { val: "Submitted", label: "RESULT PENDING APPLICATIONS", count: records.filter(r => r.status === "Submitted").length },
-          { val: "Qualified", label: "QUALIFIED APPLICATIONS", count: records.filter(r => r.status === "Qualified").length }
+          { val: "ALL", label: "APPLICATION: ALL", count: records.length },
+          { val: "Pending", label: "PENDING APPLICATION", count: records.filter(r => r.status === "Pending").length },
+          { val: "Skipped", label: "SKIPPED APPLICATION", count: records.filter(r => r.status === "Skipped").length },
+          { val: "Submitted", label: "SUBMITTED APPLICATION", count: records.filter(r => r.status === "Submitted").length },
+          { val: "Qualified", label: "QUALIFIED APPLICATION", count: records.filter(r => r.status === "Qualified").length }
         ];
         statusSelect.innerHTML = statusOptions.map(opt => {
           return `<option value="${opt.val}" ${currentStatus === opt.val ? "selected" : ""}>${opt.label} (${opt.count})</option>`;

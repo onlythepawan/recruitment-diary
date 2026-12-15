@@ -287,6 +287,7 @@
     let currentMonth = "ALL";
     let urgentOnlyFilter = false;
     let quickChipFilter = "ALL";
+    let quickTrackFilter = "ALL";
     let newsChipFilter = "ALL";
     let notifPriorityFilter = "ALL";
     let userPrefs = {
@@ -491,17 +492,25 @@
     }
 
     function setQuickChipFilter(val) {
-      quickChipFilter = (quickChipFilter === val && val !== "ALL") ? "ALL" : (val || "ALL");
+      if (!val || val === "ALL") {
+        quickChipFilter = "ALL";
+        quickTrackFilter = "ALL";
+      } else {
+        quickChipFilter = (quickChipFilter === val) ? "ALL" : val;
+      }
       renderApp();
     }
 
-    function setQuickAppStatus(statusVal) {
-      const stEl = document.getElementById("filter-status");
-      if (stEl) stEl.value = statusVal || "ALL";
-      if ((statusVal || "ALL") === "ALL" && quickChipFilter !== "ALL") {
-        quickChipFilter = "ALL";
-      }
+    function setQuickTrackFilter(val) {
+      quickTrackFilter = (quickTrackFilter === val || !val || val === "ALL") ? "ALL" : val;
       renderApp();
+    }
+
+    function isTechRecord(rec) {
+      if (!rec) return false;
+      if (rec.stream === "TECH_PG" || rec.stream === "TECH_UG" || rec.stream === "ENGG_CS" || rec.stream === "ENGG") return true;
+      const qual = `${getEligibilityLabel(rec)} ${rec.eligibility || ""} ${rec.title || ""}`.toLowerCase();
+      return /\b(b\.?tech|b\.?e\.?|m\.?tech|m\.?e\.?|bca|mca|b\.?sc\s*(?:it|cs|computer)|m\.?sc\s*(?:it|cs|computer)|computer\s*science|cse|cs\s*\/\s*it|cs\/it|information\s*technology|gate\s*cs|scientist\s*\/?\s*engineer|software)\b/i.test(qual);
     }
 
     function setNewsChipFilter(val) {
@@ -532,36 +541,17 @@
         return;
       }
 
-      const statusVal = (document.getElementById("filter-status") ? document.getElementById("filter-status").value : "") || "ALL";
-      const appActive = quickChipFilter === "ALL";
-      const jobsActive = quickChipFilter === "JOB";
-      const admActive = quickChipFilter === "ADMISSION";
-      const selectCls = appActive || statusVal !== "ALL"
-        ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-        : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700";
+      const mkBtnCls = (active) => active
+        ? "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition whitespace-nowrap shrink-0 bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+        : "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition whitespace-nowrap shrink-0 bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700";
 
+      const allActive = quickChipFilter === "ALL" && quickTrackFilter === "ALL";
       bar.innerHTML = `
-        <select
-          id="quick-app-type-select"
-          onchange="setQuickAppStatus(this.value)"
-          aria-label="Application Type"
-          class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer focus:outline-none shrink-0 ${selectCls}"
-        >
-          <option value="ALL" class="bg-white text-slate-800" ${statusVal === "ALL" ? "selected" : ""}>Applications</option>
-          <option value="Pending" class="bg-white text-slate-800" ${statusVal === "Pending" ? "selected" : ""}>Pending Application</option>
-          <option value="Skipped" class="bg-white text-slate-800" ${statusVal === "Skipped" ? "selected" : ""}>Skipped Application</option>
-          <option value="Submitted" class="bg-white text-slate-800" ${statusVal === "Submitted" ? "selected" : ""}>Submitted Application</option>
-        </select>
-        <button type="button" onclick="setQuickChipFilter('JOB')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap shrink-0 ${
-          jobsActive
-            ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-            : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700"
-        }">Jobs</button>
-        <button type="button" onclick="setQuickChipFilter('ADMISSION')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap shrink-0 ${
-          admActive
-            ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-            : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700"
-        }">Admissions</button>
+        <button type="button" id="chip-cat-all" onclick="setQuickChipFilter('ALL')" class="${mkBtnCls(allActive)}">All</button>
+        <button type="button" id="chip-cat-job" onclick="setQuickChipFilter('JOB')" class="${mkBtnCls(quickChipFilter === "JOB")}">Job</button>
+        <button type="button" id="chip-cat-adm" onclick="setQuickChipFilter('ADMISSION')" class="${mkBtnCls(quickChipFilter === "ADMISSION")}">Admission</button>
+        <button type="button" id="chip-track-tech" onclick="setQuickTrackFilter('TECH')" class="${mkBtnCls(quickTrackFilter === "TECH")}">Tech</button>
+        <button type="button" id="chip-track-nontech" onclick="setQuickTrackFilter('NONTECH')" class="${mkBtnCls(quickTrackFilter === "NONTECH")}">Non-Tech</button>
       `;
     }
 
@@ -3958,6 +3948,8 @@
 
         if (quickChipFilter === "JOB" && rec.category !== "JOB") return false;
         if (quickChipFilter === "ADMISSION" && rec.category !== "ADMISSION") return false;
+        if (quickTrackFilter === "TECH" && !isTechRecord(rec)) return false;
+        if (quickTrackFilter === "NONTECH" && isTechRecord(rec)) return false;
 
         if (searchVal) {
           const hay = `${rec.title} ${rec.remarks} ${rec.portal} ${rec.month} ${rec.selection} ${rec.stream}`.toLowerCase();
@@ -4029,6 +4021,7 @@
       currentMonth = "ALL";
       urgentOnlyFilter = false;
       quickChipFilter = "ALL";
+      quickTrackFilter = "ALL";
       newsChipFilter = "ALL";
       const searchEl = document.getElementById("global-search");
       if (searchEl) searchEl.value = "";

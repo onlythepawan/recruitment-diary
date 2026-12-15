@@ -4742,11 +4742,14 @@
       closeAllCardQuickMenus();
       if (targetMenu && isCurrentlyHidden) {
         targetMenu.classList.remove("hidden");
+        const parentCard = targetMenu.closest("article");
+        if (parentCard) parentCard.classList.add("quick-menu-open");
       }
     }
 
     function closeAllCardQuickMenus() {
       document.querySelectorAll(".card-quick-menu").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".soft-glow-card.quick-menu-open").forEach(el => el.classList.remove("quick-menu-open"));
     }
 
     function buildNewsFeedEntries(includeTrashed = false) {
@@ -5214,7 +5217,7 @@
                   onclick="toggleCardQuickMenu(event, '${rec.id}')"
                   data-tip="Options"
                   aria-label="Quick actions for ${escapeHtml(rec.title)}"
-                  class="w-7 h-7 rounded-xl bg-white/80 hover:bg-indigo-50/70 dark:bg-slate-800/80 dark:hover:bg-slate-700 border border-indigo-100/80 dark:border-slate-700 text-slate-400 hover:text-indigo-500 dark:text-slate-300 flex items-center justify-center transition shadow-2xs"
+                  class="card-quick-menu-btn w-7 h-7 rounded-xl bg-white/80 hover:bg-indigo-50/70 dark:bg-slate-800/80 dark:hover:bg-slate-700 border border-indigo-100/80 dark:border-slate-700 text-slate-400 hover:text-indigo-500 dark:text-slate-300 flex items-center justify-center transition shadow-2xs"
                 >
                   <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
                     <circle cx="10" cy="4" r="1.5"></circle>
@@ -5225,6 +5228,7 @@
 
                 <div
                   id="card-quick-menu-${rec.id}"
+                  onclick="event.stopPropagation()"
                   class="card-quick-menu hidden absolute right-0 bottom-9 z-40 w-44 rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 shadow-[0_14px_34px_-8px_rgba(99,102,241,0.28)] p-1.5 space-y-0.5"
                 >
                   <div class="px-2 py-1 text-[9.5px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800">
@@ -5392,6 +5396,7 @@
 
       silentSyncTimerId = setInterval(() => {
         if (document.hidden) return;
+        if (document.querySelector(".card-quick-menu:not(.hidden)")) return;
 
         const expiredChanged = autoExpireClosedPendingRecords();
         const currentFingerprint = getRealtimeStateFingerprint();
@@ -6127,7 +6132,9 @@
         if (layoutMenu && !layoutMenu.classList.contains("hidden") && !layoutMenu.contains(e.target) && (!layoutBtn || !layoutBtn.contains(e.target))) {
           closeLayoutDropdown();
         }
-        closeAllCardQuickMenus();
+        if (!e.target || (!e.target.closest(".card-quick-menu") && !e.target.closest(".card-quick-menu-btn"))) {
+          closeAllCardQuickMenus();
+        }
       });
     }
 

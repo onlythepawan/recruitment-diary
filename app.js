@@ -4492,6 +4492,7 @@
                         records.unshift(candidateRec);
                         existingMap.set(candidateRec.id, candidateRec);
                         if (fp) fingerprintSet.add(fp);
+                        publishGlobalDiscoveredRecord(candidateRec);
                         if (incomingMilestone) {
                           notifyOrUpdateExistingApplication(candidateRec, { ...candidateRec, title: candidateRec.rawAnnouncementTitle || candidateRec.title }, matchedSrc.name);
                         }
@@ -4501,6 +4502,7 @@
                     }
                     markPortalSucceededToday(matchedSrc.url);
                     portalFetchDiagnostics[matchedSrc.url] = { state: "ok", added: pNew, via: "Server", time: checkTime, retryCount: 0, nextRetryAt: 0 };
+                    logActivity(`Sync • ${matchedSrc.name}`, `${pResult.posts.length} checked, +${pNew} new (Fallback)`);
                     serverApiHandledUrls.add(matchedSrc.url);
                   }
                 }
@@ -4570,6 +4572,7 @@
                 records.unshift(item);
                 existingMap.set(item.id, item);
                 if (fp) fingerprintSet.add(fp);
+                publishGlobalDiscoveredRecord(item);
                 notifyOrUpdateExistingApplication(item, { ...item, title: item.rawAnnouncementTitle || `${item.title} ${incomingMilestone.replace("_", " ")}` }, portal.name);
                 addedCount++;
                 portalNew++;
@@ -4582,17 +4585,20 @@
                 records.unshift(item);
                 existingMap.set(item.id, item);
                 if (fp) fingerprintSet.add(fp);
+                publishGlobalDiscoveredRecord(item);
                 addedCount++;
                 portalNew++;
               }
             }
             markPortalSucceededToday(portal.url);
             portalFetchDiagnostics[portal.url] = { state: "ok", added: portalNew + portalNotifUpdates, via: viaMethod, time: checkTime, retryCount: 0, nextRetryAt: 0 };
+            logActivity(`Sync • ${portal.name}`, `${fetchedItems.length} checked, +${portalNew + portalNotifUpdates} new (${viaMethod || "Fallback"})`);
           } else {
             const nextAttempt = ((portalFetchDiagnostics[portal.url] && portalFetchDiagnostics[portal.url].retryCount) || 0) + 1;
             const delayMinutes = nextAttempt === 1 ? 5 : (nextAttempt === 2 ? 15 : 30);
             const nextRetryAt = Date.now() + delayMinutes * 60 * 1000;
             portalFetchDiagnostics[portal.url] = { state: "failed", added: 0, via: "", time: checkTime, retryCount: nextAttempt, nextRetryAt };
+            logActivity(`Sync • ${portal.name}`, "Skipped during fallback");
           }
           renderPortalFetchDiagnostics();
         }
@@ -6210,6 +6216,7 @@
       }, 120);
       setTimeout(() => {
         safeInitStep(() => verifyAndRepairAllRecordsBatch(false));
+        safeInitStep(() => checkGitHubSyncGapFallback());
       }, 2800);
     }
 
@@ -6540,6 +6547,107 @@
       cloudSyncDebounceId = setTimeout(() => { pushAllToSupabaseCloud(); }, 450);
     }
 
+    let globalDiscoveredRecordsCache = [];
+    let globalPublicRealtimeChannel = null;
+    let hasCheckedGitHubGapFallback = false;
+
+    function mergeGlobalDiscoveredIntoRecords() {
+      if (!Array.isArray(globalDiscoveredRecordsCache) || globalDiscoveredRecordsCache.length === 0) return 0;
+      const existingIds = new Set(records.map(r => r && r.id));
+      const existingFps = new Set(records.map(r => getCoreApplicationFingerprint((r && r.title) || "")).filter(Boolean));
+      let mergedCount = 0;
+
+      for (const item of globalDiscoveredRecordsCache) {
+        if (!item || !item.id || !item.title || !isValidHttpUrl(item.detailsUrl)) continue;
+        if (isRecordTrashedOrDeleted(item) || !isComputerScienceEligibleRecord(item)) continue;
+        const fp = getCoreApplicationFingerprint(item.title);
+        if (existingIds.has(item.id) || (fp && existingFps.has(fp))) continue;
+        records.unshift({ ...item, linkVerified: true });
+        existingIds.add(item.id);
+        if (fp) existingFps.add(fp);
+        mergedCount++;
+      }
+      return mergedCount;
+    }
+
+    async function loadGlobalDiscoveredRecords(reRender = false) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/global_discovered_records?select=record_id,data,portal,discovered_at&order=discovered_at.desc&limit=200`, {
+          headers: { apikey: SUPABASE_KEY }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return;
+        globalDiscoveredRecordsCache = rows
+          .map(row => (row && row.data && typeof row.data === "object" ? row.data : null))
+          .filter(Boolean);
+        const added = mergeGlobalDiscoveredIntoRecords();
+        if (added > 0) {
+          consolidateDuplicateRecordsByPriority();
+          autoExpireClosedPendingRecords();
+          syncDeadlineNotifications();
+          persistData();
+        }
+        if (reRender || added > 0) {
+          renderMonthPills();
+          renderApp();
+        }
+      } catch (_err) {}
+    }
+
+    async function publishGlobalDiscoveredRecord(rec) {
+      if (!rec || !rec.id || !rec.title || !isValidHttpUrl(rec.detailsUrl)) return;
+      if (typeof MASTER_RECORDS !== "undefined" && Array.isArray(MASTER_RECORDS) && MASTER_RECORDS.some(m => m.id === rec.id)) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/global_discovered_records`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json",
+            Prefer: "resolution=ignore-duplicates,return=minimal"
+          },
+          body: JSON.stringify({
+            record_id: String(rec.id),
+            data: rec,
+            portal: String(rec.portal || "")
+          })
+        });
+      } catch (_err) {}
+    }
+
+    function checkGitHubSyncGapFallback() {
+      if (hasCheckedGitHubGapFallback) return;
+      hasCheckedGitHubGapFallback = true;
+      if (isFetchingLivePortals || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
+
+      const history = (typeof PORTAL_SYNC_HISTORY !== "undefined" && Array.isArray(PORTAL_SYNC_HISTORY))
+        ? PORTAL_SYNC_HISTORY
+        : [];
+      let latestTs = 0;
+      const latestByPortal = new Map();
+      for (const entry of history) {
+        if (!entry || !entry.portal) continue;
+        const t = Number(entry.ts) || 0;
+        if (t > latestTs) latestTs = t;
+        const key = String(entry.portal).toUpperCase().trim();
+        if (!latestByPortal.has(key)) latestByPortal.set(key, entry);
+      }
+
+      const staleMs = 3.5 * 60 * 60 * 1000;
+      if (!latestTs || (Date.now() - latestTs) > staleMs) {
+        fetchAllPortalsDirectlyInBrowser(false, "Gap-Fallback", null, true);
+        return;
+      }
+
+      const skippedPortals = DEFAULT_PORTAL_SOURCES.filter(src => {
+        const latest = latestByPortal.get(String(src.name || "").toUpperCase().trim());
+        return !latest || latest.status === "skipped";
+      });
+      if (skippedPortals.length > 0) {
+        fetchAllPortalsDirectlyInBrowser(false, "Gap-Recovery", skippedPortals, true);
+      }
+    }
+
     async function loadGlobalRemovedItems(reRender = false) {
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/global_removed_items?select=item_key,item_type,record_id,title,details_url`, {
@@ -6801,6 +6909,7 @@
             }
           });
           records = baseList.filter(r => !isRecordTrashedOrDeleted(r));
+          mergeGlobalDiscoveredIntoRecords();
           sanitizeLegacyMilestoneRecords(records);
           autoExpireClosedPendingRecords();
           renderAutoBackupUi();
@@ -6864,10 +6973,25 @@
       }
     }
 
+    function setupPublicGlobalRealtimeChannel(client) {
+      try {
+        if (!client || typeof client.channel !== "function" || globalPublicRealtimeChannel) return;
+        globalPublicRealtimeChannel = client
+          .channel("rd-global-discovered-sync")
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "global_discovered_records" }, async () => {
+            await loadGlobalDiscoveredRecords(true);
+            showToast("New live recruitment synced globally!");
+          })
+          .subscribe();
+      } catch (_err) {}
+    }
+
     async function initCloudAuthAndSync() {
       loadGlobalRemovedItems(true);
+      loadGlobalDiscoveredRecords(true);
       const client = await ensureSupabaseClient();
       if (!client) return;
+      setupPublicGlobalRealtimeChannel(client);
       try {
         const { data } = await client.auth.getSession();
         const nextUser = (data && data.session && data.session.user) || null;
@@ -6892,15 +7016,17 @@
         });
 
         const refreshOnDeviceResume = () => {
-          if (!document.hidden && currentCloudUser && Date.now() - lastCloudFocusRefreshAt > 15000) {
+          if (!document.hidden && Date.now() - lastCloudFocusRefreshAt > 15000) {
             lastCloudFocusRefreshAt = Date.now();
-            pullOrPushCloudState(false);
+            loadGlobalDiscoveredRecords(true);
+            if (currentCloudUser) pullOrPushCloudState(false);
           }
         };
         document.addEventListener("visibilitychange", refreshOnDeviceResume);
         window.addEventListener("focus", refreshOnDeviceResume);
         window.addEventListener("online", () => {
           updateRealtimeCloudIndicators();
+          loadGlobalDiscoveredRecords(true);
           if (pendingCloudPush && currentCloudUser) {
             pushAllToSupabaseCloud();
           } else if (currentCloudUser) {

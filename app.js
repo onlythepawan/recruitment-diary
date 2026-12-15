@@ -2876,6 +2876,102 @@
       };
     }
 
+    function serializeVersionsForCloud() {
+      try {
+        const masterMap = new Map((typeof MASTER_RECORDS !== "undefined" && Array.isArray(MASTER_RECORDS)) ? MASTER_RECORDS.map(m => [m.id, m]) : []);
+        const sliceStart = Math.max(0, timeVersionHistory.length - 12);
+        const recent = timeVersionHistory.slice(sliceStart);
+        const adjustedIdx = Math.max(0, currentTimeVersionIndex - sliceStart);
+        const items = recent.map(ver => {
+          const st = (ver && ver.state) || {};
+          const recs = Array.isArray(st.records) ? st.records : [];
+          const edits = {};
+          const customRecs = [];
+          recs.forEach(r => {
+            if (!r || !r.id) return;
+            const base = masterMap.get(r.id);
+            if (!base) {
+              customRecs.push(r);
+            } else if (r.status !== base.status || Boolean(r.pinned) !== Boolean(base.pinned) || r.userEdited) {
+              edits[r.id] = { s: r.status, p: Boolean(r.pinned), u: Boolean(r.userEdited) };
+            }
+          });
+          return {
+            id: ver.id,
+            label: ver.label,
+            timestamp: ver.timestamp,
+            createdAtMs: ver.createdAtMs || Date.now(),
+            edits,
+            customRecs,
+            activeIds: recs.map(r => r.id),
+            trashedRecords: Array.isArray(st.trashedRecords) ? st.trashedRecords : [],
+            permanentlyDeletedKeys: Array.isArray(st.permanentlyDeletedKeys) ? st.permanentlyDeletedKeys.slice(-200) : [],
+            archivedNotifications: Array.isArray(st.archivedNotifications) ? st.archivedNotifications.slice(-40) : [],
+            dismissedNotificationIds: Array.isArray(st.dismissedNotificationIds) ? st.dismissedNotificationIds.slice(-100) : [],
+            theme: st.theme || "light"
+          };
+        });
+        return { index: adjustedIdx, items };
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function hydrateVersionsFromCloud(cloudVersions) {
+      if (!cloudVersions || !Array.isArray(cloudVersions.items) || cloudVersions.items.length === 0) return false;
+      try {
+        const masterMap = new Map((typeof MASTER_RECORDS !== "undefined" && Array.isArray(MASTER_RECORDS)) ? MASTER_RECORDS.map(m => [m.id, m]) : []);
+        timeVersionHistory = cloudVersions.items.map(cv => {
+          const edits = cv.edits || {};
+          const customMap = new Map(Array.isArray(cv.customRecs) ? cv.customRecs.map(c => [c.id, c]) : []);
+          const ids = Array.isArray(cv.activeIds) && cv.activeIds.length > 0 ? cv.activeIds : Array.from(masterMap.keys());
+          const rebuiltRecs = [];
+          ids.forEach(id => {
+            const c = customMap.get(id);
+            if (c) {
+              rebuiltRecs.push(deepCloneStateValue(c));
+              return;
+            }
+            const base = masterMap.get(id);
+            if (base) {
+              const copy = deepCloneStateValue(base);
+              const ed = edits[id];
+              if (ed) {
+                copy.status = ed.s || copy.status;
+                copy.pinned = Boolean(ed.p);
+                copy.userEdited = Boolean(ed.u);
+              }
+              rebuiltRecs.push(copy);
+            }
+          });
+          return {
+            id: cv.id || ("ver-" + Date.now()),
+            label: cv.label || "Cloud Synced Version",
+            timestamp: cv.timestamp || "",
+            createdAtMs: cv.createdAtMs || Date.now(),
+            state: {
+              records: rebuiltRecs,
+              trashedRecords: Array.isArray(cv.trashedRecords) ? cv.trashedRecords : [],
+              permanentlyDeletedKeys: Array.isArray(cv.permanentlyDeletedKeys) ? cv.permanentlyDeletedKeys : [],
+              appNotifications: deepCloneStateValue(appNotifications),
+              archivedNotifications: Array.isArray(cv.archivedNotifications) ? cv.archivedNotifications : [],
+              dismissedNotificationIds: Array.isArray(cv.dismissedNotificationIds) ? cv.dismissedNotificationIds : [],
+              customPortalSources: deepCloneStateValue(customPortalSources),
+              pausedPortalUrls: Array.from(pausedPortalUrls),
+              theme: cv.theme || "light"
+            }
+          };
+        });
+        currentTimeVersionIndex = typeof cloudVersions.index === "number"
+          ? Math.max(0, Math.min(timeVersionHistory.length - 1, cloudVersions.index))
+          : timeVersionHistory.length - 1;
+        renderTimeVersionsList();
+        return true;
+      } catch (_err) {
+        return false;
+      }
+    }
+
     function loadAutoBackupSettings() {
       renderAutoBackupUi();
     }
@@ -2952,9 +3048,15 @@
 
     function restoreFromAutoBackupVault() {
       try {
-        const parsed = inMemoryAutoBackupVault;
+        let parsed = inMemoryAutoBackupVault;
+        if ((!parsed || !Array.isArray(parsed.records)) && Array.isArray(timeVersionHistory) && timeVersionHistory.length > 0) {
+          const latestVer = timeVersionHistory[currentTimeVersionIndex >= 0 ? currentTimeVersionIndex : (timeVersionHistory.length - 1)];
+          if (latestVer && latestVer.state && Array.isArray(latestVer.state.records)) {
+            parsed = latestVer.state;
+          }
+        }
         if (!parsed || !Array.isArray(parsed.records)) {
-          showToast("No Cloud Auto-Backup snapshot found yet in this session.");
+          showToast("No Cloud Auto-Backup snapshot found yet.");
           return;
         }
 
@@ -2994,42 +3096,16 @@
     }
 
     function loadTimeVersionHistory() {
-      if (!Array.isArray(timeVersionHistory) || timeVersionHistory.length === 0) {
-        timeVersionHistory = [captureFullAppSnapshot("Initial Baseline")];
-        currentTimeVersionIndex = 0;
-      } else {
-        currentTimeVersionIndex = Math.max(0, Math.min(timeVersionHistory.length - 1, currentTimeVersionIndex));
-      }
-      renderTimeVersionsList();
+      timeVersionHistory = [];
+      currentTimeVersionIndex = -1;
     }
 
     function persistTimeVersionHistory() {
-      if (timeVersionHistory.length > MAX_TIME_VERSIONS) {
-        const trimCount = timeVersionHistory.length - MAX_TIME_VERSIONS;
-        timeVersionHistory = timeVersionHistory.slice(trimCount);
-        currentTimeVersionIndex = Math.max(0, currentTimeVersionIndex - trimCount);
-      }
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
-    function recordTimeVersionSnapshot(label = "Change Update") {
+    function recordTimeVersionSnapshot() {
       if (isRestoringTimeVersion) return;
-      const snap = captureFullAppSnapshot(label);
-      const currentVer = currentTimeVersionIndex >= 0 ? timeVersionHistory[currentTimeVersionIndex] : null;
-      if (currentVer && currentVer.state) {
-        const prevSig = computeStateMutationSignature(currentVer.state);
-        const nextSig = computeStateMutationSignature(snap.state);
-        if (prevSig === nextSig) {
-          return;
-        }
-      }
-      if (currentTimeVersionIndex >= 0 && currentTimeVersionIndex < timeVersionHistory.length - 1) {
-        timeVersionHistory = timeVersionHistory.slice(0, currentTimeVersionIndex + 1);
-      }
-      timeVersionHistory.push(snap);
-      currentTimeVersionIndex = timeVersionHistory.length - 1;
-      persistTimeVersionHistory();
-      renderTimeVersionsList();
       runAutoBackupNow(false);
     }
 
@@ -3593,7 +3669,7 @@
     }
 
     function toggleHubSection(sectionId) {
-      const allSections = ["hub-sec-cloud", "hub-sec-trash", "hub-sec-portals", "hub-sec-backup", "hub-sec-customize", "hub-sec-activity", "hub-sec-health"];
+      const allSections = ["hub-sec-cloud", "hub-sec-trash", "hub-sec-portals", "hub-sec-backup", "hub-sec-health", "hub-sec-activity"];
       allSections.forEach(id => {
         const el = document.getElementById(id);
         const chev = document.getElementById(`chev-${id}`);
@@ -3603,13 +3679,9 @@
           el.classList.toggle("hidden");
           if (chev) chev.style.transform = isOpening ? "rotate(90deg)" : "rotate(0deg)";
           if (isOpening && id === "hub-sec-trash") renderTrashBinList();
-          if (isOpening && id === "hub-sec-backup") {
-            renderStorageCapacityIndicator();
-            renderTimeVersionsList();
-          }
-          if (isOpening && id === "hub-sec-customize") applyUserPrefsToUi();
-          if (isOpening && id === "hub-sec-activity") renderActivityLogUi();
+          if (isOpening && id === "hub-sec-backup") renderStorageCapacityIndicator();
           if (isOpening && id === "hub-sec-health") renderSystemHealthUi();
+          if (isOpening && id === "hub-sec-activity") renderActivityLogUi();
         } else {
           el.classList.add("hidden");
           if (chev) chev.style.transform = "rotate(0deg)";
@@ -6632,6 +6704,9 @@
             if (Array.isArray(cps.activityLog)) {
               activityLog = cps.activityLog.slice(0, 50);
               renderActivityLogUi();
+            }
+            if (cps.cloudVersions && typeof cps.cloudVersions === "object") {
+              hydrateVersionsFromCloud(cps.cloudVersions);
             }
             applyUserPrefsToUi();
           }

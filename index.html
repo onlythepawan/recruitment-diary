@@ -637,11 +637,11 @@
           </div>
         </div>
 
-        <!-- SECTION 4: BACKUP, RESTORE & VERSIONS -->
+        <!-- SECTION 4: BACKUP & RESTORE -->
         <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
           <button type="button" onclick="toggleHubSection('hub-sec-backup')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
             <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-              <span class="text-emerald-500 dark:text-emerald-400">💾</span> Backup, Restore & Versions
+              <span class="text-emerald-500 dark:text-emerald-400">💾</span> Backup & Restore
             </span>
             <span id="chev-hub-sec-backup" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
           </button>
@@ -688,58 +688,29 @@
               </div>
             </div>
 
-            <div class="pt-1.5 border-t border-indigo-100/80 dark:border-slate-800 space-y-1.5">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="text-[10.5px] font-bold tracking-wide text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                  <span>🕒</span> Change Versions
-                </span>
-                <span id="hub-version-pointer-label" class="px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-[9.5px] font-semibold text-indigo-700 dark:text-indigo-300 tabular-nums">v0/0</span>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" id="hub-version-prev-btn" onclick="stepTimeVersion(-1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center">
-                  ◀ Prev
-                </button>
-                <button type="button" id="hub-version-next-btn" onclick="stepTimeVersion(1)" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition text-center">
-                  Next ▶
-                </button>
-              </div>
-              <div id="hub-time-versions-list" class="max-h-36 overflow-y-auto space-y-1"></div>
-            </div>
           </div>
         </div>
 
-        <!-- SECTION 5: DISPLAY, THEME & WIDGET CUSTOMIZER -->
+        <!-- SECTION 5: SYSTEM HEALTH -->
         <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-          <button type="button" onclick="toggleHubSection('hub-sec-customize')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+          <button type="button" onclick="toggleHubSection('hub-sec-health')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-slate-800 transition">
             <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-              <span class="text-violet-500 dark:text-violet-400">🎨</span> Theme & Dashboard Widgets
+              <span class="text-emerald-500 dark:text-emerald-400">🩺</span> System Health
+              <span id="hub-health-pill" class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[9px] font-bold">Healthy</span>
             </span>
-            <span id="chev-hub-sec-customize" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+            <span id="chev-hub-sec-health" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
           </button>
-          <div id="hub-sec-customize" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2.5">
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Appearance Mode</div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" id="theme-btn-light" onclick="setThemeMode('light')" class="py-1.5 rounded-lg border text-[10.5px] font-semibold transition">☀️ Light</button>
-                <button type="button" id="theme-btn-dark" onclick="setThemeMode('dark')" class="py-1.5 rounded-lg border text-[10.5px] font-semibold transition">🌙 Dark</button>
-                <button type="button" id="theme-btn-system" onclick="setThemeMode('system')" class="py-1.5 rounded-lg border text-[10.5px] font-semibold transition">🖥️ Auto</button>
-              </div>
-            </div>
+          <div id="hub-sec-health" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-health-metrics-grid" class="grid grid-cols-2 gap-1.5 text-[10px]"></div>
+            <div id="hub-error-trace-list" class="max-h-36 overflow-y-auto space-y-1"></div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" id="pref-kpi-btn" onclick="toggleDashboardPref('showKpis')" class="py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition text-left">KPI Strip: Shown</button>
-              <button type="button" id="pref-density-btn" onclick="toggleDashboardPref('compact')" class="py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition text-left">View: Standard</button>
-              <button type="button" id="pref-skipped-btn" onclick="toggleDashboardPref('hideSkipped')" class="py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition text-left">Skipped: Shown</button>
-              <select id="pref-sort-select" onchange="setDashboardSortPref(this.value)" aria-label="Sort Order" class="py-1.5 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-700 dark:text-slate-200">
-                <option value="default">Sort: Smart</option>
-                <option value="deadline">Sort: Deadline</option>
-                <option value="newest">Sort: Newest</option>
-                <option value="title">Sort: Title A-Z</option>
-              </select>
+              <button type="button" onclick="runSystemHealthCheck()" class="py-1 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-semibold transition">Run Diagnostics</button>
+              <button type="button" onclick="clearRuntimeErrors()" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] font-semibold transition">Clear Logs</button>
             </div>
           </div>
         </div>
 
-        <!-- SECTION 6: USER ACTIVITY LOG -->
+        <!-- SECTION 6: USER ACTIVITY HISTORY (LAST) -->
         <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
           <button type="button" onclick="toggleHubSection('hub-sec-activity')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
             <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
@@ -751,25 +722,6 @@
           <div id="hub-sec-activity" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
             <div id="hub-activity-list" class="max-h-44 overflow-y-auto space-y-1"></div>
             <button type="button" onclick="clearActivityLog()" class="w-full py-1 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 transition">Clear Activity History</button>
-          </div>
-        </div>
-
-        <!-- SECTION 7: SYSTEM HEALTH & ERROR TRACING -->
-        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
-          <button type="button" onclick="toggleHubSection('hub-sec-health')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-slate-800 transition">
-            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-              <span class="text-emerald-500 dark:text-emerald-400">🩺</span> System Health & Errors
-              <span id="hub-health-pill" class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[9px] font-bold">Healthy</span>
-            </span>
-            <span id="chev-hub-sec-health" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
-          </button>
-          <div id="hub-sec-health" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
-            <div id="hub-health-metrics-grid" class="grid grid-cols-2 gap-1.5 text-[10px]"></div>
-            <div id="hub-error-trace-list" class="max-h-36 overflow-y-auto space-y-1"></div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="runSystemHealthCheck()" class="py-1 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-semibold transition">Run Diagnostics</button>
-              <button type="button" onclick="clearRuntimeErrors()" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] font-semibold transition">Clear Error Log</button>
-            </div>
           </div>
         </div>
       </div>

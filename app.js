@@ -2189,19 +2189,15 @@
           persistData();
           renderMonthPills();
           renderApp();
-          openCleanPortalReader(rec.id);
+          const w = window.open(directRes.url, "_blank", "noopener,noreferrer");
+          if (!w) window.location.href = directRes.url;
         } else {
           rec.detailsUrl = "";
           rec.linkVerified = false;
           persistData();
           renderApp();
-          openCleanPortalReader(rec.id);
+          showToast("Exact recruitment page could not be verified on portals yet. Try Official Site or Video.");
         }
-        return;
-      }
-
-      if (linkType === "portal") {
-        openCleanPortalReader(rec.id);
         return;
       }
 
@@ -2209,93 +2205,6 @@
       if (!win) {
         window.location.href = targetUrl;
       }
-    }
-
-    function renderCleanReaderBody(rec, links, extraNotifUrl) {
-      const titleEl = document.getElementById("clean-reader-title");
-      const subEl = document.getElementById("clean-reader-subtitle");
-      const gridEl = document.getElementById("clean-reader-grid");
-      const remEl = document.getElementById("clean-reader-remarks");
-      const actEl = document.getElementById("clean-reader-actions");
-      if (!titleEl || !gridEl || !actEl) return;
-
-      titleEl.textContent = normalizeRecruitmentTitle(rec.title || "Recruitment Details");
-      if (subEl) {
-        subEl.textContent = `${links.portalLabel || rec.portal || "PORTAL"} • ${rec.category || "JOB"} • ${rec.selection || "VIA CBT"} • ${getExperienceTag(rec).label}`;
-      }
-      const cells = [
-        { k: "Start Date", v: formatDisplayDateWithoutBrackets(rec.start || "-") },
-        { k: "Last Date", v: formatDeadlineWithTime(rec) },
-        { k: "Exam Date", v: formatDisplayDateWithoutBrackets(rec.exam || "-") },
-        { k: "Result Date", v: formatDisplayDateWithoutBrackets(rec.resultDate || "-") },
-        { k: "Vacancy", v: rec.vacancy && rec.vacancy !== "-" ? `${rec.vacancy} Posts` : "See Official Notice" },
-        { k: "Application Fee", v: rec.fees || "-" },
-        { k: "Eligibility", v: getEligibilityLabel(rec) },
-        { k: "Selection Mode", v: rec.selection || "-" }
-      ];
-      gridEl.innerHTML = cells.map(c => `
-        <div class="p-2 rounded-xl bg-slate-50/90 dark:bg-slate-800/80 border border-indigo-100/70 dark:border-slate-700/70">
-          <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 block">${escapeHtml(c.k)}</span>
-          <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 break-words">${escapeHtml(c.v)}</span>
-        </div>
-      `).join("");
-      if (remEl) {
-        remEl.textContent = rec.remarks || "Verified structured details loaded without external ads or DNS blockers.";
-      }
-
-      const btns = [];
-      if (isValidHttpUrl(links.applyUrl)) {
-        btns.push(`<a href="${escapeHtml(links.applyUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold text-center whitespace-nowrap shadow-2xs transition">✓ Official Portal / Apply ↗</a>`);
-      }
-      const notifUrl = extraNotifUrl || rec.notificationUrl || "";
-      if (isValidHttpUrl(notifUrl)) {
-        btns.push(`<a href="${escapeHtml(notifUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold text-center whitespace-nowrap shadow-2xs transition">📄 Notification PDF ↗</a>`);
-      }
-      if (isValidHttpUrl(links.detailsUrl)) {
-        btns.push(`<a href="${escapeHtml(links.detailsUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-center whitespace-nowrap transition">🌐 Open Original Site ↗</a>`);
-      }
-      actEl.innerHTML = btns.join("");
-    }
-
-    async function openCleanPortalReader(recordId) {
-      const rec = records.find(r => r.id === recordId);
-      const modal = document.getElementById("clean-reader-modal");
-      const statusEl = document.getElementById("clean-reader-status");
-      if (!rec || !modal) return;
-
-      const links = getSafeCardLinks(rec);
-      renderCleanReaderBody(rec, links, rec.notificationUrl || "");
-      if (statusEl) statusEl.textContent = "Showing ad-free details. Checking live official links...";
-      modal.classList.remove("hidden");
-      syncBackgroundScrollLock();
-
-      if (isValidHttpUrl(links.detailsUrl) && /^https?:$/i.test(window.location.protocol)) {
-        try {
-          const cleanQ = normalizeRecruitmentTitle(rec.title || "");
-          const res = await fetch(`/api/fetch-portals?action=verify&url=${encodeURIComponent(links.detailsUrl)}&q=${encodeURIComponent(cleanQ)}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.ok) {
-              const changed = applyVerifiedMetaToRecord(rec, data);
-              if (data.notificationUrl) rec.notificationUrl = data.notificationUrl;
-              if (changed) {
-                persistData();
-                renderApp();
-              }
-              renderCleanReaderBody(rec, getSafeCardLinks(rec), data.notificationUrl || rec.notificationUrl || "");
-              if (statusEl) statusEl.textContent = "✓ Verified ad-free summary synced from server (Zero external ads).";
-              return;
-            }
-          }
-        } catch (_err) {}
-      }
-      if (statusEl) statusEl.textContent = "Ad-free structured details ready (works under any Private DNS).";
-    }
-
-    function closeCleanPortalReader() {
-      const modal = document.getElementById("clean-reader-modal");
-      if (modal) modal.classList.add("hidden");
-      syncBackgroundScrollLock();
     }
 
     function extractDeadlineFromContext(contextText = "") {
@@ -3940,7 +3849,7 @@
     }
 
     function syncBackgroundScrollLock() {
-      const overlayIds = ["logo-portal-popup", "reminders-drawer", "entry-modal", "cloud-auth-modal", "clean-reader-modal"];
+      const overlayIds = ["logo-portal-popup", "reminders-drawer", "entry-modal", "cloud-auth-modal"];
       const hasOpenOverlay = overlayIds.some(id => {
         const el = document.getElementById(id);
         return Boolean(el && !el.classList.contains("hidden"));
@@ -6342,7 +6251,6 @@
           const logoPopup = document.getElementById("logo-portal-popup");
           if (drawer && !drawer.classList.contains("hidden")) closeRemindersDrawer();
           if (modal && !modal.classList.contains("hidden")) closeAddModal();
-          if (typeof closeCleanPortalReader === "function") closeCleanPortalReader();
           if (typeof closeCloudAuthModal === "function") closeCloudAuthModal();
           if (logoPopup && !logoPopup.classList.contains("hidden")) closeLogoPortalPopup();
           closeLayoutDropdown();

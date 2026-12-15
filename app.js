@@ -491,7 +491,16 @@
     }
 
     function setQuickChipFilter(val) {
-      quickChipFilter = val || "ALL";
+      quickChipFilter = (quickChipFilter === val && val !== "ALL") ? "ALL" : (val || "ALL");
+      renderApp();
+    }
+
+    function setQuickAppStatus(statusVal) {
+      const stEl = document.getElementById("filter-status");
+      if (stEl) stEl.value = statusVal || "ALL";
+      if ((statusVal || "ALL") === "ALL" && quickChipFilter !== "ALL") {
+        quickChipFilter = "ALL";
+      }
       renderApp();
     }
 
@@ -504,31 +513,56 @@
       const bar = document.getElementById("quick-filter-chips-bar");
       if (!bar) return;
       const isNews = currentTab === "results";
-      const items = isNews
-        ? [
-            { id: "ALL", label: "All Updates" },
-            { id: "RESULT", label: "Results & Merit" },
-            { id: "ADMIT", label: "Admit Card" },
-            { id: "EXTENDED", label: "Extended" },
-            { id: "EXAM", label: "Exam Dates" }
-          ]
-        : [
-            { id: "ALL", label: "All Cards" },
-            { id: "FRESHER", label: "Fresher" },
-            { id: "EXPERIENCED", label: "Experienced" },
-            { id: "CLOSING_7D", label: "Closing ≤7d" },
-            { id: "VERIFIED", label: "Verified Link" }
-          ];
-      const activeId = isNews ? newsChipFilter : quickChipFilter;
-      const clickFn = isNews ? "setNewsChipFilter" : "setQuickChipFilter";
-      bar.innerHTML = items.map(it => {
-        const active = activeId === it.id;
-        return `<button type="button" onclick="${clickFn}('${it.id}')" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition whitespace-nowrap shrink-0 ${
-          active
+      if (isNews) {
+        const newsItems = [
+          { id: "ALL", label: "All Updates" },
+          { id: "RESULT", label: "Results & Merit" },
+          { id: "ADMIT", label: "Admit Card" },
+          { id: "EXTENDED", label: "Extended" },
+          { id: "EXAM", label: "Exam Dates" }
+        ];
+        bar.innerHTML = newsItems.map(it => {
+          const active = newsChipFilter === it.id;
+          return `<button type="button" onclick="setNewsChipFilter('${it.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap shrink-0 ${
+            active
+              ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+              : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border-indigo-100/90 dark:border-slate-700"
+          }">${escapeHtml(it.label)}</button>`;
+        }).join("");
+        return;
+      }
+
+      const statusVal = (document.getElementById("filter-status") ? document.getElementById("filter-status").value : "") || "ALL";
+      const appActive = quickChipFilter === "ALL";
+      const jobsActive = quickChipFilter === "JOB";
+      const admActive = quickChipFilter === "ADMISSION";
+      const selectCls = appActive || statusVal !== "ALL"
+        ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+        : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700";
+
+      bar.innerHTML = `
+        <select
+          id="quick-app-type-select"
+          onchange="setQuickAppStatus(this.value)"
+          aria-label="Application Type"
+          class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer focus:outline-none shrink-0 ${selectCls}"
+        >
+          <option value="ALL" class="bg-white text-slate-800" ${statusVal === "ALL" ? "selected" : ""}>Applications</option>
+          <option value="Pending" class="bg-white text-slate-800" ${statusVal === "Pending" ? "selected" : ""}>Pending Application</option>
+          <option value="Skipped" class="bg-white text-slate-800" ${statusVal === "Skipped" ? "selected" : ""}>Skipped Application</option>
+          <option value="Submitted" class="bg-white text-slate-800" ${statusVal === "Submitted" ? "selected" : ""}>Submitted Application</option>
+        </select>
+        <button type="button" onclick="setQuickChipFilter('JOB')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap shrink-0 ${
+          jobsActive
             ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-            : "bg-white/85 hover:bg-indigo-50 dark:bg-slate-900/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border-indigo-100/90 dark:border-slate-700"
-        }">${escapeHtml(it.label)}</button>`;
-      }).join("");
+            : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700"
+        }">Jobs</button>
+        <button type="button" onclick="setQuickChipFilter('ADMISSION')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap shrink-0 ${
+          admActive
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+            : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700"
+        }">Admissions</button>
+      `;
     }
 
     function purgeAllNotificationsForRecord(recordId, recordTitle = "") {
@@ -3922,19 +3956,8 @@
         if (statusVal !== "ALL" && rec.status !== statusVal) return false;
         if (userPrefs && userPrefs.hideSkipped && statusVal === "ALL" && currentTab === "dashboard" && rec.status === "Skipped") return false;
 
-        if (quickChipFilter === "FRESHER") {
-          const expObj = getExperienceTag(rec);
-          if (/exp/i.test(expObj.label) && !/fresher/i.test(expObj.label)) return false;
-        } else if (quickChipFilter === "EXPERIENCED") {
-          const expObj = getExperienceTag(rec);
-          if (!/exp/i.test(expObj.label)) return false;
-        } else if (quickChipFilter === "CLOSING_7D") {
-          if (rec.status !== "Pending") return false;
-          const d = getDaysRemaining(rec.deadline);
-          if (d === null || d < 0 || d > 7) return false;
-        } else if (quickChipFilter === "VERIFIED") {
-          if (rec.linkVerified !== true && !isDirectOfficialApplyUrl(rec.applyUrl)) return false;
-        }
+        if (quickChipFilter === "JOB" && rec.category !== "JOB") return false;
+        if (quickChipFilter === "ADMISSION" && rec.category !== "ADMISSION") return false;
 
         if (searchVal) {
           const hay = `${rec.title} ${rec.remarks} ${rec.portal} ${rec.month} ${rec.selection} ${rec.stream}`.toLowerCase();
@@ -4993,7 +5016,6 @@
             <div class="flex items-start justify-between gap-1.5 mb-2 min-h-[22px]">
               <div class="flex flex-wrap items-center gap-1 min-w-0">
                 ${rec.pinned ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight bg-indigo-600 text-white shadow-2xs">Pinned</span>` : ""}
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight bg-indigo-50/75 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50">${escapeHtml(rec.category)}</span>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight bg-sky-50/75 dark:bg-sky-950/45 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">${escapeHtml(rec.stream)}</span>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-medium uppercase tracking-tight bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200/65 dark:border-slate-700/60">${escapeHtml(rec.selection)}</span>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-tight border ${expTag.cls}">${escapeHtml(expTag.label)}</span>
@@ -5161,12 +5183,16 @@
       const skipped = records.filter(r => r.status === "Skipped").length;
       const newsCount = buildNewsFeedEntries().length;
 
-      document.getElementById("kpi-total").textContent = total;
-      document.getElementById("kpi-pending").textContent = pending;
-      document.getElementById("kpi-submitted").textContent = submitted;
+      const kpiTotalEl = document.getElementById("kpi-total");
+      if (kpiTotalEl) kpiTotalEl.textContent = total;
+      const kpiPendingEl = document.getElementById("kpi-pending");
+      if (kpiPendingEl) kpiPendingEl.textContent = pending;
+      const kpiSubmittedEl = document.getElementById("kpi-submitted");
+      if (kpiSubmittedEl) kpiSubmittedEl.textContent = submitted;
       const skippedEl = document.getElementById("kpi-skipped");
       if (skippedEl) skippedEl.textContent = skipped;
-      document.getElementById("kpi-results").textContent = newsCount;
+      const kpiResultsEl = document.getElementById("kpi-results");
+      if (kpiResultsEl) kpiResultsEl.textContent = newsCount;
 
       syncDeadlineNotifications();
       const unreadCount = getUnreadNotificationsCount();

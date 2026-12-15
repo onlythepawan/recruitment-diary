@@ -651,15 +651,15 @@
       const isNews = currentTab === "results";
       if (isNews) {
         const newsItems = [
-          { id: "ALL", label: "All Updates" },
-          { id: "RESULT", label: "Results & Merit" },
-          { id: "ADMIT", label: "Admit Card" },
-          { id: "EXTENDED", label: "Extended" },
-          { id: "EXAM", label: "Exam Dates" }
+          { id: "ALL", label: "ALL UPDATES" },
+          { id: "RESULT", label: "RESULTS & MERIT" },
+          { id: "ADMIT", label: "ADMIT CARD" },
+          { id: "EXTENDED", label: "EXTENDED" },
+          { id: "EXAM", label: "EXAM DATES" }
         ];
         bar.innerHTML = newsItems.map(it => {
           const active = newsChipFilter === it.id;
-          return `<button type="button" onclick="setNewsChipFilter('${it.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap shrink-0 ${
+          return `<button type="button" onclick="setNewsChipFilter('${it.id}')" class="px-2.5 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 ${
             active
               ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
               : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border-indigo-100/90 dark:border-slate-700"
@@ -669,17 +669,17 @@
       }
 
       const mkBtnCls = (active) => active
-        ? "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition whitespace-nowrap shrink-0 bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-        : "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition whitespace-nowrap shrink-0 bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700";
+        ? "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+        : "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700";
 
       const allActive = quickChipFilter === "ALL" && quickTrackFilter === "ALL";
       bar.innerHTML = `
-        <button type="button" id="chip-cat-all" onclick="setQuickChipFilter('ALL')" class="${mkBtnCls(allActive)}">All</button>
-        <button type="button" id="chip-cat-job" onclick="setQuickChipFilter('JOB')" class="${mkBtnCls(quickChipFilter === "JOB")}">Job</button>
-        <button type="button" id="chip-cat-adm" onclick="setQuickChipFilter('ADMISSION')" class="${mkBtnCls(quickChipFilter === "ADMISSION")}">Admission</button>
-        <button type="button" id="chip-track-csda" onclick="setQuickTrackFilter('CSDA')" class="${mkBtnCls(quickTrackFilter === "CSDA")}">CS &amp; DA</button>
-        <button type="button" id="chip-track-tech" onclick="setQuickTrackFilter('TECH')" class="${mkBtnCls(quickTrackFilter === "TECH")}">Tech</button>
-        <button type="button" id="chip-track-nontech" onclick="setQuickTrackFilter('NONTECH')" class="${mkBtnCls(quickTrackFilter === "NONTECH")}">Non-Tech</button>
+        <button type="button" id="chip-cat-all" onclick="setQuickChipFilter('ALL')" class="${mkBtnCls(allActive)}">ALL</button>
+        <button type="button" id="chip-cat-job" onclick="setQuickChipFilter('JOB')" class="${mkBtnCls(quickChipFilter === "JOB")}">JOB</button>
+        <button type="button" id="chip-cat-adm" onclick="setQuickChipFilter('ADMISSION')" class="${mkBtnCls(quickChipFilter === "ADMISSION")}">ADMISSION</button>
+        <button type="button" id="chip-track-csda" onclick="setQuickTrackFilter('CSDA')" class="${mkBtnCls(quickTrackFilter === "CSDA")}">CS-DA</button>
+        <button type="button" id="chip-track-tech" onclick="setQuickTrackFilter('TECH')" class="${mkBtnCls(quickTrackFilter === "TECH")}">TECH</button>
+        <button type="button" id="chip-track-nontech" onclick="setQuickTrackFilter('NONTECH')" class="${mkBtnCls(quickTrackFilter === "NONTECH")}">NON-TECH</button>
       `;
     }
 

@@ -123,6 +123,9 @@
       opacity: 1;
       transform: translateY(0) scale(1);
     }
+    main {
+      padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
+    }
   </style>
 </head>
 <body class="bg-[#F4F7FC] text-slate-800 dark:bg-[#070B19] dark:text-slate-100 min-h-screen pb-28 transition-colors duration-300">
@@ -167,19 +170,6 @@
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
-          onclick="openRemindersDrawer()"
-          data-tip="Notifications"
-          aria-label="Notifications"
-          class="relative p-2 rounded-xl bg-amber-50/85 hover:bg-amber-100/85 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-600 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 shadow-[0_4px_14px_-4px_rgba(245,158,11,0.3)] transition shrink-0 whitespace-nowrap"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
-          </svg>
-          <span id="reminder-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">0</span>
-        </button>
-
-        <button
-          type="button"
           onclick="toggleTheme()"
           data-tip="Switch Theme"
           aria-label="Switch Theme"
@@ -193,15 +183,28 @@
           </svg>
         </button>
 
+        <button
+          type="button"
+          onclick="openRemindersDrawer()"
+          data-tip="Notifications"
+          aria-label="Notifications"
+          class="relative p-2 rounded-xl bg-amber-50/85 hover:bg-amber-100/85 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-600 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 shadow-[0_4px_14px_-4px_rgba(245,158,11,0.3)] transition shrink-0 whitespace-nowrap"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+          </svg>
+          <span id="reminder-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">0</span>
+        </button>
+
       </div>
     </div>
   </header>
 
   <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3.5 space-y-3.5">
+  <main class="max-w-7xl mx-auto px-2 sm:px-6 pt-1.5 space-y-1.5">
 
     <!-- STICKY TOP CATEGORY CHIPS + SMART FILTER BAR -->
-    <div class="sticky top-14 z-20 flex items-center justify-between gap-2 px-2.5 py-2 rounded-2xl bg-white/85 dark:bg-slate-900/85 glass-surface border border-indigo-100/80 dark:border-indigo-500/20 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.16)]">
+    <div class="sticky top-14 z-20 flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-2xl bg-white/85 dark:bg-slate-900/85 glass-surface border border-indigo-100/80 dark:border-indigo-500/20 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.16)]">
       <div id="quick-filter-chips-bar" class="flex items-center gap-1 sm:gap-1.5 flex-1 min-w-0 overflow-x-auto no-scrollbar"></div>
 
       <div class="flex items-center shrink-0">
@@ -289,10 +292,10 @@
   </main>
 
   <!-- ==================== FIXED MOBILE-APP BOTTOM NAVIGATION BAR ==================== -->
-  <nav aria-label="Bottom App Navigation" class="fixed bottom-3 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-lg mx-auto p-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 glass-surface border border-indigo-200/70 dark:border-indigo-500/25 shadow-[0_12px_36px_-6px_rgba(99,102,241,0.22),0_0_24px_-4px_rgba(45,212,191,0.14),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_38px_-6px_rgba(79,70,229,0.34),inset_0_1px_0_0_rgba(255,255,255,0.08)] grid grid-cols-5 gap-1 pointer-events-auto" id="desktop-tabs">
-      <button type="button" data-tab="dashboard" onclick="navigateTo('dashboard')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
+  <nav aria-label="Bottom App Navigation" class="fixed bottom-2 inset-x-0 z-40 px-2.5 sm:px-6 pointer-events-none">
+    <div class="max-w-lg mx-auto p-1 rounded-full bg-white/85 dark:bg-slate-900/85 glass-surface border border-indigo-200/75 dark:border-indigo-500/25 shadow-[0_12px_32px_-6px_rgba(99,102,241,0.22),0_0_20px_-4px_rgba(45,212,191,0.14),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_34px_-6px_rgba(79,70,229,0.34),inset_0_1px_0_0_rgba(255,255,255,0.08)] grid grid-cols-5 gap-1 pointer-events-auto" id="desktop-tabs">
+      <button type="button" data-tab="dashboard" onclick="navigateTo('dashboard')" class="nav-tab group flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-semibold tracking-wide transition-all duration-300">
+        <span class="nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300">
           <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
@@ -300,8 +303,8 @@
         <span class="truncate max-w-full">Home</span>
       </button>
 
-      <button type="button" data-tab="jobs" onclick="navigateTo('jobs')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
+      <button type="button" data-tab="jobs" onclick="navigateTo('jobs')" class="nav-tab group flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-semibold tracking-wide transition-all duration-300">
+        <span class="nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300">
           <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
           </svg>
@@ -309,8 +312,8 @@
         <span class="truncate max-w-full">Jobs</span>
       </button>
 
-      <button type="button" data-tab="admissions" onclick="navigateTo('admissions')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
+      <button type="button" data-tab="admissions" onclick="navigateTo('admissions')" class="nav-tab group flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-semibold tracking-wide transition-all duration-300">
+        <span class="nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300">
           <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path>
           </svg>
@@ -318,8 +321,8 @@
         <span class="truncate max-w-full">Admit</span>
       </button>
 
-      <button type="button" data-tab="submitted" onclick="navigateTo('submitted')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
+      <button type="button" data-tab="submitted" onclick="navigateTo('submitted')" class="nav-tab group flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-semibold tracking-wide transition-all duration-300">
+        <span class="nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300">
           <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>
@@ -327,8 +330,8 @@
         <span class="truncate max-w-full">Applied</span>
       </button>
 
-      <button type="button" data-tab="results" onclick="navigateTo('results')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300">
-        <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
+      <button type="button" data-tab="results" onclick="navigateTo('results')" class="nav-tab group flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-semibold tracking-wide transition-all duration-300">
+        <span class="nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300">
           <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path>
           </svg>

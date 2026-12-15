@@ -543,19 +543,94 @@
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
+    function syncActiveTabHighlight(tabKey) {
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const tabName = btn.getAttribute("data-tab");
+        const active = tabName === tabKey;
+        const iconWrap = btn.querySelector(".nav-icon-wrap");
+        btn.className = active
+          ? "nav-tab group relative flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-bold tracking-wide transition-all duration-300 bg-gradient-to-b from-indigo-50/95 via-violet-50/85 to-indigo-100/75 dark:from-indigo-500/25 dark:via-violet-500/20 dark:to-indigo-600/25 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-400/35 shadow-[0_4px_16px_-2px_rgba(99,102,241,0.28),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_4px_18px_-2px_rgba(99,102,241,0.36)]"
+          : "nav-tab group relative flex flex-col items-center justify-center py-1 px-1 rounded-full text-[9.5px] font-semibold tracking-wide transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 border border-transparent active:scale-95";
+        if (iconWrap) {
+          iconWrap.className = active
+            ? "nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300 bg-gradient-to-tr from-indigo-500 to-violet-500 text-white shadow-[0_3px_10px_-1px_rgba(99,102,241,0.45)]"
+            : "nav-icon-wrap w-5 h-5 rounded-full flex items-center justify-center mb-0 transition-all duration-300 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300";
+        }
+      });
+    }
+
+    function reconcileZeroResultFiltersAfterTypeSwitch(kind) {
+      const searchEl = document.getElementById("global-search");
+      const hasSearch = Boolean(searchEl && searchEl.value.trim());
+      if (hasSearch || getFilteredRecords().length > 0) return;
+
+      if (kind === "chip") quickTrackFilter = "ALL";
+      else if (kind === "track") quickChipFilter = "ALL";
+      if (getFilteredRecords().length > 0) return;
+
+      if (currentTab !== "dashboard") {
+        currentTab = "dashboard";
+        syncActiveTabHighlight("dashboard");
+      }
+      if (getFilteredRecords().length > 0) return;
+
+      const streamEl = document.getElementById("filter-stream");
+      if (streamEl && streamEl.value !== "ALL") streamEl.value = "ALL";
+      if (getFilteredRecords().length > 0) { renderMonthPills(); return; }
+
+      if (currentMonth !== "ALL") currentMonth = "ALL";
+      const portalEl = document.getElementById("filter-portal");
+      if (portalEl && portalEl.value !== "ALL") portalEl.value = "ALL";
+      const statusEl = document.getElementById("filter-status");
+      if (statusEl && statusEl.value !== "ALL") statusEl.value = "ALL";
+      urgentOnlyFilter = false;
+      renderMonthPills();
+    }
+
     function setQuickChipFilter(val) {
       if (!val || val === "ALL") {
         quickChipFilter = "ALL";
         quickTrackFilter = "ALL";
+        if (currentTab === "jobs" || currentTab === "admissions" || currentTab === "results") {
+          currentTab = "dashboard";
+          syncActiveTabHighlight("dashboard");
+        }
       } else {
         quickChipFilter = (quickChipFilter === val) ? "ALL" : val;
+        if (quickChipFilter !== "ALL" && (currentTab === "jobs" || currentTab === "admissions" || currentTab === "results")) {
+          currentTab = "dashboard";
+          syncActiveTabHighlight("dashboard");
+        }
       }
+      reconcileZeroResultFiltersAfterTypeSwitch("chip");
       renderApp();
     }
 
     function setQuickTrackFilter(val) {
       quickTrackFilter = (quickTrackFilter === val || !val || val === "ALL") ? "ALL" : val;
+      if (currentTab === "results") {
+        currentTab = "dashboard";
+        syncActiveTabHighlight("dashboard");
+      }
+      const streamEl = document.getElementById("filter-stream");
+      if (streamEl && streamEl.value !== "ALL") {
+        const isTechStream = streamEl.value === "TECH_PG" || streamEl.value === "TECH_UG" || streamEl.value === "ENGG_CS" || streamEl.value === "ENGG_DA";
+        if (((quickTrackFilter === "TECH" || quickTrackFilter === "CSDA") && !isTechStream) || (quickTrackFilter === "NONTECH" && isTechStream)) {
+          streamEl.value = "ALL";
+          renderMonthPills();
+        }
+      }
+      reconcileZeroResultFiltersAfterTypeSwitch("track");
       renderApp();
+    }
+
+    function isCsDaEligibleRecord(rec) {
+      if (!rec) return false;
+      if (rec.stream === "ENGG_CS" || rec.stream === "ENGG_DA") return true;
+      const qual = `${getEligibilityLabel(rec)} ${rec.eligibility || ""}`.toLowerCase();
+      const hay = `${qual} ${rec.title || ""} ${rec.remarks || ""}`.toLowerCase();
+      return /\b(computer\s*science|cse|cs\s*\/\s*it|cs\/it|csa|information\s*technology|it\s*officer|data\s*scien|artificial\s*intelligence|\bai\b|machine\s*learning|\bml\b|\bda\b|gate\s*(?:cs|da)|bca|mca|b\.?sc\s*(?:it|cs|computer)|m\.?sc\s*(?:it|cs|computer)|b\.?tech.*(?:cs|it|ai|data)|m\.?tech.*(?:cs|it|ai|data)|b\.?tech|b\.?e\.?|software|programmer|nielit|nic\b|meity|c-?dac|pgee|scientist)\b/i.test(hay) &&
+        !/\b(10th\s*\+\s*iti)\b/i.test(qual);
     }
 
     function isTechRecord(rec) {
@@ -602,6 +677,7 @@
         <button type="button" id="chip-cat-all" onclick="setQuickChipFilter('ALL')" class="${mkBtnCls(allActive)}">All</button>
         <button type="button" id="chip-cat-job" onclick="setQuickChipFilter('JOB')" class="${mkBtnCls(quickChipFilter === "JOB")}">Job</button>
         <button type="button" id="chip-cat-adm" onclick="setQuickChipFilter('ADMISSION')" class="${mkBtnCls(quickChipFilter === "ADMISSION")}">Admission</button>
+        <button type="button" id="chip-track-csda" onclick="setQuickTrackFilter('CSDA')" class="${mkBtnCls(quickTrackFilter === "CSDA")}">CS &amp; DA</button>
         <button type="button" id="chip-track-tech" onclick="setQuickTrackFilter('TECH')" class="${mkBtnCls(quickTrackFilter === "TECH")}">Tech</button>
         <button type="button" id="chip-track-nontech" onclick="setQuickTrackFilter('NONTECH')" class="${mkBtnCls(quickTrackFilter === "NONTECH")}">Non-Tech</button>
       `;
@@ -4064,6 +4140,7 @@
 
         if (quickChipFilter === "JOB" && rec.category !== "JOB") return false;
         if (quickChipFilter === "ADMISSION" && rec.category !== "ADMISSION") return false;
+        if (quickTrackFilter === "CSDA" && !isCsDaEligibleRecord(rec)) return false;
         if (quickTrackFilter === "TECH" && !isTechRecord(rec)) return false;
         if (quickTrackFilter === "NONTECH" && isTechRecord(rec)) return false;
 
@@ -4079,6 +4156,15 @@
 
     function navigateTo(tabKey) {
       currentTab = tabKey;
+
+      if (tabKey === "dashboard") {
+        quickChipFilter = "ALL";
+        quickTrackFilter = "ALL";
+      } else if (tabKey === "jobs" && quickChipFilter === "ADMISSION") {
+        quickChipFilter = "ALL";
+      } else if (tabKey === "admissions" && quickChipFilter === "JOB") {
+        quickChipFilter = "ALL";
+      }
 
       if (tabKey === "submitted" || tabKey === "results" || tabKey === "jobs" || tabKey === "admissions") {
         const statusSelect = document.getElementById("filter-status");
@@ -4099,19 +4185,7 @@
         sectionTitleEl.textContent = getDynamicSectionHeading(tabKey);
       }
 
-      document.querySelectorAll(".nav-tab").forEach(btn => {
-        const tabName = btn.getAttribute("data-tab");
-        const active = tabName === tabKey;
-        const iconWrap = btn.querySelector(".nav-icon-wrap");
-        btn.className = active
-          ? "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-bold tracking-wide transition-all duration-300 bg-gradient-to-b from-indigo-50/95 via-violet-50/85 to-indigo-100/75 dark:from-indigo-500/25 dark:via-violet-500/20 dark:to-indigo-600/25 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-400/35 shadow-[0_4px_16px_-2px_rgba(99,102,241,0.28),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_4px_18px_-2px_rgba(99,102,241,0.36)]"
-          : "nav-tab group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 border border-transparent active:scale-95";
-        if (iconWrap) {
-          iconWrap.className = active
-            ? "nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300 bg-gradient-to-tr from-indigo-500 to-violet-500 text-white shadow-[0_3px_10px_-1px_rgba(99,102,241,0.45)]"
-            : "nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300";
-        }
-      });
+      syncActiveTabHighlight(tabKey);
 
       renderApp();
     }
@@ -5016,7 +5090,7 @@
         return;
       }
       output.innerHTML = `
-        <div class="space-y-3">
+        <div class="space-y-1.5">
           ${filtered.map((item) => {
             const linked = records.find(r => r.id === item.recordId);
             const tagCls = /MERIT|RESULT/i.test(item.tag)
@@ -5368,7 +5442,7 @@
           return;
         }
 
-        output.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${filtered.map(renderRecordCard).join("")}</div>`;
+        output.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">${filtered.map(renderRecordCard).join("")}</div>`;
         if (activeQuickMenuRecordId) {
           const openMenu = document.getElementById(`card-quick-menu-${activeQuickMenuRecordId}`);
           if (openMenu) {

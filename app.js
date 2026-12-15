@@ -286,6 +286,250 @@
     let currentTab = "dashboard";
     let currentMonth = "ALL";
     let urgentOnlyFilter = false;
+    let quickChipFilter = "ALL";
+    let newsChipFilter = "ALL";
+    let notifPriorityFilter = "ALL";
+    let userPrefs = {
+      themeMode: "light",
+      showKpis: true,
+      compact: false,
+      hideSkipped: false,
+      sortBy: "default"
+    };
+    let activityLog = [];
+    const runtimeDiagnostics = {
+      bootStartMs: (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now(),
+      bootMs: 0,
+      lastCloudSyncMs: 0,
+      lastCloudSyncTime: "",
+      errors: []
+    };
+    let realtimeChannel = null;
+    let realtimeStatus = "standby";
+    let pendingCloudPush = false;
+
+    function captureRuntimeError(source, msg) {
+      try {
+        const entry = {
+          time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          source: String(source || "runtime"),
+          message: String(msg || "Unknown error").slice(0, 140)
+        };
+        runtimeDiagnostics.errors.unshift(entry);
+        if (runtimeDiagnostics.errors.length > 20) runtimeDiagnostics.errors.length = 20;
+        renderSystemHealthUi();
+      } catch (_ignore) {}
+    }
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("error", function(ev) {
+        if (ev && ev.message) captureRuntimeError("window.error", ev.message);
+      });
+      window.addEventListener("unhandledrejection", function(ev) {
+        const reason = ev && ev.reason;
+        const msg = (reason && reason.message) ? reason.message : String(reason || "Promise rejected");
+        captureRuntimeError("promise", msg);
+      });
+    }
+
+    function logActivity(action, detail) {
+      try {
+        const entry = {
+          ts: Date.now(),
+          time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+          date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+          action: String(action || "Update"),
+          detail: String(detail || "").slice(0, 90)
+        };
+        activityLog.unshift(entry);
+        if (activityLog.length > 50) activityLog.length = 50;
+        renderActivityLogUi();
+      } catch (_ignore) {}
+    }
+
+    function renderActivityLogUi() {
+      const listEl = document.getElementById("hub-activity-list");
+      const badgeEl = document.getElementById("hub-activity-count-badge");
+      if (badgeEl) badgeEl.textContent = String(activityLog.length);
+      if (!listEl) return;
+      if (activityLog.length === 0) {
+        listEl.innerHTML = `<div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-[10.5px] text-slate-500 dark:text-slate-400 text-center">No recent activity logged yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = activityLog.slice(0, 25).map(item => `
+        <div class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/75 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-2 text-[10px]">
+          <div class="min-w-0">
+            <span class="font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(item.action)}</span>
+            ${item.detail ? `<span class="text-slate-600 dark:text-slate-300"> — ${escapeHtml(item.detail)}</span>` : ""}
+          </div>
+          <span class="text-[9.5px] text-slate-400 shrink-0 tabular-nums">${escapeHtml(item.date || "")} ${escapeHtml(item.time || "")}</span>
+        </div>
+      `).join("");
+    }
+
+    function clearActivityLog() {
+      activityLog = [];
+      renderActivityLogUi();
+      persistData();
+      showToast("Activity history cleared.");
+    }
+
+    function renderSystemHealthUi() {
+      const pill = document.getElementById("hub-health-pill");
+      const grid = document.getElementById("hub-health-metrics-grid");
+      const errList = document.getElementById("hub-error-trace-list");
+      const errCount = runtimeDiagnostics.errors.length;
+      if (pill) {
+        if (errCount > 0) {
+          pill.textContent = `${errCount} Alert${errCount > 1 ? "s" : ""}`;
+          pill.className = "px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 text-[9px] font-bold";
+        } else {
+          pill.textContent = "Healthy";
+          pill.className = "px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[9px] font-bold";
+        }
+      }
+      if (grid) {
+        const netLabel = (typeof navigator !== "undefined" && navigator.onLine === false) ? "Offline" : "Online";
+        const bootStr = runtimeDiagnostics.bootMs ? `${Math.round(runtimeDiagnostics.bootMs)} ms` : "Ready";
+        const syncStr = runtimeDiagnostics.lastCloudSyncMs ? `${Math.round(runtimeDiagnostics.lastCloudSyncMs)} ms` : "--";
+        grid.innerHTML = `
+          <div class="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><span class="text-slate-400 block text-[9px]">Boot Time</span><strong class="text-slate-800 dark:text-slate-100 tabular-nums">${escapeHtml(bootStr)}</strong></div>
+          <div class="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><span class="text-slate-400 block text-[9px]">Cloud Sync Latency</span><strong class="text-slate-800 dark:text-slate-100 tabular-nums">${escapeHtml(syncStr)}</strong></div>
+          <div class="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><span class="text-slate-400 block text-[9px]">Network / Queue</span><strong class="text-slate-800 dark:text-slate-100">${netLabel}${pendingCloudPush ? " (Queued)" : ""}</strong></div>
+          <div class="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><span class="text-slate-400 block text-[9px]">Realtime Socket</span><strong class="text-slate-800 dark:text-slate-100 uppercase">${escapeHtml(realtimeStatus)}</strong></div>
+        `;
+      }
+      if (errList) {
+        if (errCount === 0) {
+          errList.innerHTML = `<div class="p-2 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 text-[10px] text-emerald-700 dark:text-emerald-300 text-center font-medium">Zero runtime errors recorded in this session.</div>`;
+        } else {
+          errList.innerHTML = runtimeDiagnostics.errors.map(e => `
+            <div class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-[9.5px]">
+              <div class="flex justify-between font-bold text-rose-700 dark:text-rose-300"><span>${escapeHtml(e.source)}</span><span>${escapeHtml(e.time)}</span></div>
+              <div class="text-slate-700 dark:text-slate-200 break-words">${escapeHtml(e.message)}</div>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    function runSystemHealthCheck() {
+      const okData = Array.isArray(records) && records.length > 0;
+      const okStorage = typeof getSafeAuthStorage === "function" && Boolean(getSafeAuthStorage());
+      logActivity("Health Check", `${records.length} cards, Net=${(navigator && navigator.onLine) ? "Online" : "Offline"}`);
+      renderSystemHealthUi();
+      showToast(okData ? `Diagnostics OK: ${records.length} cards loaded (${Math.round(runtimeDiagnostics.bootMs || 0)}ms boot). Storage=${okStorage ? "Ready" : "Memory"}` : "Data array empty!");
+    }
+
+    function clearRuntimeErrors() {
+      runtimeDiagnostics.errors = [];
+      renderSystemHealthUi();
+      showToast("Runtime error trace cleared.");
+    }
+
+    function applyThemeFromMode() {
+      let useDark = false;
+      if (userPrefs.themeMode === "dark") {
+        useDark = true;
+      } else if (userPrefs.themeMode === "system" && typeof window !== "undefined" && window.matchMedia) {
+        useDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+      document.documentElement.classList.toggle("dark", useDark);
+      ["light", "dark", "system"].forEach(m => {
+        const btn = document.getElementById(`theme-btn-${m}`);
+        if (!btn) return;
+        const active = userPrefs.themeMode === m;
+        btn.className = active
+          ? "py-1.5 rounded-lg border text-[10.5px] font-bold bg-indigo-600 text-white border-indigo-600 shadow-2xs transition"
+          : "py-1.5 rounded-lg border text-[10.5px] font-semibold bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-indigo-50 transition";
+      });
+    }
+
+    function setThemeMode(mode) {
+      if (mode !== "light" && mode !== "dark" && mode !== "system") mode = "light";
+      userPrefs.themeMode = mode;
+      applyThemeFromMode();
+      logActivity("Theme Updated", mode.toUpperCase());
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
+      showToast(`Theme set to ${mode.toUpperCase()}`);
+    }
+
+    function applyUserPrefsToUi() {
+      applyThemeFromMode();
+      const kpiStrip = document.getElementById("kpi-strip-section");
+      if (kpiStrip) kpiStrip.classList.toggle("hidden", !userPrefs.showKpis);
+
+      const kpiBtn = document.getElementById("pref-kpi-btn");
+      if (kpiBtn) kpiBtn.textContent = `KPI Strip: ${userPrefs.showKpis ? "Shown" : "Hidden"}`;
+
+      const densBtn = document.getElementById("pref-density-btn");
+      if (densBtn) densBtn.textContent = `View: ${userPrefs.compact ? "Compact" : "Standard"}`;
+
+      const skipBtn = document.getElementById("pref-skipped-btn");
+      if (skipBtn) skipBtn.textContent = `Skipped: ${userPrefs.hideSkipped ? "Hidden" : "Shown"}`;
+
+      const sortSel = document.getElementById("pref-sort-select");
+      if (sortSel) sortSel.value = userPrefs.sortBy || "default";
+    }
+
+    function toggleDashboardPref(prefKey) {
+      if (prefKey === "showKpis") userPrefs.showKpis = !userPrefs.showKpis;
+      else if (prefKey === "compact") userPrefs.compact = !userPrefs.compact;
+      else if (prefKey === "hideSkipped") userPrefs.hideSkipped = !userPrefs.hideSkipped;
+      applyUserPrefsToUi();
+      renderApp();
+      logActivity("Widget Preference", `${prefKey}=${String(userPrefs[prefKey])}`);
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
+    }
+
+    function setDashboardSortPref(sortVal) {
+      userPrefs.sortBy = sortVal || "default";
+      applyUserPrefsToUi();
+      renderApp();
+      logActivity("Sort Order", userPrefs.sortBy);
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
+    }
+
+    function setQuickChipFilter(val) {
+      quickChipFilter = val || "ALL";
+      renderApp();
+    }
+
+    function setNewsChipFilter(val) {
+      newsChipFilter = val || "ALL";
+      renderApp();
+    }
+
+    function renderQuickFilterChipsBar() {
+      const bar = document.getElementById("quick-filter-chips-bar");
+      if (!bar) return;
+      const isNews = currentTab === "results";
+      const items = isNews
+        ? [
+            { id: "ALL", label: "All Updates" },
+            { id: "RESULT", label: "Results & Merit" },
+            { id: "ADMIT", label: "Admit Card" },
+            { id: "EXTENDED", label: "Extended" },
+            { id: "EXAM", label: "Exam Dates" }
+          ]
+        : [
+            { id: "ALL", label: "All Cards" },
+            { id: "FRESHER", label: "Fresher" },
+            { id: "EXPERIENCED", label: "Experienced" },
+            { id: "CLOSING_7D", label: "Closing ≤7d" },
+            { id: "VERIFIED", label: "Verified Link" }
+          ];
+      const activeId = isNews ? newsChipFilter : quickChipFilter;
+      const clickFn = isNews ? "setNewsChipFilter" : "setQuickChipFilter";
+      bar.innerHTML = items.map(it => {
+        const active = activeId === it.id;
+        return `<button type="button" onclick="${clickFn}('${it.id}')" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition whitespace-nowrap shrink-0 ${
+          active
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+            : "bg-white/85 hover:bg-indigo-50 dark:bg-slate-900/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border-indigo-100/90 dark:border-slate-700"
+        }">${escapeHtml(it.label)}</button>`;
+      }).join("");
+    }
 
     function purgeAllNotificationsForRecord(recordId, recordTitle = "") {
       if (!recordId && !recordTitle) return false;
@@ -3257,28 +3501,30 @@
     function renderStorageCapacityIndicator() {
       const usedEl = document.getElementById("hub-storage-used-text");
       const remEl = document.getElementById("hub-storage-remaining-text");
-      const barEl = document.getElementById("hub-storage-progress-bar");
       const breakdownEl = document.getElementById("hub-storage-breakdown-text");
-      if (!usedEl && !remEl && !barEl && !breakdownEl) return;
+      const segCards = document.getElementById("hub-seg-cards");
+      const segNotifs = document.getElementById("hub-seg-notifs");
+      const segTrash = document.getElementById("hub-seg-trash");
+      const segLogs = document.getElementById("hub-seg-logs");
+      if (!usedEl && !remEl && !breakdownEl) return;
 
       const MAX_BYTES = 500 * 1024 * 1024;
-      let totalBytes = 0;
-      try {
-        const cloudPayload = JSON.stringify({
-          records,
-          trashedRecords,
-          trashedNews,
-          appNotifications,
-          archivedNotifications,
-          timeVersionHistory,
-          customPortalSources
-        });
-        totalBytes = new Blob([cloudPayload]).size;
-      } catch (_err) {}
+      const calcBytes = (obj) => {
+        try {
+          return new Blob([JSON.stringify(obj)]).size;
+        } catch (_err) {
+          return 0;
+        }
+      };
+
+      const cardsBytes = calcBytes(records);
+      const notifsBytes = calcBytes({ appNotifications, archivedNotifications });
+      const trashBytes = calcBytes({ trashedRecords, trashedNews });
+      const logsBytes = calcBytes({ timeVersionHistory, customPortalSources, activityLog });
+      const totalBytes = cardsBytes + notifsBytes + trashBytes + logsBytes;
 
       const usedMb = totalBytes / (1024 * 1024);
       const remMb = Math.max(0, (MAX_BYTES - totalBytes) / (1024 * 1024));
-      const pct = Math.min(100, Math.max(totalBytes > 0 ? 1 : 0, (totalBytes / MAX_BYTES) * 100));
 
       if (usedEl) {
         usedEl.textContent = usedMb < 0.1
@@ -3288,11 +3534,15 @@
       if (remEl) {
         remEl.textContent = `${remMb.toFixed(2)} MB left`;
       }
-      if (barEl) {
-        barEl.style.width = `${pct.toFixed(2)}%`;
+      if (totalBytes > 0 && segCards && segNotifs && segTrash && segLogs) {
+        const displayTotalPct = Math.min(100, Math.max(8, (totalBytes / MAX_BYTES) * 100));
+        segCards.style.width = `${((cardsBytes / totalBytes) * displayTotalPct).toFixed(2)}%`;
+        segNotifs.style.width = `${((notifsBytes / totalBytes) * displayTotalPct).toFixed(2)}%`;
+        segTrash.style.width = `${((trashBytes / totalBytes) * displayTotalPct).toFixed(2)}%`;
+        segLogs.style.width = `${((logsBytes / totalBytes) * displayTotalPct).toFixed(2)}%`;
       }
       if (breakdownEl) {
-        breakdownEl.textContent = `${records.length}C • ${trashedRecords.length}T • ${timeVersionHistory.length}V • ${appNotifications.length}N`;
+        breakdownEl.textContent = `${records.length}C (${(cardsBytes / 1024).toFixed(0)}K) • ${appNotifications.length}N (${(notifsBytes / 1024).toFixed(0)}K) • ${trashedRecords.length}T • ${activityLog.length}L`;
       }
     }
 
@@ -3319,6 +3569,9 @@
       renderTrashBinList();
       renderMonthPills();
       renderStorageCapacityIndicator();
+      applyUserPrefsToUi();
+      renderActivityLogUi();
+      renderSystemHealthUi();
       if (typeof updateCloudAuthUi === "function") updateCloudAuthUi();
       popup.classList.toggle("hidden");
     }
@@ -3344,7 +3597,7 @@
     }
 
     function toggleHubSection(sectionId) {
-      const allSections = ["hub-sec-portals", "hub-sec-backup", "hub-sec-trash", "hub-sec-cloud"];
+      const allSections = ["hub-sec-cloud", "hub-sec-trash", "hub-sec-portals", "hub-sec-backup", "hub-sec-customize", "hub-sec-activity", "hub-sec-health"];
       allSections.forEach(id => {
         const el = document.getElementById(id);
         const chev = document.getElementById(`chev-${id}`);
@@ -3358,6 +3611,9 @@
             renderStorageCapacityIndicator();
             renderTimeVersionsList();
           }
+          if (isOpening && id === "hub-sec-customize") applyUserPrefsToUi();
+          if (isOpening && id === "hub-sec-activity") renderActivityLogUi();
+          if (isOpening && id === "hub-sec-health") renderSystemHealthUi();
         } else {
           el.classList.add("hidden");
           if (chev) chev.style.transform = "rotate(0deg)";
@@ -3431,6 +3687,7 @@
     }
 
     function sortRecordsSmart(list) {
+      const sortMode = (userPrefs && userPrefs.sortBy) || "default";
       const getGroupRank = (status) => {
         if (status === "Pending") return 0;
         if (isSubmittedLike(status)) return 1;
@@ -3441,6 +3698,24 @@
         const pinA = a.pinned ? 0 : 1;
         const pinB = b.pinned ? 0 : 1;
         if (pinA !== pinB) return pinA - pinB;
+
+        if (sortMode === "title") {
+          return normalizeRecruitmentTitle(a.title).localeCompare(normalizeRecruitmentTitle(b.title));
+        }
+
+        if (sortMode === "newest") {
+          const sA = parseIndianDate(a.start) || parseIndianDate(a.deadline) || new Date(1970, 0, 1);
+          const sB = parseIndianDate(b.start) || parseIndianDate(b.deadline) || new Date(1970, 0, 1);
+          if (sB.getTime() !== sA.getTime()) return sB.getTime() - sA.getTime();
+        }
+
+        if (sortMode === "deadline") {
+          const dA = getDaysRemaining(a.deadline);
+          const dB = getDaysRemaining(b.deadline);
+          const vA = dA === null ? 99999 : (dA < 0 ? 50000 - dA : dA);
+          const vB = dB === null ? 99999 : (dB < 0 ? 50000 - dB : dB);
+          if (vA !== vB) return vA - vB;
+        }
 
         const rankA = getGroupRank(a.status);
         const rankB = getGroupRank(b.status);
@@ -3558,6 +3833,21 @@
         if (portalVal !== "ALL" && rec.portal !== portalVal) return false;
         if (!matchesSelectedStream(rec, streamVal)) return false;
         if (statusVal !== "ALL" && rec.status !== statusVal) return false;
+        if (userPrefs && userPrefs.hideSkipped && statusVal === "ALL" && currentTab === "dashboard" && rec.status === "Skipped") return false;
+
+        if (quickChipFilter === "FRESHER") {
+          const expObj = getExperienceTag(rec);
+          if (/exp/i.test(expObj.label) && !/fresher/i.test(expObj.label)) return false;
+        } else if (quickChipFilter === "EXPERIENCED") {
+          const expObj = getExperienceTag(rec);
+          if (!/exp/i.test(expObj.label)) return false;
+        } else if (quickChipFilter === "CLOSING_7D") {
+          if (rec.status !== "Pending") return false;
+          const d = getDaysRemaining(rec.deadline);
+          if (d === null || d < 0 || d > 7) return false;
+        } else if (quickChipFilter === "VERIFIED") {
+          if (rec.linkVerified !== true && !isDirectOfficialApplyUrl(rec.applyUrl)) return false;
+        }
 
         if (searchVal) {
           const hay = `${rec.title} ${rec.remarks} ${rec.portal} ${rec.month} ${rec.selection} ${rec.stream}`.toLowerCase();
@@ -3628,6 +3918,8 @@
     function resetAllFilters() {
       currentMonth = "ALL";
       urgentOnlyFilter = false;
+      quickChipFilter = "ALL";
+      newsChipFilter = "ALL";
       const searchEl = document.getElementById("global-search");
       if (searchEl) searchEl.value = "";
       const portalEl = document.getElementById("filter-portal");
@@ -4472,11 +4764,16 @@
     }
 
     function renderNewsFeedView() {
+      renderQuickFilterChipsBar();
       const entries = buildNewsFeedEntries();
       const searchVal = ((document.getElementById("global-search") ? document.getElementById("global-search").value : "") || "").trim().toLowerCase();
       const portalVal = (document.getElementById("filter-portal") ? document.getElementById("filter-portal").value : "") || "ALL";
       const filtered = entries.filter(e => {
         if (portalVal !== "ALL" && e.portal !== portalVal) return false;
+        if (newsChipFilter === "RESULT" && !/RESULT|MERIT|SCORE/i.test(e.tag + " " + e.title)) return false;
+        if (newsChipFilter === "ADMIT" && !/ADMIT|HALL\s*TICKET|CALL\s*LETTER/i.test(e.tag + " " + e.title)) return false;
+        if (newsChipFilter === "EXTENDED" && !/EXTEND|LAST\s*DATE|ALERT/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
+        if (newsChipFilter === "EXAM" && !/EXAM|SCHEDULE|DATE\s*SHEET/i.test(e.tag + " " + e.title)) return false;
         if (searchVal) {
           const hay = `${e.title} ${e.summary} ${e.tag} ${e.portal}`.toLowerCase();
           if (!hay.includes(searchVal)) return false;
@@ -4602,8 +4899,9 @@
         { val: "Skipped", label: "Skipped Application", dot: "bg-slate-400" }
       ];
 
+      const isCompact = Boolean(userPrefs && userPrefs.compact);
       return `
-        <article id="rec-card-${rec.id}" class="soft-glow-card rounded-2xl border ${theme.cardBorder} ${theme.cardBg} ${rec.pinned ? "ring-2 ring-indigo-400/80 dark:ring-indigo-400/70" : ""} glass-surface p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
+        <article id="rec-card-${rec.id}" class="soft-glow-card rounded-2xl border ${theme.cardBorder} ${theme.cardBg} ${rec.pinned ? "ring-2 ring-indigo-400/80 dark:ring-indigo-400/70" : ""} glass-surface ${isCompact ? "p-2.5 sm:p-3" : "p-3.5 sm:p-4"} flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
           <div>
             <div class="flex items-start justify-between gap-1.5 mb-2 min-h-[22px]">
               <div class="flex flex-wrap items-center gap-1 min-w-0">
@@ -4813,6 +5111,7 @@
       try {
         updateKpiCounts();
         updateFilterActiveIndicators();
+        renderQuickFilterChipsBar();
         const sectionTitleEl = document.getElementById("section-title");
         if (sectionTitleEl) {
           sectionTitleEl.textContent = getDynamicSectionHeading(currentTab);
@@ -4853,6 +5152,7 @@
       records[idx].status = newStatus;
       records[idx].userEdited = true;
       persistData();
+      logActivity(`Status → ${newStatus}`, normalizeRecruitmentTitle(records[idx].title).slice(0, 48));
       recordTimeVersionSnapshot(`Status → ${newStatus}: ${normalizeRecruitmentTitle(records[idx].title).slice(0, 24)}`);
       renderApp();
       showToast(`Status updated to ${newStatus.toUpperCase()}`);
@@ -4905,11 +5205,56 @@
       });
     }
 
+    function getNotificationPriority(n) {
+      const tag = String((n && n.tag) || "").toUpperCase();
+      const msg = String((n && n.message) || (Array.isArray(n && n.lines) ? n.lines.join(" ") : "")).toLowerCase();
+      if (/RESULT\s*DECLARED|ADMIT\s*CARD/.test(tag) || /\b(closing\s*today|1\s*day\s*left|0\s*days?\s*left)\b/.test(msg)) {
+        return "URGENT";
+      }
+      if (/DEADLINE\s*EXTENDED|ANSWER\s*KEY|CLOSING/.test(tag) || /\b([2-7]\s*days?\s*left|closing\s*tomorrow|closing\s*soon)\b/.test(msg)) {
+        return "HIGH";
+      }
+      return "NORMAL";
+    }
+
+    function setNotificationPriorityFilter(prio) {
+      notifPriorityFilter = prio || "ALL";
+      renderNotificationsDrawerList();
+    }
+
+    function updateNotifDevicePermBadge() {
+      const b = document.getElementById("notif-device-perm-badge");
+      if (!b) return;
+      if (typeof Notification === "undefined") {
+        b.textContent = "Alerts: Unsupported";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        b.textContent = "Alerts: Allowed ✓";
+        b.className = "text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 shrink-0";
+      } else if (Notification.permission === "denied") {
+        b.textContent = "Alerts: Blocked";
+        b.className = "text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 shrink-0";
+      } else {
+        b.textContent = "Alerts: Off";
+        b.className = "text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0";
+      }
+    }
+
     function renderNotificationsDrawerList() {
       const listEl = document.getElementById("reminders-list");
       if (!listEl) return;
 
       updateKpiCounts();
+      updateNotifDevicePermBadge();
+      ["ALL", "URGENT", "HIGH"].forEach(pk => {
+        const pBtn = document.getElementById(`notif-prio-${pk.toLowerCase()}`);
+        if (!pBtn) return;
+        const active = notifPriorityFilter === pk;
+        pBtn.className = active
+          ? "px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white border border-indigo-600 transition whitespace-nowrap"
+          : "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap";
+      });
       const isArchiveMode = drawerViewMode === "archive";
       const isUnreadMode = drawerViewMode === "unread";
       const isStarredMode = drawerViewMode === "starred";
@@ -4962,6 +5307,9 @@
         sourceList = appNotifications.filter(n => !n.read);
       } else if (isStarredMode) {
         sourceList = appNotifications.filter(n => Boolean(n.starred));
+      }
+      if (!isArchiveMode && notifPriorityFilter !== "ALL") {
+        sourceList = sourceList.filter(n => getNotificationPriority(n) === notifPriorityFilter);
       }
 
       if (sourceList.length === 0) {
@@ -5114,6 +5462,12 @@
 
         const linkedRec = records.find(r => r.id === n.recordId);
         const portalName = (n.portal || (linkedRec && linkedRec.portal) || "SARKARI NETWORK").toUpperCase();
+        const prioTier = getNotificationPriority(n);
+        const prioBadgeHtml = prioTier === "URGENT"
+          ? `<span class="text-[8.5px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-rose-600 text-white shrink-0">URGENT</span>`
+          : (prioTier === "HIGH"
+              ? `<span class="text-[8.5px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 shrink-0">HIGH</span>`
+              : "");
 
         return `
           <div
@@ -5124,6 +5478,7 @@
             <div class="flex items-center justify-between gap-1.5 mb-1.5">
               <div class="flex items-center gap-1.5 min-w-0">
                 ${isUnread ? `<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0 animate-pulse"></span>` : `<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0"></span>`}
+                ${prioBadgeHtml}
                 <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-md ${tagStyle} truncate">${escapeHtml(n.tag)}</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -5200,10 +5555,12 @@
         return;
       }
       Notification.requestPermission().then(perm => {
+        updateNotifDevicePermBadge();
         if (perm === "granted") {
           new Notification("RECRUITMENT DIARY PRO", {
             body: "Local deadline alerts activated on your device!"
           });
+          logActivity("Device Alerts", "Enabled");
           showToast("Push notifications enabled!");
         } else {
           showToast("Notification permission dismissed.");
@@ -5422,9 +5779,39 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        logActivity("Export JSON", `${records.length} cards exported`);
         showToast("Full state & change-version backup JSON downloaded.");
       } catch (e) {
+        captureRuntimeError("exportJson", e && e.message);
         showToast("Unable to export backup.");
+      }
+    }
+
+    function exportApplicationsCsv() {
+      try {
+        const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+        const headers = ["ID", "Title", "Category", "Stream", "Status", "Deadline", "ExamDate", "ResultDate", "Fees", "Vacancy", "Portal", "ApplyUrl", "Remarks"];
+        const lines = [headers.map(csvCell).join(",")];
+        records.forEach(r => {
+          lines.push([
+            r.id, r.title, r.category, r.stream, r.status, r.deadline,
+            r.exam, r.resultDate, r.fees, r.vacancy, r.portal, r.applyUrl, r.remarks
+          ].map(csvCell).join(","));
+        });
+        const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `recruitment-diary-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        logActivity("Export CSV", `${records.length} rows exported`);
+        showToast(`CSV spreadsheet downloaded (${records.length} cards).`);
+      } catch (e) {
+        captureRuntimeError("exportCsv", e && e.message);
+        showToast("Unable to export CSV.");
       }
     }
 
@@ -5530,8 +5917,8 @@
     }
 
     function toggleTheme() {
-      document.documentElement.classList.toggle("dark");
-      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
+      const isCurrentlyDark = document.documentElement.classList.contains("dark");
+      setThemeMode(isCurrentlyDark ? "light" : "dark");
     }
 
     function setupIconOnlyHoverTooltips() {
@@ -5676,8 +6063,13 @@
       safeInitStep(() => renderMonthPills());
       safeInitStep(() => renderLiveCalendarClockAndSlots());
       safeInitStep(() => renderPortalFetchDiagnostics());
+      safeInitStep(() => applyUserPrefsToUi());
+      safeInitStep(() => renderActivityLogUi());
+      safeInitStep(() => renderSystemHealthUi());
       safeInitStep(() => startSilentRealtimeSync());
       navigateTo("dashboard");
+      runtimeDiagnostics.bootMs = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - runtimeDiagnostics.bootStartMs;
+      renderSystemHealthUi();
       window.__RD_BOOTED__ = true;
       setTimeout(() => {
         if (typeof initCloudAuthAndSync === "function") initCloudAuthAndSync();
@@ -5875,6 +6267,36 @@
         if (hubOut) hubOut.classList.remove("hidden");
       }
       renderTrashBinList();
+      updateRealtimeCloudIndicators();
+    }
+
+    function updateRealtimeCloudIndicators() {
+      const rtPill = document.getElementById("hub-realtime-pill");
+      const queueBanner = document.getElementById("hub-offline-queue-banner");
+      const lastSyncEl = document.getElementById("hub-cloud-last-sync-text");
+      const isOnline = (typeof navigator === "undefined") ? true : navigator.onLine !== false;
+      if (rtPill) {
+        if (!isOnline) {
+          rtPill.textContent = "● Offline Mode";
+          rtPill.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-300 dark:border-amber-700";
+        } else if (realtimeStatus === "live") {
+          rtPill.textContent = "● Realtime: Live";
+          rtPill.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700";
+        } else if (realtimeStatus === "connecting") {
+          rtPill.textContent = "● Realtime: Connecting";
+          rtPill.className = "px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-300 dark:border-sky-700";
+        } else {
+          rtPill.textContent = currentCloudUser ? "● Realtime: Standby" : "● Guest Session";
+          rtPill.className = "px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
+        }
+      }
+      if (queueBanner) queueBanner.classList.toggle("hidden", !pendingCloudPush);
+      if (lastSyncEl) {
+        lastSyncEl.textContent = runtimeDiagnostics.lastCloudSyncTime
+          ? `Last synced: ${runtimeDiagnostics.lastCloudSyncTime} (${Math.round(runtimeDiagnostics.lastCloudSyncMs || 0)} ms)`
+          : "Connected • Ready to sync";
+      }
+      renderSystemHealthUi();
     }
 
     async function signInWithGoogleCloud() {
@@ -6124,6 +6546,13 @@
     async function pushAllToSupabaseCloud() {
       const client = await ensureSupabaseClient();
       if (!client || !currentCloudUser) return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        pendingCloudPush = true;
+        setCloudSyncBadge("Queued (Offline)", false, false);
+        updateRealtimeCloudIndicators();
+        return;
+      }
+      const syncStart = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
       try {
         setCloudSyncBadge("Syncing...", true);
         const uid = currentCloudUser.id;
@@ -6164,7 +6593,9 @@
           custom_portal_sources: {
             customPortals: customPortalSources,
             trashedNews,
-            theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+            theme: userPrefs.themeMode || (document.documentElement.classList.contains("dark") ? "dark" : "light"),
+            userPrefs,
+            activityLog: activityLog.slice(0, 50),
             pausedPortals: Array.from(pausedPortalUrls),
             autoBackupEnabled,
             autoBackupLastSavedAt
@@ -6173,12 +6604,19 @@
           updated_at: new Date().toISOString()
         }, { onConflict: "user_id" });
         if (stateErr) throw stateErr;
+        pendingCloudPush = false;
+        runtimeDiagnostics.lastCloudSyncMs = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - syncStart;
+        runtimeDiagnostics.lastCloudSyncTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         setCloudSyncBadge("Synced", false, false);
         const lbl = document.getElementById("cloud-last-sync-label");
-        if (lbl) lbl.textContent = `Last synced: ${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} (${records.length} personal cards saved in Supabase)`;
+        if (lbl) lbl.textContent = `Last synced: ${runtimeDiagnostics.lastCloudSyncTime} (${records.length} personal cards saved in Supabase)`;
+        updateRealtimeCloudIndicators();
       } catch (err) {
+        pendingCloudPush = true;
         console.warn("Cloud push deferred:", err);
+        captureRuntimeError("cloudPush", err && err.message ? err.message : "Sync failed");
         setCloudSyncBadge("Sync Error", false, true);
+        updateRealtimeCloudIndicators();
       }
     }
 
@@ -6244,9 +6682,16 @@
             if (Array.isArray(cps.pausedPortals)) pausedPortalUrls = new Set(cps.pausedPortals);
             if (typeof cps.autoBackupEnabled === "boolean") autoBackupEnabled = cps.autoBackupEnabled;
             if (cps.autoBackupLastSavedAt) autoBackupLastSavedAt = cps.autoBackupLastSavedAt;
-            if (cps.theme === "dark" || cps.theme === "light") {
-              document.documentElement.classList.toggle("dark", cps.theme === "dark");
+            if (cps.userPrefs && typeof cps.userPrefs === "object") {
+              userPrefs = Object.assign({}, userPrefs, cps.userPrefs);
+            } else if (cps.theme === "dark" || cps.theme === "light" || cps.theme === "system") {
+              userPrefs.themeMode = cps.theme;
             }
+            if (Array.isArray(cps.activityLog)) {
+              activityLog = cps.activityLog.slice(0, 50);
+              renderActivityLogUi();
+            }
+            applyUserPrefsToUi();
           }
         }
 
@@ -6295,6 +6740,46 @@
       await pullOrPushCloudState(isManual);
     }
 
+    let cloudRealtimeTimerId = null;
+
+    function setupSupabaseRealtimeSubscription(client, uid) {
+      try {
+        if (!client || typeof client.channel !== "function") return;
+        if (realtimeChannel && typeof client.removeChannel === "function") {
+          client.removeChannel(realtimeChannel);
+          realtimeChannel = null;
+        }
+        if (!uid) {
+          realtimeStatus = "standby";
+          updateRealtimeCloudIndicators();
+          return;
+        }
+        realtimeStatus = "connecting";
+        updateRealtimeCloudIndicators();
+        const triggerRealtimePull = () => {
+          if (cloudRealtimeTimerId) clearTimeout(cloudRealtimeTimerId);
+          cloudRealtimeTimerId = setTimeout(() => {
+            if (!isPullingOrPushingCloud && currentCloudUser) {
+              pullOrPushCloudState(false);
+            }
+          }, 700);
+        };
+        realtimeChannel = client
+          .channel(`rd-live-sync-${uid.slice(0, 8)}`)
+          .on("postgres_changes", { event: "*", schema: "public", table: "user_applications", filter: `user_id=eq.${uid}` }, triggerRealtimePull)
+          .on("postgres_changes", { event: "*", schema: "public", table: "user_diary_state", filter: `user_id=eq.${uid}` }, triggerRealtimePull)
+          .on("postgres_changes", { event: "*", schema: "public", table: "global_removed_items" }, () => loadGlobalRemovedItems(true))
+          .subscribe(status => {
+            if (status === "SUBSCRIBED") realtimeStatus = "live";
+            else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") realtimeStatus = "error";
+            else if (status === "CLOSED") realtimeStatus = "standby";
+            updateRealtimeCloudIndicators();
+          });
+      } catch (rtErr) {
+        captureRuntimeError("realtime", rtErr && rtErr.message);
+      }
+    }
+
     async function initCloudAuthAndSync() {
       loadGlobalRemovedItems(true);
       const client = await ensureSupabaseClient();
@@ -6306,6 +6791,7 @@
         updateCloudAuthUi();
         if (currentCloudUser) {
           await pullOrPushCloudState(false);
+          setupSupabaseRealtimeSubscription(client, currentCloudUser.id);
         }
         client.auth.onAuthStateChange(async (_event, session) => {
           const incomingUser = (session && session.user) || null;
@@ -6313,7 +6799,12 @@
           currentCloudUser = incomingUser;
           if (switchedUser) resetWorkspaceToNeutralForUserSwitch();
           updateCloudAuthUi();
-          if (currentCloudUser && switchedUser) await pullOrPushCloudState(false);
+          if (currentCloudUser && switchedUser) {
+            await pullOrPushCloudState(false);
+            setupSupabaseRealtimeSubscription(client, currentCloudUser.id);
+          } else if (!currentCloudUser) {
+            setupSupabaseRealtimeSubscription(client, null);
+          }
         });
 
         const refreshOnDeviceResume = () => {
@@ -6324,6 +6815,17 @@
         };
         document.addEventListener("visibilitychange", refreshOnDeviceResume);
         window.addEventListener("focus", refreshOnDeviceResume);
+        window.addEventListener("online", () => {
+          updateRealtimeCloudIndicators();
+          if (pendingCloudPush && currentCloudUser) {
+            pushAllToSupabaseCloud();
+          } else if (currentCloudUser) {
+            pullOrPushCloudState(false);
+          }
+        });
+        window.addEventListener("offline", () => {
+          updateRealtimeCloudIndicators();
+        });
         window.addEventListener("pagehide", () => {
           if (cloudSyncDebounceId && currentCloudUser) {
             clearTimeout(cloudSyncDebounceId);
@@ -6333,6 +6835,7 @@
         });
       } catch (err) {
         console.warn("Supabase init skipped:", err);
+        captureRuntimeError("cloudInit", err && err.message);
       }
     }
 

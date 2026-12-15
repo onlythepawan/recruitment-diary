@@ -265,7 +265,7 @@
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3.5 space-y-3.5">
 
     <!-- COMPACT CENTERED 5-CARD LUMINOUS GLASS KPI STRIP -->
-    <section aria-label="Summary Metrics" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+    <section id="kpi-strip-section" aria-label="Summary Metrics" class="grid grid-cols-5 gap-1.5 sm:gap-2">
       <button type="button" onclick="resetAllFilters(); navigateTo('dashboard');" class="flex flex-col items-center justify-center text-center py-2 px-1 sm:px-2 rounded-2xl bg-white/85 dark:bg-slate-900/80 glass-surface border border-indigo-200/80 dark:border-indigo-500/30 hover:border-indigo-400/80 shadow-[0_8px_26px_-6px_rgba(99,102,241,0.22)] hover:shadow-[0_12px_32px_-6px_rgba(99,102,241,0.34)] active:scale-95 transition-all">
         <div class="text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-300 truncate max-w-full">Total</div>
         <div id="kpi-total" class="text-sm sm:text-lg font-bold tabular-nums text-slate-800 dark:text-white leading-tight mt-0.5">0</div>
@@ -383,6 +383,9 @@
         </div>
       </div>
     </div>
+
+    <!-- QUICK FILTER / NEWS TAG CHIPS STRIP -->
+    <div id="quick-filter-chips-bar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
 
     <!-- RECORDS OUTPUT CONTAINER -->
     <section id="records-output" class="min-h-[280px]"></section>
@@ -530,20 +533,29 @@
         <button type="button" onclick="closeLogoPortalPopup()" data-tip="Close" aria-label="Close Command Hub" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/60 text-slate-600 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">✕</button>
       </div>
 
-      <!-- ALWAYS-VISIBLE STORAGE GRAPH & AUTO-BACKUP DIRECTLY UNDER HUB HEADER -->
-      <div class="p-2.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 space-y-2 shrink-0">
+      <!-- ALWAYS-VISIBLE MULTI-SEGMENT STORAGE GRAPH DIRECTLY UNDER HUB HEADER -->
+      <div class="p-2.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 space-y-1.5 shrink-0">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10.5px] font-bold tracking-wide text-indigo-800 dark:text-indigo-200 flex items-center gap-1.5">
             <span>🗄️</span> Storage Quota (500 MB)
           </span>
-          <span id="hub-storage-used-text" class="text-[10px] font-bold tabular-nums text-indigo-700 dark:text-indigo-200">0.00 MB used</span>
+          <span id="hub-storage-used-text" class="text-[10px] font-bold tabular-nums text-indigo-700 dark:text-indigo-200">0.0 KB synced</span>
         </div>
-        <div class="w-full h-2.5 rounded-full bg-slate-200/90 dark:bg-slate-800 overflow-hidden shadow-inner">
-          <div id="hub-storage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-500 transition-all duration-300" style="width: 1%;"></div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200/90 dark:bg-slate-800 overflow-hidden shadow-inner flex">
+          <div id="hub-seg-cards" class="h-full bg-indigo-500 transition-all duration-300" style="width: 1%;"></div>
+          <div id="hub-seg-notifs" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%;"></div>
+          <div id="hub-seg-trash" class="h-full bg-rose-500 transition-all duration-300" style="width: 0%;"></div>
+          <div id="hub-seg-logs" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
         </div>
-        <div class="flex items-center justify-between gap-2 text-[10px] font-medium">
+        <div class="flex items-center justify-between gap-2 text-[9.5px] font-medium">
           <span id="hub-storage-remaining-text" class="text-emerald-700 dark:text-emerald-300 font-semibold tabular-nums">500.00 MB left</span>
           <span id="hub-storage-breakdown-text" class="text-slate-600 dark:text-slate-300 truncate">0C • 0T • 0N</span>
+        </div>
+        <div id="hub-storage-legend" class="flex flex-wrap items-center gap-2 pt-0.5 text-[9px] font-semibold text-slate-600 dark:text-slate-300">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Cards</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Alerts</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Trash</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Logs</span>
         </div>
       </div>
 
@@ -571,8 +583,16 @@
             <span id="chev-hub-sec-cloud" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
           </button>
           <div id="hub-sec-cloud" class="px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-semibold">
+              <span id="hub-realtime-pill" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">● Realtime: Standby</span>
+              <span id="hub-session-refresh-pill" class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">Auto-Refresh On</span>
+            </div>
+            <div id="hub-offline-queue-banner" class="hidden px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+              Pending offline sync queued — will auto-sync on reconnect.
+            </div>
             <div id="hub-cloud-signed-in-summary" class="hidden space-y-2">
               <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 truncate" id="hub-cloud-email-text">Connected</div>
+              <div id="hub-cloud-last-sync-text" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Waiting for sync...</div>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="syncCloudFullNow(true)" class="py-1.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition">↻ Sync Now</button>
                 <button type="button" onclick="signOutCloudAccount()" class="py-1.5 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-semibold transition">Sign Out</button>
@@ -639,12 +659,15 @@
             <span id="chev-hub-sec-backup" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
           </button>
           <div id="hub-sec-backup" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-800 dark:text-slate-200 transition text-center">
-                Export JSON
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="exportBackupJson()" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-800 dark:text-slate-200 transition text-center">
+                JSON
               </button>
-              <label class="py-1.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition text-center cursor-pointer shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)]">
-                Restore JSON
+              <button type="button" onclick="exportApplicationsCsv()" class="py-1.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 border border-emerald-200 dark:border-emerald-800 text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-300 transition text-center">
+                CSV
+              </button>
+              <label class="py-1.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10.5px] font-semibold transition text-center cursor-pointer shadow-[0_4px_12px_-2px_rgba(99,102,241,0.4)]">
+                Restore
                 <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
               </label>
             </div>
@@ -697,6 +720,71 @@
             </div>
           </div>
         </div>
+
+        <!-- SECTION 5: DISPLAY, THEME & WIDGET CUSTOMIZER -->
+        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+          <button type="button" onclick="toggleHubSection('hub-sec-customize')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <span class="text-violet-500 dark:text-violet-400">🎨</span> Theme & Dashboard Widgets
+            </span>
+            <span id="chev-hub-sec-customize" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+          </button>
+          <div id="hub-sec-customize" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2.5">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Appearance Mode</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" id="theme-btn-light" onclick="setThemeMode('light')" class="py-1.5 rounded-lg border text-[10.5px] font-semibold transition">☀️ Light</button>
+                <button type="button" id="theme-btn-dark" onclick="setThemeMode('dark')" class="py-1.5 rounded-lg border text-[10.5px] font-semibold transition">🌙 Dark</button>
+                <button type="button" id="theme-btn-system" onclick="setThemeMode('system')" class="py-1.5 rounded-lg border text-[10.5px] font-semibold transition">🖥️ Auto</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" id="pref-kpi-btn" onclick="toggleDashboardPref('showKpis')" class="py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition text-left">KPI Strip: Shown</button>
+              <button type="button" id="pref-density-btn" onclick="toggleDashboardPref('compact')" class="py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition text-left">View: Standard</button>
+              <button type="button" id="pref-skipped-btn" onclick="toggleDashboardPref('hideSkipped')" class="py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition text-left">Skipped: Shown</button>
+              <select id="pref-sort-select" onchange="setDashboardSortPref(this.value)" aria-label="Sort Order" class="py-1.5 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold text-slate-700 dark:text-slate-200">
+                <option value="default">Sort: Smart</option>
+                <option value="deadline">Sort: Deadline</option>
+                <option value="newest">Sort: Newest</option>
+                <option value="title">Sort: Title A-Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6: USER ACTIVITY LOG -->
+        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+          <button type="button" onclick="toggleHubSection('hub-sec-activity')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-indigo-50/80 dark:hover:bg-slate-800 transition">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <span class="text-amber-500 dark:text-amber-400">📜</span> Activity History
+              <span id="hub-activity-count-badge" class="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300 text-[9px] font-bold tabular-nums">0</span>
+            </span>
+            <span id="chev-hub-sec-activity" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+          </button>
+          <div id="hub-sec-activity" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-activity-list" class="max-h-44 overflow-y-auto space-y-1"></div>
+            <button type="button" onclick="clearActivityLog()" class="w-full py-1 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 transition">Clear Activity History</button>
+          </div>
+        </div>
+
+        <!-- SECTION 7: SYSTEM HEALTH & ERROR TRACING -->
+        <div class="rounded-xl border border-indigo-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-800/90 overflow-hidden">
+          <button type="button" onclick="toggleHubSection('hub-sec-health')" class="w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-slate-800 transition">
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <span class="text-emerald-500 dark:text-emerald-400">🩺</span> System Health & Errors
+              <span id="hub-health-pill" class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[9px] font-bold">Healthy</span>
+            </span>
+            <span id="chev-hub-sec-health" class="text-xs font-bold text-slate-500 transition-transform">▸</span>
+          </button>
+          <div id="hub-sec-health" class="hidden px-3 pb-3 pt-2 bg-white dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 space-y-2">
+            <div id="hub-health-metrics-grid" class="grid grid-cols-2 gap-1.5 text-[10px]"></div>
+            <div id="hub-error-trace-list" class="max-h-36 overflow-y-auto space-y-1"></div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="runSystemHealthCheck()" class="py-1 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-semibold transition">Run Diagnostics</button>
+              <button type="button" onclick="clearRuntimeErrors()" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] font-semibold transition">Clear Error Log</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -737,6 +825,14 @@
             </svg>
           </button>
         </div>
+      </div>
+      <div id="notif-priority-bar" class="flex items-center justify-between gap-1.5 py-2 border-b border-indigo-100/70 dark:border-slate-800 shrink-0">
+        <div class="flex items-center gap-1 overflow-x-auto">
+          <button type="button" id="notif-prio-all" onclick="setNotificationPriorityFilter('ALL')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition whitespace-nowrap">All</button>
+          <button type="button" id="notif-prio-urgent" onclick="setNotificationPriorityFilter('URGENT')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition whitespace-nowrap">Urgent</button>
+          <button type="button" id="notif-prio-high" onclick="setNotificationPriorityFilter('HIGH')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition whitespace-nowrap">High</button>
+        </div>
+        <span id="notif-device-perm-badge" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Alerts: Off</span>
       </div>
       <div id="reminders-list" class="flex-1 overflow-y-auto py-2.5 space-y-2.5"></div>
       <div class="pt-3 border-t border-indigo-100/80 dark:border-slate-800 flex items-center justify-between gap-2">

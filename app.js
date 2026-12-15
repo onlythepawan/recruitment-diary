@@ -364,53 +364,33 @@
         ts: Number(item && item.ts) || 0,
         date: String((item && item.date) || ""),
         time: String((item && item.time) || ""),
-        action: `Sync • ${String((item && item.portal) || "PORTAL")}`,
+        portal: String((item && item.portal) || "PORTAL"),
         detail: String((item && item.detail) || ""),
-        status: String((item && item.status) || "synced"),
-        isPortalSync: true
+        status: String((item && item.status) || "synced")
       }));
     }
 
     function renderActivityLogUi() {
       const listEl = document.getElementById("hub-activity-list");
       const badgeEl = document.getElementById("hub-activity-count-badge");
-      const portalSyncEntries = getPortalSyncActivityEntries();
-      const userEntries = Array.isArray(activityLog) ? activityLog : [];
-      const combined = portalSyncEntries.concat(userEntries).sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+      const userEntries = Array.isArray(activityLog) ? [...activityLog].sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0)) : [];
 
-      if (badgeEl) badgeEl.textContent = String(combined.length);
+      if (badgeEl) badgeEl.textContent = String(userEntries.length);
       if (!listEl) return;
-      if (combined.length === 0) {
-        listEl.innerHTML = `<div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-[10.5px] text-slate-500 dark:text-slate-400 text-center">No sync or user activity logged yet. Auto-sync runs every 3h (IST).</div>`;
+      if (userEntries.length === 0) {
+        listEl.innerHTML = `<div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-[10.5px] text-slate-500 dark:text-slate-400 text-center">No private account activity logged yet.</div>`;
         return;
       }
 
-      const scheduleBanner = `
-        <div class="px-2 py-1 rounded-lg bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-between gap-2 text-[9.5px] font-semibold text-indigo-700 dark:text-indigo-300">
-          <span>GitHub 3h Auto-Sync (Starts 06:00 AM IST)</span>
-          <span class="shrink-0">${portalSyncEntries.length > 0 ? `${escapeHtml(portalSyncEntries[0].date)} ${escapeHtml(portalSyncEntries[0].time)}` : "Scheduled"}</span>
-        </div>
-      `;
-
-      listEl.innerHTML = scheduleBanner + combined.slice(0, 35).map(item => {
-        const isSkipped = item.isPortalSync && item.status === "skipped";
-        const isSynced = item.isPortalSync && !isSkipped;
-        const statusPill = isSynced
-          ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 shrink-0">SYNCED</span>`
-          : (isSkipped ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 shrink-0">RETRY</span>` : "");
-        return `
+      listEl.innerHTML = userEntries.slice(0, 35).map(item => `
         <div class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/75 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-2 text-[10px]">
-          <div class="min-w-0 flex items-start gap-1.5">
-            ${statusPill}
-            <div class="min-w-0">
-              <span class="font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(item.action)}</span>
-              ${item.detail ? `<span class="text-slate-600 dark:text-slate-300"> — ${escapeHtml(item.detail)}</span>` : ""}
-            </div>
+          <div class="min-w-0">
+            <span class="font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(item.action)}</span>
+            ${item.detail ? `<span class="text-slate-600 dark:text-slate-300"> — ${escapeHtml(item.detail)}</span>` : ""}
           </div>
           <span class="text-[9.5px] text-slate-400 shrink-0 tabular-nums whitespace-nowrap">${escapeHtml(item.date || "")} ${escapeHtml(item.time || "")}</span>
         </div>
-      `;
-      }).join("");
+      `).join("");
     }
 
     function clearActivityLog() {
@@ -446,16 +426,43 @@
         `;
       }
       if (errList) {
-        if (errCount === 0) {
-          errList.innerHTML = `<div class="p-2 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 text-[10px] text-emerald-700 dark:text-emerald-300 text-center font-medium">Zero runtime errors recorded in this session.</div>`;
-        } else {
-          errList.innerHTML = runtimeDiagnostics.errors.map(e => `
+        const portalLogs = getPortalSyncActivityEntries();
+        const latestSyncLabel = portalLogs.length > 0
+          ? `${escapeHtml(portalLogs[0].date)} ${escapeHtml(portalLogs[0].time)}`
+          : "Scheduled (06:00 AM IST start)";
+        const syncHeaderHtml = `
+          <div class="px-2 py-1 rounded-lg bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-between gap-2 text-[9.5px] font-semibold text-indigo-700 dark:text-indigo-300">
+            <span>Global 3h Auto-Sync (All Portals)</span>
+            <span class="shrink-0 tabular-nums">${latestSyncLabel}</span>
+          </div>
+        `;
+        const portalRowsHtml = portalLogs.slice(0, 12).map(p => {
+          const isSkip = p.status === "skipped";
+          const pill = isSkip
+            ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 shrink-0">RETRY</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 shrink-0">SYNCED</span>`;
+          return `
+            <div class="px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/75 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-2 text-[9.5px]">
+              <div class="min-w-0 flex items-start gap-1.5">
+                ${pill}
+                <div class="min-w-0">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">${escapeHtml(p.portal)}</span>
+                  ${p.detail ? `<span class="text-slate-500 dark:text-slate-400"> — ${escapeHtml(p.detail)}</span>` : ""}
+                </div>
+              </div>
+              <span class="text-[9px] text-slate-400 shrink-0 tabular-nums whitespace-nowrap">${escapeHtml(p.date)} ${escapeHtml(p.time)}</span>
+            </div>
+          `;
+        }).join("");
+        const errHtml = errCount === 0
+          ? `<div class="p-2 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 text-[10px] text-emerald-700 dark:text-emerald-300 text-center font-medium">Zero runtime errors recorded.</div>`
+          : runtimeDiagnostics.errors.map(e => `
             <div class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-[9.5px]">
               <div class="flex justify-between font-bold text-rose-700 dark:text-rose-300"><span>${escapeHtml(e.source)}</span><span>${escapeHtml(e.time)}</span></div>
               <div class="text-slate-700 dark:text-slate-200 break-words">${escapeHtml(e.message)}</div>
             </div>
           `).join("");
-        }
+        errList.innerHTML = errHtml + syncHeaderHtml + portalRowsHtml;
       }
     }
 
@@ -3787,6 +3794,52 @@
       if (form) form.classList.toggle("hidden");
     }
 
+    async function publishGlobalPortalSource(url, name) {
+      if (!url || !/^https?:\/\//i.test(url) || !name) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/global_portal_sources`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json",
+            Prefer: "resolution=ignore-duplicates,return=minimal"
+          },
+          body: JSON.stringify({ url: String(url), name: String(name) })
+        });
+      } catch (_err) {}
+    }
+
+    async function deleteGlobalPortalSource(url) {
+      if (!url) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/global_portal_sources?url=eq.${encodeURIComponent(url)}`, {
+          method: "DELETE",
+          headers: { apikey: SUPABASE_KEY }
+        });
+      } catch (_err) {}
+    }
+
+    async function loadGlobalPortalSources() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/global_portal_sources?select=url,name`, {
+          headers: { apikey: SUPABASE_KEY }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return;
+        const defaultUrls = new Set(DEFAULT_PORTAL_SOURCES.map(p => p.url));
+        const merged = [];
+        const seen = new Set();
+        for (const r of rows) {
+          if (!r || !r.url || !r.name || defaultUrls.has(r.url) || seen.has(r.url)) continue;
+          seen.add(r.url);
+          merged.push({ name: String(r.name).toUpperCase().trim(), url: String(r.url).trim(), stream: "ENGG", locked: false });
+        }
+        customPortalSources = merged;
+        renderCustomPortalList();
+      } catch (_err) {}
+    }
+
     function addCustomPortalSource() {
       const nameEl = document.getElementById("custom-portal-name");
       const urlEl = document.getElementById("custom-portal-url");
@@ -3796,33 +3849,46 @@
         showToast("Please enter a valid Website Name and URL (https://...)");
         return;
       }
-      if (customPortalSources.some(p => p.url === url)) {
-        showToast("Website already added.");
+      if (customPortalSources.some(p => p.url === url) || DEFAULT_PORTAL_SOURCES.some(p => p.url === url)) {
+        showToast("Website already added globally.");
         return;
       }
       customPortalSources.push({ name, url, stream: "ENGG", locked: false });
+      publishGlobalPortalSource(url, name);
       persistPortalSources();
       renderCustomPortalList();
       if (nameEl) nameEl.value = "";
       if (urlEl) urlEl.value = "";
       const form = document.getElementById("logo-popup-add-form");
       if (form) form.classList.add("hidden");
-      showToast(`${name} added! Click FETCH ALL to scan it.`);
+      showToast(`${name} added globally across all users!`);
     }
 
     function removeCustomPortalSource(idx) {
+      const target = customPortalSources[idx];
       customPortalSources.splice(idx, 1);
+      if (target && target.url) deleteGlobalPortalSource(target.url);
       persistPortalSources();
       renderCustomPortalList();
-      showToast("Custom website removed.");
+      showToast("Portal removed globally.");
     }
 
     function renderCustomPortalList() {
       const container = document.getElementById("logo-popup-portals-list");
       if (!container) return;
+      const syncMap = new Map();
+      const portalLogs = getPortalSyncActivityEntries();
+      for (const entry of portalLogs) {
+        const key = String(entry.portal || "").toUpperCase().trim();
+        if (key && !syncMap.has(key)) syncMap.set(key, entry);
+      }
       const allSources = [...DEFAULT_PORTAL_SOURCES, ...customPortalSources];
       container.innerHTML = allSources.map((src, i) => {
         const customIdx = i - DEFAULT_PORTAL_SOURCES.length;
+        const syncEntry = syncMap.get(String(src.name || "").toUpperCase().trim());
+        const syncPill = syncEntry
+          ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold shrink-0 tabular-nums ${syncEntry.status === "skipped" ? "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"}">${syncEntry.status === "skipped" ? "RETRY" : "SYNCED"} • ${escapeHtml(syncEntry.date)} ${escapeHtml(syncEntry.time)}</span>`
+          : "";
         return `
           <div class="group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50/80 hover:bg-indigo-50/90 dark:bg-slate-800/75 dark:hover:bg-indigo-950/50 border border-slate-200/80 hover:border-indigo-300 dark:border-slate-700/80 dark:hover:border-indigo-600 shadow-2xs transition-all duration-150">
             <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-[11px] font-bold uppercase text-slate-800 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 truncate flex items-center justify-between gap-2">
@@ -3830,7 +3896,7 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
                 <span class="truncate">${escapeHtml(src.name)}</span>
               </span>
-              <span class="text-[11px] text-indigo-500 dark:text-indigo-400 shrink-0">↗</span>
+              <span class="flex items-center gap-1.5 shrink-0">${syncPill}<span class="text-[11px] text-indigo-500 dark:text-indigo-400 shrink-0">↗</span></span>
             </a>
             ${src.locked ? "" : `<button type="button" onclick="removeCustomPortalSource(${customIdx})" aria-label="Remove" class="px-1.5 py-0.5 rounded-md bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold transition">✕</button>`}
           </div>
@@ -5764,6 +5830,11 @@
       const cleanDate = rawDeadline.split("(")[0].trim().replace(/\bSOON\b/g, "Soon") || "Soon";
       const extractedTime = timeMatch ? timeMatch[1].toUpperCase() : (/^(tba|soon)$/i.test(cleanDate) ? "Soon" : "11:59 PM");
 
+      const rawDetailsUrl = document.getElementById("f-detailsUrl").value.trim();
+      const rawApplyUrl = document.getElementById("f-applyUrl").value.trim();
+      const safeDetailsUrl = isValidHttpUrl(rawDetailsUrl) ? rawDetailsUrl : (isValidHttpUrl(rawApplyUrl) ? rawApplyUrl : "https://recruitmentdiary.vercel.app/");
+      const safeApplyUrl = isValidHttpUrl(rawApplyUrl) ? rawApplyUrl : safeDetailsUrl;
+
       const entryObj = {
         id: editId || "custom-" + Date.now(),
         userEdited: true,
@@ -5782,8 +5853,8 @@
         eligibility: document.getElementById("f-eligibility").value.trim(),
         portal: document.getElementById("f-portal").value,
         status: document.getElementById("f-status").value,
-        detailsUrl: document.getElementById("f-detailsUrl").value.trim(),
-        applyUrl: document.getElementById("f-applyUrl").value.trim(),
+        detailsUrl: safeDetailsUrl,
+        applyUrl: safeApplyUrl,
         videoUrl: document.getElementById("f-videoUrl").value.trim(),
         remarks: document.getElementById("f-remarks").value.trim()
       };
@@ -5791,10 +5862,12 @@
       if (editId) {
         const idx = records.findIndex(r => r.id === editId);
         if (idx !== -1) records[idx] = { ...records[idx], ...entryObj };
-        showToast("Entry updated & saved in Local Storage.");
+        showToast("Recruitment entry updated & synced.");
       } else {
         records.unshift(entryObj);
-        showToast("New recruitment entry saved locally.");
+        publishGlobalDiscoveredRecord(entryObj);
+        logActivity("Added Recruitment (Global)", entryObj.title.slice(0, 40));
+        showToast("New recruitment published globally for all users!");
       }
 
       autoExpireClosedPendingRecords();
@@ -6510,16 +6583,24 @@
       appNotifications = [];
       archivedNotifications = [];
       dismissedNotificationIds = [];
-      customPortalSources = [];
+      activityLog = [];
       pausedPortalUrls = new Set();
+      autoBackupEnabled = true;
+      autoBackupLastSavedAt = "";
       inMemoryAutoBackupVault = null;
+      timeVersionHistory = [];
+      currentTimeVersionIndex = -1;
       purgeLegacyAppLocalStorageData();
       records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => ({ ...r }));
+      mergeGlobalDiscoveredIntoRecords();
       sanitizeLegacyMilestoneRecords(records);
       consolidateDuplicateRecordsByPriority();
       autoExpireClosedPendingRecords();
       renderCustomPortalList();
       renderTrashBinList();
+      renderActivityLogUi();
+      renderAutoBackupUi();
+      renderSystemHealthUi();
       renderMonthPills();
       renderStorageCapacityIndicator();
       renderApp();
@@ -6673,7 +6754,7 @@
 
     async function permanentlyDeleteGloballyFromTrash(kind, itemId) {
       if (!isCurrentUserOwnerAccount()) {
-        showToast("Sign in with the Owner account in Cloud Account to Delete Globally.");
+        showToast("Sign in with the Owner account in Account to Delete Globally.");
         if (!currentCloudUser && typeof openCloudAuthModal === "function") openCloudAuthModal();
         return;
       }
@@ -6778,14 +6859,24 @@
           archived_notifications: archivedNotifications,
           dismissed_notification_ids: dismissedNotificationIds.slice(-250),
           custom_portal_sources: {
-            customPortals: customPortalSources,
             trashedNews,
             theme: userPrefs.themeMode || (document.documentElement.classList.contains("dark") ? "dark" : "light"),
             userPrefs,
             activityLog: activityLog.slice(0, 50),
             pausedPortals: Array.from(pausedPortalUrls),
             autoBackupEnabled,
-            autoBackupLastSavedAt
+            autoBackupLastSavedAt,
+            autoBackupVault: inMemoryAutoBackupVault ? {
+              exportedAt: inMemoryAutoBackupVault.exportedAt || new Date().toISOString(),
+              trashedRecords: Array.isArray(inMemoryAutoBackupVault.trashedRecords) ? inMemoryAutoBackupVault.trashedRecords : [],
+              permanentlyDeletedKeys: Array.isArray(inMemoryAutoBackupVault.permanentlyDeletedKeys) ? inMemoryAutoBackupVault.permanentlyDeletedKeys : [],
+              appNotifications: Array.isArray(inMemoryAutoBackupVault.appNotifications) ? inMemoryAutoBackupVault.appNotifications : [],
+              archivedNotifications: Array.isArray(inMemoryAutoBackupVault.archivedNotifications) ? inMemoryAutoBackupVault.archivedNotifications : [],
+              dismissedNotificationIds: Array.isArray(inMemoryAutoBackupVault.dismissedNotificationIds) ? inMemoryAutoBackupVault.dismissedNotificationIds : [],
+              statusByRecordId: Array.isArray(inMemoryAutoBackupVault.records)
+                ? inMemoryAutoBackupVault.records.map(r => ({ id: r.id, status: r.status, pinned: Boolean(r.pinned) }))
+                : []
+            } : null
           },
           client_updated_at: Date.now(),
           updated_at: new Date().toISOString()
@@ -6864,11 +6955,29 @@
           }
           if (cloudState.custom_portal_sources) {
             const cps = cloudState.custom_portal_sources;
-            if (Array.isArray(cps.customPortals)) customPortalSources = cps.customPortals;
             if (Array.isArray(cps.trashedNews)) trashedNews = cps.trashedNews;
             if (Array.isArray(cps.pausedPortals)) pausedPortalUrls = new Set(cps.pausedPortals);
             if (typeof cps.autoBackupEnabled === "boolean") autoBackupEnabled = cps.autoBackupEnabled;
             if (cps.autoBackupLastSavedAt) autoBackupLastSavedAt = cps.autoBackupLastSavedAt;
+            if (cps.autoBackupVault && typeof cps.autoBackupVault === "object") {
+              const v = cps.autoBackupVault;
+              const statusMap = new Map(Array.isArray(v.statusByRecordId) ? v.statusByRecordId.map(x => [x.id, x]) : []);
+              inMemoryAutoBackupVault = {
+                app: "Recruitment Diary",
+                schemaVersion: 3,
+                backupType: "private-cloud-vault",
+                exportedAt: v.exportedAt || new Date().toISOString(),
+                records: MASTER_RECORDS.filter(m => isComputerScienceEligibleRecord(m)).map(m => {
+                  const sEntry = statusMap.get(m.id);
+                  return sEntry ? { ...m, status: sEntry.status, pinned: Boolean(sEntry.pinned) } : { ...m };
+                }),
+                trashedRecords: Array.isArray(v.trashedRecords) ? v.trashedRecords : [],
+                permanentlyDeletedKeys: Array.isArray(v.permanentlyDeletedKeys) ? v.permanentlyDeletedKeys : [],
+                appNotifications: Array.isArray(v.appNotifications) ? v.appNotifications : [],
+                archivedNotifications: Array.isArray(v.archivedNotifications) ? v.archivedNotifications : [],
+                dismissedNotificationIds: Array.isArray(v.dismissedNotificationIds) ? v.dismissedNotificationIds : []
+              };
+            }
             if (cps.userPrefs && typeof cps.userPrefs === "object") {
               userPrefs = Object.assign({}, userPrefs, cps.userPrefs);
             } else if (cps.theme === "dark" || cps.theme === "light" || cps.theme === "system") {
@@ -6882,6 +6991,7 @@
               hydrateVersionsFromCloud(cps.cloudVersions);
             }
             applyUserPrefsToUi();
+            renderAutoBackupUi();
           }
         }
 
@@ -6980,6 +7090,7 @@
             await loadGlobalDiscoveredRecords(true);
             showToast("New live recruitment synced globally!");
           })
+          .on("postgres_changes", { event: "*", schema: "public", table: "global_portal_sources" }, () => loadGlobalPortalSources())
           .subscribe();
       } catch (_err) {}
     }
@@ -6987,6 +7098,7 @@
     async function initCloudAuthAndSync() {
       loadGlobalRemovedItems(true);
       loadGlobalDiscoveredRecords(true);
+      loadGlobalPortalSources();
       const client = await ensureSupabaseClient();
       if (!client) return;
       setupPublicGlobalRealtimeChannel(client);

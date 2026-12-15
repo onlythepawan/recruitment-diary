@@ -341,18 +341,58 @@
       });
     }
 
-    function logActivity(action, detail) {
+    function logActivity(action, detail, extraMeta = null) {
       try {
+        const customTs = Number(extraMeta && extraMeta.ts) || 0;
+        const dObj = customTs > 0 ? new Date(customTs) : new Date();
         const entry = {
-          ts: Date.now(),
-          time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
-          date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+          ts: customTs > 0 ? customTs : Date.now(),
+          time: (extraMeta && extraMeta.time) ? String(extraMeta.time) : dObj.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+          date: (extraMeta && extraMeta.date) ? String(extraMeta.date) : dObj.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
           action: String(action || "Update"),
+          portal: (extraMeta && extraMeta.portal) ? String(extraMeta.portal).toUpperCase().trim() : "",
+          recordId: (extraMeta && extraMeta.recordId) ? String(extraMeta.recordId) : "",
           detail: String(detail || "").slice(0, 90)
         };
         activityLog.unshift(entry);
         if (activityLog.length > 50) activityLog.length = 50;
         renderActivityLogUi();
+      } catch (_ignore) {}
+    }
+
+    function logRecruitmentAddedActivity(rec, sourcePortal = "", customTs = 0) {
+      try {
+        if (!rec || !rec.title) return;
+        const recId = String(rec.id || "");
+        const portalName = String(sourcePortal || rec.portal || "PORTAL").toUpperCase().trim() || "PORTAL";
+        const cleanTitle = normalizeRecruitmentTitle(rec.title).slice(0, 90) || String(rec.title).slice(0, 90);
+        const alreadyLogged = Array.isArray(activityLog) && activityLog.some(item =>
+          item && ((recId && item.recordId === recId) || (item.portal === portalName && item.detail === cleanTitle && String(item.action || "").indexOf("Added") === 0))
+        );
+        if (alreadyLogged) return;
+        const resolvedTs = Number(customTs || rec.addedAt || rec.discoveredAt || 0) || Date.now();
+        logActivity("Added Recruitment", cleanTitle, {
+          ts: resolvedTs,
+          date: rec.addedDate ? String(rec.addedDate) : "",
+          time: rec.addedTime ? String(rec.addedTime) : "",
+          portal: portalName,
+          recordId: recId
+        });
+      } catch (_ignore) {}
+    }
+
+    function syncMasterNewAdditionsToActivity() {
+      try {
+        const list = Array.isArray(records) ? records : [];
+        let changed = false;
+        for (const rec of list) {
+          if (rec && Number(rec.addedAt) > 0) {
+            const beforeLen = activityLog.length;
+            logRecruitmentAddedActivity(rec, rec.portal, rec.addedAt);
+            if (activityLog.length !== beforeLen) changed = true;
+          }
+        }
+        if (changed) renderActivityLogUi();
       } catch (_ignore) {}
     }
 
@@ -386,6 +426,7 @@
         <div class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/75 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-2 text-[10px]">
           <div class="min-w-0">
             <span class="font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(item.action)}</span>
+            ${item.portal ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 text-[8.5px] font-bold uppercase align-middle">${escapeHtml(item.portal)}</span>` : ""}
             ${item.detail ? `<span class="text-slate-600 dark:text-slate-300"> — ${escapeHtml(item.detail)}</span>` : ""}
           </div>
           <span class="text-[9.5px] text-slate-400 shrink-0 tabular-nums whitespace-nowrap">${escapeHtml(item.date || "")} ${escapeHtml(item.time || "")}</span>
@@ -1396,9 +1437,9 @@
               <button type="button" onclick="permanentlyDeleteFromTrash('${escapeHtml(item.id)}')" aria-label="Delete for Me" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold transition whitespace-nowrap">
                 ${trashMeIcon}<span>Delete for Me</span>
               </button>
-              <button type="button" onclick="permanentlyDeleteGloballyFromTrash('record','${escapeHtml(item.id)}')" aria-label="Delete Globally" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold shadow-2xs transition whitespace-nowrap">
+              ${isOwner ? `<button type="button" onclick="permanentlyDeleteGloballyFromTrash('record','${escapeHtml(item.id)}')" aria-label="Delete Globally" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold shadow-2xs transition whitespace-nowrap">
                 ${globeDelIcon}<span>Delete Globally</span>
-              </button>
+              </button>` : ""}
             </div>
           </div>
         `).join("");
@@ -1416,9 +1457,9 @@
               <button type="button" onclick="permanentlyDeleteNewsFromTrash('${escapeHtml(item.id)}')" aria-label="Delete for Me" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[9.5px] font-bold transition whitespace-nowrap">
                 ${trashMeIcon}<span>Delete for Me</span>
               </button>
-              <button type="button" onclick="permanentlyDeleteGloballyFromTrash('news','${escapeHtml(item.id)}')" aria-label="Delete Globally" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold shadow-2xs transition whitespace-nowrap">
+              ${isOwner ? `<button type="button" onclick="permanentlyDeleteGloballyFromTrash('news','${escapeHtml(item.id)}')" aria-label="Delete Globally" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[9.5px] font-bold shadow-2xs transition whitespace-nowrap">
                 ${globeDelIcon}<span>Delete Globally</span>
-              </button>
+              </button>` : ""}
             </div>
           </div>
         `).join("");
@@ -4721,11 +4762,13 @@
                         if (meta) applyVerifiedMetaToRecord(candidateRec, meta);
                         candidateRec.portal = inferPortalNameFromUrl(candidateRec.detailsUrl, matchedSrc.name);
                         if (!incomingMilestone && !hasDecidedDeadline(candidateRec)) continue;
+                        candidateRec.addedAt = Date.now();
                         candidateRec.linkVerified = true;
                         records.unshift(candidateRec);
                         existingMap.set(candidateRec.id, candidateRec);
                         if (fp) fingerprintSet.add(fp);
                         publishGlobalDiscoveredRecord(candidateRec);
+                        logRecruitmentAddedActivity(candidateRec, candidateRec.portal || matchedSrc.name, candidateRec.addedAt);
                         if (incomingMilestone) {
                           notifyOrUpdateExistingApplication(candidateRec, { ...candidateRec, title: candidateRec.rawAnnouncementTitle || candidateRec.title }, matchedSrc.name);
                         }
@@ -4802,10 +4845,12 @@
                 if (fp && fingerprintSet.has(fp)) continue;
                 await verifyAndRepairRecordLinks(item);
                 if (item.linkVerified !== true || !isDirectPortalArticleUrl(item.detailsUrl)) continue;
+                item.addedAt = Date.now();
                 records.unshift(item);
                 existingMap.set(item.id, item);
                 if (fp) fingerprintSet.add(fp);
                 publishGlobalDiscoveredRecord(item);
+                logRecruitmentAddedActivity(item, item.portal || portal.name, item.addedAt);
                 notifyOrUpdateExistingApplication(item, { ...item, title: item.rawAnnouncementTitle || `${item.title} ${incomingMilestone.replace("_", " ")}` }, portal.name);
                 addedCount++;
                 portalNew++;
@@ -4815,10 +4860,12 @@
                 if (fp && fingerprintSet.has(fp)) continue;
                 await verifyAndRepairRecordLinks(item);
                 if (item.linkVerified !== true || !isDirectPortalArticleUrl(item.detailsUrl)) continue;
+                item.addedAt = Date.now();
                 records.unshift(item);
                 existingMap.set(item.id, item);
                 if (fp) fingerprintSet.add(fp);
                 publishGlobalDiscoveredRecord(item);
+                logRecruitmentAddedActivity(item, item.portal || portal.name, item.addedAt);
                 addedCount++;
                 portalNew++;
               }
@@ -6049,9 +6096,10 @@
         if (idx !== -1) records[idx] = { ...records[idx], ...entryObj };
         showToast("Recruitment entry updated & synced.");
       } else {
+        entryObj.addedAt = Date.now();
         records.unshift(entryObj);
         publishGlobalDiscoveredRecord(entryObj);
-        logActivity("Added Recruitment (Global)", entryObj.title.slice(0, 40));
+        logRecruitmentAddedActivity(entryObj, entryObj.portal || "Manual Entry", entryObj.addedAt);
         showToast("New recruitment published globally for all users!");
       }
 
@@ -6474,6 +6522,7 @@
       safeInitStep(() => runAutoBackupNow(false));
       safeInitStep(() => renderTrashBinList());
       safeInitStep(() => renderMonthPills());
+      safeInitStep(() => syncMasterNewAdditionsToActivity());
       safeInitStep(() => applyUserPrefsToUi());
       safeInitStep(() => renderActivityLogUi());
       safeInitStep(() => renderSystemHealthUi());
@@ -6841,6 +6890,7 @@
         records.unshift({ ...item, linkVerified: true });
         existingIds.add(item.id);
         if (fp) existingFps.add(fp);
+        logRecruitmentAddedActivity(item, item.portal, item.addedAt || item.discoveredAt);
         mergedCount++;
       }
       return mergedCount;
@@ -6855,7 +6905,15 @@
         const rows = await res.json();
         if (!Array.isArray(rows)) return;
         globalDiscoveredRecordsCache = rows
-          .map(row => (row && row.data && typeof row.data === "object" ? row.data : null))
+          .map(row => {
+            if (!row || !row.data || typeof row.data !== "object") return null;
+            const dTs = row.discovered_at ? Date.parse(row.discovered_at) : 0;
+            return {
+              ...row.data,
+              portal: row.data.portal || row.portal || "PORTAL",
+              discoveredAt: Number.isFinite(dTs) && dTs > 0 ? dTs : (Number(row.data.addedAt) || 0)
+            };
+          })
           .filter(Boolean);
         const added = mergeGlobalDiscoveredIntoRecords();
         if (added > 0) {
@@ -6952,7 +7010,7 @@
 
     async function permanentlyDeleteGloballyFromTrash(kind, itemId) {
       if (!isCurrentUserOwnerAccount()) {
-        showToast("Sign in with the Owner account in Account to Delete Globally.");
+        showToast("Delete Globally is restricted to the Admin account only.");
         if (!currentCloudUser && typeof openCloudAuthModal === "function") openCloudAuthModal();
         return;
       }

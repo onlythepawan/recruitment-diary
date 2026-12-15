@@ -82,6 +82,11 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    html.rd-scroll-lock,
+    html.rd-scroll-lock body {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
     #pro-icon-tooltip {
       position: fixed;
       z-index: 99999;
@@ -446,8 +451,8 @@
   <div id="toast-box" class="fixed bottom-20 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface text-slate-800 dark:text-white text-xs font-medium shadow-[0_12px_32px_-8px_rgba(99,102,241,0.35)] border border-indigo-200 dark:border-slate-700"></div>
 
   <!-- ==================== CLOUD ACCOUNT & SYNC MODAL (SUPABASE) ==================== -->
-  <div id="cloud-auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-xs" onclick="closeCloudAuthModal()"></div>
+  <div id="cloud-auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-xs touch-none" onclick="closeCloudAuthModal()"></div>
     <div class="relative w-full max-w-md rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface border border-indigo-200/80 dark:border-slate-700 shadow-2xl p-5 space-y-4">
       <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100/80 dark:border-slate-800">
         <div class="flex items-center gap-2">
@@ -501,9 +506,9 @@
   </div>
 
   <!-- ==================== SMART COMMAND HUB (FULL-PAGE DRAWER OVERLAY) ==================== -->
-  <div id="logo-portal-popup" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs" onclick="closeLogoPortalPopup()"></div>
-    <div onclick="event.stopPropagation()" class="relative mr-auto w-full max-w-md h-full bg-white/[0.97] dark:bg-slate-900/[0.97] glass-surface border-r border-indigo-100 dark:border-slate-800 p-4 sm:p-5 flex flex-col shadow-2xl space-y-3 overflow-hidden">
+  <div id="logo-portal-popup" class="fixed inset-0 z-50 hidden overscroll-contain">
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs touch-none" onclick="closeLogoPortalPopup()"></div>
+    <div onclick="event.stopPropagation()" class="relative mr-auto w-full max-w-md h-full bg-white/[0.97] dark:bg-slate-900/[0.97] glass-surface border-r border-indigo-100 dark:border-slate-800 p-4 sm:p-5 flex flex-col shadow-2xl space-y-3 overflow-hidden overscroll-contain">
       <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100/80 dark:border-slate-800 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <img src="./icon.svg" alt="Recruitment Diary Logo" class="w-7 h-7 rounded-xl shadow-2xs shrink-0" />
@@ -529,7 +534,7 @@
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto no-scrollbar space-y-2 pr-0.5">
+      <div class="flex-1 overflow-y-auto overscroll-contain no-scrollbar space-y-2 pr-0.5">
         <!-- PRIMARY QUICK ACTIONS: PWA APP INSTALL LEFT & ADD ENTRY RIGHT (ALWAYS 2-COL GRID) -->
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="hub-install-app-btn" onclick="triggerPwaAppInstall()" class="py-2 px-2 sm:px-3 rounded-xl bg-white hover:bg-emerald-100 hover:border-emerald-400 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-950/70 dark:hover:border-emerald-500 dark:hover:text-emerald-200 border border-emerald-200 dark:border-emerald-700/70 text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-2xs hover:shadow-md transition-all duration-200 min-w-0">
@@ -714,9 +719,9 @@
   </div>
 
   <!-- ==================== REMINDERS DRAWER ==================== -->
-  <div id="reminders-drawer" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs" onclick="closeRemindersDrawer()"></div>
-    <div class="relative ml-auto w-full max-w-md h-full bg-white/[0.96] dark:bg-slate-900/[0.96] glass-surface border-l border-indigo-100 dark:border-slate-800 p-4 sm:p-5 flex flex-col shadow-2xl">
+  <div id="reminders-drawer" class="fixed inset-0 z-50 hidden overscroll-contain">
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs touch-none" onclick="closeRemindersDrawer()"></div>
+    <div class="relative ml-auto w-full max-w-md h-full bg-white/[0.96] dark:bg-slate-900/[0.96] glass-surface border-l border-indigo-100 dark:border-slate-800 p-4 sm:p-5 flex flex-col shadow-2xl overscroll-contain">
       <div class="flex items-center justify-between gap-1.5 pb-2.5 border-b border-indigo-100/80 dark:border-slate-800">
         <div class="flex items-center gap-1.5 min-w-0">
           <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60 flex items-center justify-center text-[11px] shrink-0">🔔</span>
@@ -758,7 +763,7 @@
         </div>
         <span id="notif-device-perm-badge" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Alerts: Off</span>
       </div>
-      <div id="reminders-list" class="flex-1 overflow-y-auto py-2.5 space-y-2.5"></div>
+      <div id="reminders-list" class="flex-1 overflow-y-auto overscroll-contain no-scrollbar py-2.5 space-y-2.5"></div>
       <div class="pt-3 border-t border-indigo-100/80 dark:border-slate-800 flex items-center justify-between gap-2">
         <button type="button" onclick="enableBrowserNotifications()" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-xs font-extrabold uppercase tracking-wide shadow-[0_4px_14px_-3px_rgba(99,102,241,0.45)] transition">ENABLE DEVICE ALERTS</button>
       </div>
@@ -766,9 +771,9 @@
   </div>
 
   <!-- ==================== ADD / EDIT ENTRY MODAL ==================== -->
-  <div id="entry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
-    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onclick="closeAddModal()"></div>
-    <div class="relative w-full max-w-lg rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 p-4 sm:p-6 shadow-[0_24px_60px_-12px_rgba(15,23,42,0.38)] max-h-[90vh] overflow-y-auto text-slate-800 dark:text-slate-100">
+  <div id="entry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4 overscroll-contain">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm touch-none" onclick="closeAddModal()"></div>
+    <div class="relative w-full max-w-lg rounded-2xl bg-white/[0.98] dark:bg-slate-900/[0.98] backdrop-blur-xl border border-indigo-200 dark:border-slate-700 p-4 sm:p-6 shadow-[0_24px_60px_-12px_rgba(15,23,42,0.38)] max-h-[90vh] overflow-y-auto overscroll-contain text-slate-800 dark:text-slate-100">
       <div class="flex items-center justify-between pb-3 border-b border-indigo-100 dark:border-slate-800">
         <h3 id="modal-title" class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">ADD RECRUITMENT / EXAM ENTRY</h3>
         <button type="button" onclick="closeAddModal()" data-tip="Close" aria-label="Close" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">✕</button>

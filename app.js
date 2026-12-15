@@ -3632,6 +3632,20 @@
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
+    function syncBackgroundScrollLock() {
+      const overlayIds = ["logo-portal-popup", "reminders-drawer", "entry-modal", "cloud-auth-modal"];
+      const hasOpenOverlay = overlayIds.some(id => {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains("hidden"));
+      });
+      if (document && document.documentElement && document.documentElement.classList) {
+        document.documentElement.classList.toggle("rd-scroll-lock", hasOpenOverlay);
+      }
+      if (document && document.body && document.body.classList) {
+        document.body.classList.toggle("overflow-hidden", hasOpenOverlay);
+      }
+    }
+
     function toggleLogoPortalPopup(event) {
       if (event) event.stopPropagation();
       closeCalendarFetchDropdown();
@@ -3646,11 +3660,13 @@
       renderSystemHealthUi();
       if (typeof updateCloudAuthUi === "function") updateCloudAuthUi();
       popup.classList.toggle("hidden");
+      syncBackgroundScrollLock();
     }
 
     function closeLogoPortalPopup() {
       const popup = document.getElementById("logo-portal-popup");
       if (popup) popup.classList.add("hidden");
+      syncBackgroundScrollLock();
     }
 
     function toggleCalendarFetchDropdown(event) {
@@ -5613,6 +5629,7 @@
       updateKpiCounts();
       renderNotificationsDrawerList();
       document.getElementById("reminders-drawer").classList.remove("hidden");
+      syncBackgroundScrollLock();
     }
 
     function closeRemindersDrawer() {
@@ -5622,6 +5639,7 @@
         return;
       }
       document.getElementById("reminders-drawer").classList.add("hidden");
+      syncBackgroundScrollLock();
     }
 
     function enableBrowserNotifications() {
@@ -5648,6 +5666,7 @@
       document.getElementById("edit-record-id").value = "";
       document.getElementById("entry-form").reset();
       document.getElementById("entry-modal").classList.remove("hidden");
+      syncBackgroundScrollLock();
     }
 
     function openEditModal(id) {
@@ -5674,10 +5693,12 @@
       document.getElementById("f-videoUrl").value = rec.videoUrl || "";
       document.getElementById("f-remarks").value = rec.remarks || "";
       document.getElementById("entry-modal").classList.remove("hidden");
+      syncBackgroundScrollLock();
     }
 
     function closeAddModal() {
       document.getElementById("entry-modal").classList.add("hidden");
+      syncBackgroundScrollLock();
     }
 
     function saveEntryForm(e) {
@@ -6266,11 +6287,13 @@
       if (m) m.classList.remove("hidden");
       setCloudAuthMode(currentCloudAuthMode);
       updateCloudAuthUi();
+      syncBackgroundScrollLock();
     }
 
     function closeCloudAuthModal() {
       const m = document.getElementById("cloud-auth-modal");
       if (m) m.classList.add("hidden");
+      syncBackgroundScrollLock();
     }
 
     function setCloudSyncBadge(label, isBusy = false, isError = false) {

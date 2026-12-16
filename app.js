@@ -300,6 +300,7 @@
     let notifPriorityFilter = "ALL";
     let userPrefs = {
       themeMode: "light",
+      fontScale: 100,
       showKpis: true,
       compact: false,
       hideSkipped: false,
@@ -569,8 +570,14 @@
       }
       const decBtn = document.getElementById("font-dec-btn");
       const incBtn = document.getElementById("font-inc-btn");
-      if (decBtn) decBtn.classList.toggle("opacity-40", sc <= 85);
-      if (incBtn) incBtn.classList.toggle("opacity-40", sc >= 120);
+      if (decBtn) {
+        decBtn.disabled = sc <= 85;
+        decBtn.style.opacity = sc <= 85 ? "0.4" : "";
+      }
+      if (incBtn) {
+        incBtn.disabled = sc >= 120;
+        incBtn.style.opacity = sc >= 120 ? "0.4" : "";
+      }
       const kpiStrip = document.getElementById("kpi-strip-section");
       if (kpiStrip) kpiStrip.classList.toggle("hidden", !userPrefs.showKpis);
 
@@ -1130,41 +1137,6 @@
           `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#4F46E5"/><rect x="46" y="42" width="76" height="106" rx="14" fill="#FFFFFF"/><circle cx="132" cy="128" r="32" fill="#10B981"/></svg>`
         );
 
-        const primaryIcon = icon192 || fallbackSvg;
-        const largeIcon = icon512 || fallbackSvg;
-
-        const linkIcon = document.createElement("link");
-        linkIcon.rel = "icon";
-        linkIcon.type = icon192 ? "image/png" : "image/svg+xml";
-        linkIcon.href = primaryIcon;
-        document.head.appendChild(linkIcon);
-
-        const appleIcon = document.createElement("link");
-        appleIcon.rel = "apple-touch-icon";
-        appleIcon.href = primaryIcon;
-        document.head.appendChild(appleIcon);
-
-        const currentPageUrl = window.location.href.split("#")[0];
-        const currentScopeUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
-
-        const manifest = {
-          id: currentPageUrl,
-          name: "Recruitment Diary",
-          short_name: "Recruitment Diary",
-          description: "Verified Sarkari & Engineering Recruitment Tracker (2026-2027)",
-          start_url: currentPageUrl,
-          scope: currentScopeUrl,
-          display: "standalone",
-          orientation: "portrait-primary",
-          background_color: "#F4F7FC",
-          theme_color: "#4F46E5",
-          icons: [
-            { src: primaryIcon, sizes: "192x192", type: icon192 ? "image/png" : "image/svg+xml", purpose: "any" },
-            { src: largeIcon, sizes: "512x512", type: icon512 ? "image/png" : "image/svg+xml", purpose: "any" },
-            { src: largeIcon, sizes: "512x512", type: icon512 ? "image/png" : "image/svg+xml", purpose: "maskable" }
-          ]
-        };
-
         if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
           navigator.serviceWorker.register("./sw.js").catch(() => {});
         }
@@ -1175,13 +1147,17 @@
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        const btn = document.getElementById("hub-install-app-btn");
-        if (btn) btn.classList.add("ring-2", "ring-emerald-400/70");
       });
     }
 
     async function triggerPwaAppInstall() {
       closeLogoPortalPopup();
+      const isStandalone = (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        (typeof navigator !== "undefined" && navigator.standalone === true);
+      if (isStandalone) {
+        showToast("Recruitment Diary is already installed on your device.");
+        return;
+      }
       if (deferredInstallPrompt) {
         try {
           deferredInstallPrompt.prompt();
@@ -1195,10 +1171,17 @@
           console.warn("Install prompt fallback:", err);
         }
       }
+      const ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
       if (window.self !== window.top) {
-        showToast("Open this page directly in a standalone Chrome tab (HTTPS), then tap Chrome ⋮ → Install App.");
+        showToast("Open this site directly in a standalone browser tab (HTTPS), then use your browser menu → Install App / Add to Home Screen.");
+      } else if (/iphone|ipad|ipod/i.test(ua) && /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua)) {
+        showToast("In Safari, tap Share (↑) → 'Add to Home Screen' to install Recruitment Diary.");
+      } else if (/macintosh/i.test(ua) && /safari/i.test(ua) && !/chrome|chromium|edg/i.test(ua)) {
+        showToast("In Safari, click File → 'Add to Dock' to install Recruitment Diary.");
+      } else if (/firefox|fxios/i.test(ua)) {
+        showToast("In Firefox, open the browser menu (⋮ / ☰) → 'Install' or 'Add app to Home screen'.");
       } else {
-        showToast("Tap Chrome menu (⋮) at top-right → 'Install app' or 'Add to Home screen'.");
+        showToast("Open your browser menu (⋮ / ⋯ / ☰) → 'Install app' or 'Add to Home screen' to install on any browser.");
       }
     }
 
@@ -3865,6 +3848,64 @@
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
+    let modalHistoryPushed = false;
+    let suppressNextHistoryBack = false;
+    let historySyncQueued = false;
+
+    function isAppModalOpenById(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.classList.contains("hidden"));
+    }
+
+    function hasAnyAppBackCloseableOverlay() {
+      const ids = ["entry-modal", "cloud-auth-modal", "reminders-drawer", "logo-portal-popup", "layout-dropdown-menu"];
+      if (ids.some(isAppModalOpenById)) return true;
+      return Boolean(document && document.querySelector && document.querySelector(".card-quick-menu:not(.hidden)"));
+    }
+
+    function closeTopMostAppOverlay() {
+      if (isAppModalOpenById("entry-modal")) { closeAddModal(); return true; }
+      if (isAppModalOpenById("cloud-auth-modal")) { closeCloudAuthModal(); return true; }
+      if (isAppModalOpenById("reminders-drawer")) {
+        drawerViewMode = "all";
+        closeRemindersDrawer();
+        return true;
+      }
+      if (isAppModalOpenById("logo-portal-popup")) { closeLogoPortalPopup(); return true; }
+      if (isAppModalOpenById("layout-dropdown-menu")) { closeLayoutDropdown(); return true; }
+      if (document && document.querySelector && document.querySelector(".card-quick-menu:not(.hidden)")) {
+        closeAllCardQuickMenus();
+        return true;
+      }
+      return false;
+    }
+
+    function syncOverlayHistoryState() {
+      if (typeof window === "undefined" || !window.history || typeof window.history.pushState !== "function") return;
+      if (historySyncQueued) return;
+      historySyncQueued = true;
+      const runSync = () => {
+        historySyncQueued = false;
+        const openNow = hasAnyAppBackCloseableOverlay();
+        if (openNow && !modalHistoryPushed) {
+          try {
+            window.history.pushState({ rdOverlay: true }, "");
+            modalHistoryPushed = true;
+          } catch (_e) {}
+        } else if (!openNow && modalHistoryPushed) {
+          modalHistoryPushed = false;
+          suppressNextHistoryBack = true;
+          try {
+            window.history.back();
+          } catch (_e) {
+            suppressNextHistoryBack = false;
+          }
+        }
+      };
+      if (typeof Promise !== "undefined") Promise.resolve().then(runSync);
+      else setTimeout(runSync, 0);
+    }
+
     function syncBackgroundScrollLock() {
       const overlayIds = ["logo-portal-popup", "reminders-drawer", "entry-modal", "cloud-auth-modal"];
       const hasOpenOverlay = overlayIds.some(id => {
@@ -3877,12 +3918,20 @@
       if (document && document.body && document.body.classList) {
         document.body.classList.toggle("overflow-hidden", hasOpenOverlay);
       }
+      syncOverlayHistoryState();
     }
 
     function toggleLogoPortalPopup(event) {
       if (event) event.stopPropagation();
+      closeLayoutDropdown();
+      closeAllCardQuickMenus();
       const popup = document.getElementById("logo-portal-popup");
       if (!popup) return;
+      const willOpen = popup.classList.contains("hidden");
+      if (willOpen) {
+        const drawer = document.getElementById("reminders-drawer");
+        if (drawer && !drawer.classList.contains("hidden")) drawer.classList.add("hidden");
+      }
       renderCustomPortalList();
       renderTrashBinList();
       renderMonthPills();
@@ -4061,9 +4110,13 @@
       };
 
       return [...list].sort((a, b) => {
-        const pinA = a.pinned ? 0 : 1;
-        const pinB = b.pinned ? 0 : 1;
+        const rankA = getGroupRank(a.status);
+        const rankB = getGroupRank(b.status);
+        const pinA = (a.pinned && rankA < 2) ? 0 : 1;
+        const pinB = (b.pinned && rankB < 2) ? 0 : 1;
         if (pinA !== pinB) return pinA - pinB;
+
+        if (rankA !== rankB) return rankA - rankB;
 
         if (sortMode === "title") {
           return normalizeRecruitmentTitle(a.title).localeCompare(normalizeRecruitmentTitle(b.title));
@@ -4083,21 +4136,14 @@
           if (vA !== vB) return vA - vB;
         }
 
-        const rankA = getGroupRank(a.status);
-        const rankB = getGroupRank(b.status);
-        if (rankA !== rankB) return rankA - rankB;
-
-        if (rankA === 0) {
-          const daysA = getDaysRemaining(a.deadline);
-          const daysB = getDaysRemaining(b.deadline);
-          const valA = daysA === null ? 99999 : daysA;
-          const valB = daysB === null ? 99999 : daysB;
-          if (valA !== valB) return valA - valB;
-        }
-
-        const dA = parseIndianDate(a.deadline) || parseIndianDate(a.start) || new Date(1970, 0, 1);
-        const dB = parseIndianDate(b.deadline) || parseIndianDate(b.start) || new Date(1970, 0, 1);
-        if (dB.getTime() !== dA.getTime()) return dB.getTime() - dA.getTime();
+        const getSortTs = (rec) => {
+          const dt = parseIndianDate(rec.deadline) || parseIndianDate(rec.start);
+          if (dt) return dt.getTime();
+          return Number(rec.addedAt || rec.discoveredAt) || 0;
+        };
+        const tsA = getSortTs(a);
+        const tsB = getSortTs(b);
+        if (tsB !== tsA) return tsB - tsA;
 
         return getPortalPriorityRank(a.portal) - getPortalPriorityRank(b.portal);
       });
@@ -4246,6 +4292,13 @@
       }
 
       syncActiveTabHighlight(tabKey);
+      if (typeof window !== "undefined" && window.__RD_BOOTED__ && window.history && typeof window.history.pushState === "function" && tabKey !== "dashboard") {
+        try {
+          if (!window.history.state || !window.history.state.rdTab) {
+            window.history.pushState({ rdTab: tabKey }, "");
+          }
+        } catch (_e) {}
+      }
 
       renderApp();
     }
@@ -4370,15 +4423,20 @@
     function toggleLayoutDropdown(event) {
       if (event) event.stopPropagation();
       closeLogoPortalPopup();
+      closeAllCardQuickMenus();
       const menu = document.getElementById("layout-dropdown-menu");
       if (!menu) return;
       renderMonthPills();
       menu.classList.toggle("hidden");
+      syncOverlayHistoryState();
     }
 
     function closeLayoutDropdown() {
       const menu = document.getElementById("layout-dropdown-menu");
-      if (menu) menu.classList.add("hidden");
+      if (menu && !menu.classList.contains("hidden")) {
+        menu.classList.add("hidden");
+        syncOverlayHistoryState();
+      }
     }
 
     function getStatusTheme(status) {
@@ -4887,14 +4945,17 @@
         targetMenu.classList.remove("hidden");
         const parentCard = targetMenu.closest("article");
         if (parentCard) parentCard.classList.add("quick-menu-open");
+        syncOverlayHistoryState();
       }
     }
 
     function closeAllCardQuickMenus(event) {
       if (event) event.stopPropagation();
+      const hadOpen = Boolean(activeQuickMenuRecordId) || Boolean(document && document.querySelectorAll && document.querySelectorAll(".card-quick-menu:not(.hidden)").length);
       activeQuickMenuRecordId = null;
       document.querySelectorAll(".card-quick-menu").forEach(el => el.classList.add("hidden"));
       document.querySelectorAll(".soft-glow-card.quick-menu-open").forEach(el => el.classList.remove("quick-menu-open"));
+      if (hadOpen) syncOverlayHistoryState();
     }
 
     function buildNewsFeedEntries(includeTrashed = false) {
@@ -5431,6 +5492,13 @@
       `;
     }
 
+    let isInitialNotifSyncPending = false;
+    function finishInitialNotifSync() {
+      if (!isInitialNotifSyncPending) return;
+      isInitialNotifSyncPending = false;
+      updateKpiCounts();
+    }
+
     function updateKpiCounts() {
       const total = records.length;
       const pending = records.filter(r => r.status === "Pending").length;
@@ -5456,7 +5524,7 @@
       const badgeEl = document.getElementById("reminder-badge");
       if (badgeEl) {
         badgeEl.textContent = unreadCount;
-        badgeEl.classList.toggle("hidden", unreadCount === 0);
+        badgeEl.classList.toggle("hidden", unreadCount === 0 || isInitialNotifSyncPending);
       }
       const archCountEl = document.getElementById("notif-archive-count");
       if (archCountEl) {
@@ -5528,6 +5596,9 @@
       const idx = records.findIndex(r => r.id === id);
       if (idx === -1) return;
       records[idx].status = newStatus;
+      if (newStatus === "Skipped" || newStatus === "Not Qualified") {
+        records[idx].pinned = false;
+      }
       records[idx].userEdited = true;
       persistData();
       logActivity(`Status → ${newStatus}`, normalizeRecruitmentTitle(records[idx].title).slice(0, 48));
@@ -5902,6 +5973,10 @@
     }
 
     function openRemindersDrawer() {
+      closeLogoPortalPopup();
+      closeLayoutDropdown();
+      closeAllCardQuickMenus();
+      isInitialNotifSyncPending = false;
       syncDeadlineNotifications();
       updateKpiCounts();
       renderNotificationsDrawerList();
@@ -6287,6 +6362,24 @@
           closeLayoutDropdown();
         }
       });
+
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("popstate", () => {
+          if (suppressNextHistoryBack) {
+            suppressNextHistoryBack = false;
+            return;
+          }
+          modalHistoryPushed = false;
+          if (hasAnyAppBackCloseableOverlay()) {
+            closeTopMostAppOverlay();
+            if (hasAnyAppBackCloseableOverlay()) syncOverlayHistoryState();
+            return;
+          }
+          if (typeof currentTab !== "undefined" && currentTab !== "dashboard") {
+            navigateTo("dashboard");
+          }
+        });
+      }
     }
 
     function adjustAppFontSize(step) {
@@ -6452,17 +6545,24 @@
       safeInitStep(() => renderActivityLogUi());
       safeInitStep(() => renderSystemHealthUi());
       safeInitStep(() => startSilentRealtimeSync());
+      const isOnlineHttp = typeof window !== "undefined" && /^https?:$/i.test((window.location && window.location.protocol) || "") && (typeof navigator === "undefined" || navigator.onLine !== false);
+      if (isOnlineHttp) {
+        isInitialNotifSyncPending = true;
+      }
       navigateTo("dashboard");
       runtimeDiagnostics.bootMs = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - runtimeDiagnostics.bootStartMs;
       renderSystemHealthUi();
       window.__RD_BOOTED__ = true;
-      setTimeout(() => {
-        if (typeof initCloudAuthAndSync === "function") initCloudAuthAndSync();
-      }, 120);
-      setTimeout(() => {
-        safeInitStep(() => verifyAndRepairAllRecordsBatch(false));
-        safeInitStep(() => checkGitHubSyncGapFallback());
-      }, 2800);
+      if (isOnlineHttp) {
+        const initTasks = [];
+        if (typeof initCloudAuthAndSync === "function") initTasks.push(Promise.resolve(initCloudAuthAndSync()));
+        initTasks.push(Promise.resolve(safeInitStep(() => checkGitHubSyncGapFallback())));
+        Promise.allSettled(initTasks).then(() => finishInitialNotifSync());
+        setTimeout(() => finishInitialNotifSync(), 2200);
+        setTimeout(() => {
+          safeInitStep(() => verifyAndRepairAllRecordsBatch(false));
+        }, 1800);
+      }
     }
 
     // ==================== SUPABASE CLOUD DATABASE & AUTH (EMAIL + GOOGLE + GLOBAL REMOVALS) ====================
@@ -6762,6 +6862,15 @@
       inMemoryAutoBackupVault = null;
       timeVersionHistory = [];
       currentTimeVersionIndex = -1;
+      userPrefs = {
+        themeMode: "light",
+        fontScale: 100,
+        showKpis: true,
+        compact: false,
+        hideSkipped: false,
+        sortBy: "default"
+      };
+      applyUserPrefsToUi();
       purgeLegacyAppLocalStorageData();
       records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => ({ ...r }));
       mergeGlobalDiscoveredIntoRecords();
@@ -7277,11 +7386,16 @@
     }
 
     async function initCloudAuthAndSync() {
-      loadGlobalRemovedItems(true);
-      loadGlobalDiscoveredRecords(true);
-      loadGlobalPortalSources();
+      const preCloudTasks = Promise.allSettled([
+        loadGlobalRemovedItems(true),
+        loadGlobalDiscoveredRecords(true),
+        loadGlobalPortalSources()
+      ]);
       const client = await ensureSupabaseClient();
-      if (!client) return;
+      if (!client) {
+        await preCloudTasks;
+        return;
+      }
       setupPublicGlobalRealtimeChannel(client);
       try {
         const { data } = await client.auth.getSession();
@@ -7289,8 +7403,10 @@
         currentCloudUser = nextUser;
         updateCloudAuthUi();
         if (currentCloudUser) {
-          await pullOrPushCloudState(false);
+          await Promise.allSettled([preCloudTasks, pullOrPushCloudState(false)]);
           setupSupabaseRealtimeSubscription(client, currentCloudUser.id);
+        } else {
+          await preCloudTasks;
         }
         client.auth.onAuthStateChange(async (_event, session) => {
           const incomingUser = (session && session.user) || null;

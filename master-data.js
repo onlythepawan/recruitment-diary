@@ -1,6 +1,209 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-1b8sby5",
+              "title": "GSSC MTS, Driver, Etc. Group C Post Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "14/12/2026",
+              "deadline": "04/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-16T13:43:30",
+              "publishedAtLabel": "16 Dec 2026, 07:13 pm",
+              "addedAt": 1797410688773,
+              "addedDate": "16 Dec",
+              "addedTime": "02:14 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=GSSC%20MTS%2C%20Driver%2C%20Etc.%20Group%20C%20Post%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/gssc-mts-recruitment-2026/",
+              "applyUrl": "https://cbes.goa.gov.in/landing",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 16/12/2026"
+            },
+            {
+              "id": "live-oogafw",
+              "title": "Maharashtra RCFL Various Posts Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "19/12/2026",
+              "deadline": "02/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "₹700 / ₹0",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-16T13:39:38",
+              "publishedAtLabel": "16 Dec 2026, 07:09 pm",
+              "addedAt": 1797410688773,
+              "addedDate": "16 Dec",
+              "addedTime": "02:14 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Maharashtra%20RCFL%20Various%20Posts%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/maharashtra-rcfl-recruitment-2026/",
+              "applyUrl": "https://www.rcfltd.com/hrrecruitment/recruitment-1",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 16/12/2026"
+            },
+            {
+              "id": "live-831qa2",
+              "title": "JKSSB Advt. 04/2026 Various Posts Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "16/12/2026",
+              "deadline": "14/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "130 Posts",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-16T11:03:09",
+              "publishedAtLabel": "16 Dec 2026, 04:33 pm",
+              "addedAt": 1797410688773,
+              "addedDate": "16 Dec",
+              "addedTime": "02:14 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=JKSSB%20Advt.%2004%2F2026%20Various%20Posts%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/jkssb-advt-04-2026-various-vacancy-2026/",
+              "applyUrl": "https://jkssb.nic.in/dynamic-jkssb-test/pages/login.aspx",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 16/12/2026"
+            },
+            {
+              "id": "live-2z68bh",
+              "title": "BOM Bank 500 Generalist Officer Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "16/12/2026",
+              "deadline": "31/12/2026",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "₹1180 / ₹118",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-16T09:55:34",
+              "publishedAtLabel": "16 Dec 2026, 03:25 pm",
+              "addedAt": 1797410688773,
+              "addedDate": "16 Dec",
+              "addedTime": "02:14 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=BOM%20Bank%20500%20Generalist%20Officer%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/bank-of-maharashtra-generalist-officer-recruitment-2026/",
+              "applyUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 16/12/2026"
+            },
+            {
+              "id": "live-ijynwx",
+              "title": "Bank of Maharashtra Generalist Officer Online Form 2026",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "16/12/2026",
+              "deadline": "31/12/2026",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "500 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI RESULT CM",
+              "publishedAt": "2026-12-16T13:53:17",
+              "publishedAtLabel": "16 Dec 2026, 07:23 pm",
+              "addedAt": 1797410688773,
+              "addedDate": "16 Dec",
+              "addedTime": "02:14 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bank%20of%20Maharashtra%20Generalist%20Officer%20Online%20Form%202026",
+              "detailsUrl": "https://sarkariresult.com.cm/bank-of-maharashtra-generalist-officer-2026/",
+              "applyUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI RESULT CM) on 16/12/2026"
+            },
+            {
+              "id": "live-8hzhv1",
+              "title": "Bank of Maharashtra Recruitment 2026-27: Apply Online for 500 Scale II Officer Posts",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "16/12/2026",
+              "deadline": "31/12/2026",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "500 Posts",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-16T01:36:15",
+              "publishedAtLabel": "16 Dec 2026, 07:06 am",
+              "addedAt": 1797410688773,
+              "addedDate": "16 Dec",
+              "addedTime": "02:14 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bank%20of%20Maharashtra%20Recruitment%202026-27%3A%20Apply%20Online%20for%20500%20Scale%20II%20Officer%20Posts",
+              "detailsUrl": "https://sarkarirojgar.com.in/bank-of-maharashtra-recruitment-2026-27/",
+              "applyUrl": "https://bankofmaharashtra.bank.in/current-openings",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 16/12/2026"
+            },
+            {
+              "id": "live-ntdk2n",
+              "title": "PGIMER Chandigarh Group B & C Recruitment 2026 Out for 47 Posts; Apply Online",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "14/12/2026",
+              "deadline": "30/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "47 Posts",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-16T01:01:56",
+              "publishedAtLabel": "16 Dec 2026, 06:31 am",
+              "addedAt": 1797410688773,
+              "addedDate": "16 Dec",
+              "addedTime": "02:14 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=PGIMER%20Chandigarh%20Group%20B%20%26%20C%20Recruitment%202026%20Out%20for%2047%20Posts%3B%20Apply%20Online",
+              "detailsUrl": "https://sarkarirojgar.com.in/pgimer-chandigarh-group-b-and-c-recruitment-2026/",
+              "applyUrl": "https://cdn.digialm.com//EForms/configuredHtml/2650/102632/vwDElUAUumcWVrAks8/Index.html",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 16/12/2026"
+            },
+            {
               "id": "live-2ohrzr",
               "title": "CSIR-CBRI Technician Vacancy Online Form",
               "month": "DEC26",
@@ -142,7 +345,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/esic-imo-grade-ii-recruitment-2026/",
               "applyUrl": "https://esic.gov.in/recruitments",
               "linkVerified": true,
-              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 15/12/2026"
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 15/12/2026",
+              "publishedAt": "2026-12-13T00:22:03",
+              "publishedAtLabel": "13 Dec 2026, 05:52 am"
             },
             {
               "id": "live-1c5dwrc",
@@ -382,7 +587,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkariresult.com.cm/bseb-deled-2027/",
               "applyUrl": "http://biharboardonline.bihar.gov.in/",
               "linkVerified": true,
-              "remarks": "Bihar D.El.Ed Joint Entrance Test 2027 — Closes Tomorrow (16/12/2026)"
+              "remarks": "Bihar D.El.Ed Joint Entrance Test 2027 — Closes Tomorrow (16/12/2026)",
+              "publishedAt": "2026-12-16T11:36:29",
+              "publishedAtLabel": "16 Dec 2026, 05:06 pm"
             },
             {
               "id": "dec26-45",
@@ -430,7 +637,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://www.madeeasy.in/blog/tnpsc-cts-recruitment",
               "applyUrl": "http://tnpsc.gov.in",
               "linkVerified": true,
-              "remarks": "TNPSC Combined Technical Services 1,166 Non-Interview Posts (Closes 06/01/2027)"
+              "remarks": "TNPSC Combined Technical Services 1,166 Non-Interview Posts (Closes 06/01/2027)",
+              "publishedAt": "2026-12-08T16:47:10",
+              "publishedAtLabel": "08 Dec 2026, 10:17 pm"
             },
             {
               "id": "dec26-43",
@@ -478,7 +687,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/csir-nml-technician-recruitment-2026/",
               "applyUrl": "https://www.nml.res.in/",
               "linkVerified": true,
-              "remarks": "CSIR-NML Jamshedpur 28 Technician Posts — Started 15/12/2026"
+              "remarks": "CSIR-NML Jamshedpur 28 Technician Posts — Started 15/12/2026",
+              "publishedAt": "2026-12-15T23:20:36",
+              "publishedAtLabel": "16 Dec 2026, 04:50 am"
             },
             {
               "id": "dec26-41",
@@ -665,7 +876,7 @@ var MASTER_RECORDS = [
               "vacancy": "171",
               "selection": "VIA CBT + INTERVIEW",
               "experience": "Experienced",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI HUB",
               "videoUrl": "https://www.youtube.com/results?search_query=Punjab+Sind+Bank+SO+Recruitment+2026",
               "detailsUrl": "https://sarkarihub.net/punjab-and-sind-bank-specialist-officer-recruitment-2026",
@@ -743,7 +954,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkariresult.com.cm/up-police-constable-2027/",
               "applyUrl": "https://uppbpb.gov.in/Home/Index",
               "linkVerified": true,
-              "remarks": "UPPRPB 2,954 Constable Vacancies — Apply Online till 10/01/2027"
+              "remarks": "UPPRPB 2,954 Constable Vacancies — Apply Online till 10/01/2027",
+              "publishedAt": "2026-12-16T14:12:32",
+              "publishedAtLabel": "16 Dec 2026, 07:42 pm"
             },
             {
               "id": "dec26-31",
@@ -767,7 +980,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/hurl-recruitment-2026/",
               "applyUrl": "https://hrms.hurl.net.in/jobs",
               "linkVerified": true,
-              "remarks": "Hindustan Urvarak & Rasayan Ltd 80 Posts (Closes 18/12/2026)"
+              "remarks": "Hindustan Urvarak & Rasayan Ltd 80 Posts (Closes 18/12/2026)",
+              "publishedAt": "2026-12-13T23:56:11",
+              "publishedAtLabel": "14 Dec 2026, 05:26 am"
             },
             {
               "id": "dec26-30",
@@ -791,7 +1006,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/bel-trainee-engineer-recruitment-2026/",
               "applyUrl": "https://jobapply.in/BEL2026GZBTETO/",
               "linkVerified": true,
-              "remarks": "BEL Ghaziabad 155 Trainee Engineer-I & Officer-I Posts (Closes 20/12/2026)"
+              "remarks": "BEL Ghaziabad 155 Trainee Engineer-I & Officer-I Posts (Closes 20/12/2026)",
+              "publishedAt": "2026-12-13T22:27:14",
+              "publishedAtLabel": "14 Dec 2026, 03:57 am"
             },
             {
               "id": "dec26-29",
@@ -815,7 +1032,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/csir-recruitment-2026/",
               "applyUrl": "https://recruitment.csir.res.in/",
               "linkVerified": true,
-              "remarks": "CSIR 29 Group B, MTS & Technical Posts — Deadline 21/12/2026"
+              "remarks": "CSIR 29 Group B, MTS & Technical Posts — Deadline 21/12/2026",
+              "publishedAt": "2026-12-13T01:28:22",
+              "publishedAtLabel": "13 Dec 2026, 06:58 am"
             },
             {
               "id": "dec26-28",
@@ -839,7 +1058,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/biada-recruitment-2026/",
               "applyUrl": "https://biada1.bihar.gov.in/Recruitment/LOGIN.ASPX",
               "linkVerified": true,
-              "remarks": "Bihar Industrial Area Development Authority 92 Posts (Closes 31/12/2026)"
+              "remarks": "Bihar Industrial Area Development Authority 92 Posts (Closes 31/12/2026)",
+              "publishedAt": "2026-12-13T01:59:27",
+              "publishedAtLabel": "13 Dec 2026, 07:29 am"
             },
             {
               "id": "dec26-27",
@@ -863,7 +1084,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/iffco-management-trainee-recruitment-2026/",
               "applyUrl": "https://careers.iffco-recruitments.in/jobs/management-trainee-fa-2026",
               "linkVerified": true,
-              "remarks": "IFFCO Management Trainee Online Registration — Closing 25/12/2026"
+              "remarks": "IFFCO Management Trainee Online Registration — Closing 25/12/2026",
+              "publishedAt": "2026-12-13T15:10:13",
+              "publishedAtLabel": "13 Dec 2026, 08:40 pm"
             },
             {
               "id": "dec26-26",
@@ -887,7 +1110,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkarirojgar.com.in/uksssc-graduate-level-recruitment-2026/",
               "applyUrl": "https://ukssscrecruitment.in/",
               "linkVerified": true,
-              "remarks": "UKSSSC 293 Graduate Level Group C Posts — Closing 10/01/2027"
+              "remarks": "UKSSSC 293 Graduate Level Group C Posts — Closing 10/01/2027",
+              "publishedAt": "2026-12-13T15:51:17",
+              "publishedAtLabel": "13 Dec 2026, 09:21 pm"
             },
             {
               "id": "dec26-25",
@@ -3254,9 +3479,117 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://www.adda247.com/exams/ssc/ssc-cpo-notification-2026-out/",
               "applyUrl": "https://www.adda247.com/exams/ssc/ssc-cpo-notification-2026-out/",
               "videoUrl": "https://www.youtube.com/results?search_query=SSC%20CPO%20Notification%202026"
+            },
+            "live-1b8sby5": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/gssc-mts-recruitment-2026/",
+              "applyUrl": "https://cbes.goa.gov.in/landing",
+              "videoUrl": "https://www.youtube.com/results?search_query=GSSC%20MTS%2C%20Driver%2C%20Etc.%20Group%20C%20Post%20Online%20Form"
+            },
+            "live-oogafw": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/maharashtra-rcfl-recruitment-2026/",
+              "applyUrl": "https://www.rcfltd.com/hrrecruitment/recruitment-1",
+              "videoUrl": "https://www.youtube.com/results?search_query=Maharashtra%20RCFL%20Various%20Posts%20Online%20Form"
+            },
+            "live-831qa2": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/jkssb-advt-04-2026-various-vacancy-2026/",
+              "applyUrl": "https://jkssb.nic.in/dynamic-jkssb-test/pages/login.aspx",
+              "videoUrl": "https://www.youtube.com/results?search_query=JKSSB%20Advt.%2004%2F2026%20Various%20Posts%20Online%20Form"
+            },
+            "live-2z68bh": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/bank-of-maharashtra-generalist-officer-recruitment-2026/",
+              "applyUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
+              "videoUrl": "https://www.youtube.com/results?search_query=BOM%20Bank%20500%20Generalist%20Officer%20Online%20Form"
+            },
+            "live-ijynwx": {
+              "portal": "SARKARI RESULT CM",
+              "detailsUrl": "https://sarkariresult.com.cm/bank-of-maharashtra-generalist-officer-2026/",
+              "applyUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bank%20of%20Maharashtra%20Generalist%20Officer%20Online%20Form%202026"
+            },
+            "live-8hzhv1": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/bank-of-maharashtra-recruitment-2026-27/",
+              "applyUrl": "https://bankofmaharashtra.bank.in/current-openings",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bank%20of%20Maharashtra%20Recruitment%202026-27%3A%20Apply%20Online%20for%20500%20Scale%20II%20Officer%20Posts"
+            },
+            "live-ntdk2n": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/pgimer-chandigarh-group-b-and-c-recruitment-2026/",
+              "applyUrl": "https://cdn.digialm.com//EForms/configuredHtml/2650/102632/vwDElUAUumcWVrAks8/Index.html",
+              "videoUrl": "https://www.youtube.com/results?search_query=PGIMER%20Chandigarh%20Group%20B%20%26%20C%20Recruitment%202026%20Out%20for%2047%20Posts%3B%20Apply%20Online"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1797410688779,
+              "date": "16 Dec",
+              "time": "02:14 PM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 4,
+              "updated": 0,
+              "detail": "15 scanned, +4 new, ~0 updated"
+            },
+            {
+              "ts": 1797410688778,
+              "date": "16 Dec",
+              "time": "02:14 PM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 1,
+              "updated": 2,
+              "detail": "14 scanned, +1 new, ~2 updated"
+            },
+            {
+              "ts": 1797410688777,
+              "date": "16 Dec",
+              "time": "02:14 PM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 2,
+              "updated": 8,
+              "detail": "15 scanned, +2 new, ~8 updated"
+            },
+            {
+              "ts": 1797410688776,
+              "date": "16 Dec",
+              "time": "02:14 PM",
+              "portal": "SARKARI HUB",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797410688775,
+              "date": "16 Dec",
+              "time": "02:14 PM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797410688774,
+              "date": "16 Dec",
+              "time": "02:14 PM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 16,
+              "added": 0,
+              "updated": 1,
+              "detail": "16 scanned, +0 new, ~1 updated"
+            },
             {
               "ts": 1797357649439,
               "date": "15 Dec",

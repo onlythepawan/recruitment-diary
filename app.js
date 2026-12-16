@@ -2636,23 +2636,21 @@
     }
 
     function formatNotificationTopCornerStamp(notif) {
-      const ts = notif && notif.updatedTs ? new Date(notif.updatedTs) : new Date();
+      const linkedRec = notif && notif.recordId ? records.find(r => r && r.id === notif.recordId) : null;
+      if (linkedRec && linkedRec.publishedAtLabel) return linkedRec.publishedAtLabel;
+      if (notif && notif.createdAt && !/^(?:today|latest\s*update|result\s*out|answer\s*key|admit\s*card|exam\s*date|updated|\d+\s*days?\s*left|closes?\s*today|1\s*day\s*left|date\s*on\s*portal)$/i.test(String(notif.createdAt).trim())) {
+        return String(notif.createdAt);
+      }
+      const rawMs = (notif && (notif.timestampMs || notif.updatedTs)) ? Number(notif.timestampMs || notif.updatedTs) : Date.now();
+      const ts = new Date(rawMs);
       const validDate = Number.isNaN(ts.getTime()) ? new Date() : ts;
-      const now = new Date();
-      const isToday =
-        validDate.getFullYear() === now.getFullYear() &&
-        validDate.getMonth() === now.getMonth() &&
-        validDate.getDate() === now.getDate();
-
-      const dayPart = isToday
-        ? "Today"
-        : `${String(validDate.getDate()).padStart(2, "0")}/${String(validDate.getMonth() + 1).padStart(2, "0")}/${validDate.getFullYear()}`;
-      const timePart = validDate.toLocaleTimeString("en-IN", {
+      return validDate.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
         hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
+        minute: "2-digit"
       });
-      return `${dayPart} • ${timePart}`;
     }
 
     function notifyOrUpdateExistingApplication(existingRec, incomingItem, sourcePortalName) {
@@ -2762,6 +2760,10 @@
       const portalTs = incomingItem.publishedAt ? Date.parse(incomingItem.publishedAt) : NaN;
       const validPortalTs = portalTs && !Number.isNaN(portalTs) ? portalTs : Date.now();
       const displayTime = formatPortalTimestampIst(incomingItem.publishedAt) || existingRec.publishedAtLabel || new Date(validPortalTs).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      if (incomingItem.publishedAt && (!existingRec.publishedAt || portalTs > (Date.parse(existingRec.publishedAt) || 0))) {
+        existingRec.publishedAt = incomingItem.publishedAt;
+        existingRec.publishedAtLabel = displayTime;
+      }
 
       const changed = upsertLatestApplicationNotification(existingRec.id, {
         id: notifKey,
@@ -2858,10 +2860,74 @@
         .trim();
     }
 
+    function resolvePortalNotificationDateLabel(rec, rawLabel = "") {
+      const monthCodeRe = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d{2}$/i;
+      const genericLabelRe = /^(?:latest\s*update|result\s*out|answer\s*key|admit\s*card|exam\s*date|updated|new|soon|-|\d+\s*days?\s*left|closes?\s*today|1\s*day\s*left)$/i;
+      if (rec && rec.publishedAtLabel && !monthCodeRe.test(rec.publishedAtLabel.trim())) {
+        return rec.publishedAtLabel;
+      }
+      if (rec && rec.publishedAt) {
+        const tsFormatted = formatPortalTimestampIst(rec.publishedAt);
+        if (tsFormatted) return tsFormatted;
+      }
+      const cleanRaw = String(rawLabel || "").trim();
+      if (cleanRaw && !monthCodeRe.test(cleanRaw) && !genericLabelRe.test(cleanRaw)) {
+        return cleanRaw;
+      }
+      const candidateDates = rec
+        ? (rec.resultFlag
+            ? [rec.resultDate, rec.exam, rec.start, rec.deadline]
+            : (rec.admitCardFlag || rec.answerKeyFlag
+                ? [rec.exam, rec.start, rec.deadline]
+                : [rec.start, rec.deadline, rec.exam, rec.resultDate]))
+        : [];
+      for (const dStr of candidateDates) {
+        const parsed = parseIndianDate(dStr);
+        if (parsed && !Number.isNaN(parsed.getTime())) {
+          return parsed.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        }
+      }
+      if (rec && rec.addedDate) return String(rec.addedDate);
+      return "Date on Portal";
+    }
+
+    function isRecordSkippedSuppressed(recordId) {
+      if (!recordId || !Array.isArray(records)) return false;
+      const rec = records.find(r => r && r.id === recordId);
+      return Boolean(rec && rec.status === "Skipped");
+    }
+
+    function hasClearedCardField(val) {
+      const s = String(val || "").trim();
+      return Boolean(s && !/^(?:-|–|—|n\/?a|na|tba|soon|unknown|none|null|not\s*(?:disclosed|available|specified)|0+)$/i.test(s));
+    }
+
+    function resolvePortalNotificationTimestamp(rec, fallbackTs = 0) {
+      if (rec) {
+        const pubTs = rec.publishedAt ? Date.parse(rec.publishedAt) : NaN;
+        if (pubTs && !Number.isNaN(pubTs)) return Math.min(pubTs, Date.now());
+        const dCandidates = rec.resultFlag
+          ? [rec.resultDate, rec.exam, rec.start, rec.deadline]
+          : (rec.admitCardFlag || rec.answerKeyFlag
+              ? [rec.exam, rec.start, rec.deadline]
+              : [rec.start, rec.deadline, rec.exam, rec.resultDate]);
+        for (const dStr of dCandidates) {
+          const parsed = parseIndianDate(dStr);
+          if (parsed && !Number.isNaN(parsed.getTime())) {
+            return Math.min(parsed.getTime(), Date.now());
+          }
+        }
+        const addedTs = Number(rec.addedAt || rec.discoveredAt) || 0;
+        if (addedTs > 0) return Math.min(addedTs, Date.now());
+      }
+      return Number(fallbackTs) || Date.parse("2026-10-01T10:00:00+05:30");
+    }
+
     function syncMilestoneNotifications() {
       let changed = false;
       records.forEach(rec => {
-        if (!isComputerScienceEligibleRecord(rec)) return;
+        if (!isComputerScienceEligibleRecord(rec) || rec.status === "Skipped") return;
+        const portalTs = resolvePortalNotificationTimestamp(rec);
         const remarksLower = `${rec.remarks || ""}`.toLowerCase();
 
         if (hasResultReleased(rec)) {
@@ -2880,7 +2946,8 @@
             lines: resLines,
             message: resLines.join("\n"),
             url: rec.detailsUrl,
-            createdAt: rec.month || "Result Out",
+            timestampMs: portalTs,
+            createdAt: resolvePortalNotificationDateLabel(rec),
             read: false,
             starred: false
           })) changed = true;
@@ -2903,7 +2970,8 @@
             lines: akLines,
             message: akLines.join("\n"),
             url: rec.detailsUrl,
-            createdAt: rec.month || "Answer Key",
+            timestampMs: portalTs,
+            createdAt: resolvePortalNotificationDateLabel(rec),
             read: false,
             starred: false
           })) changed = true;
@@ -2926,7 +2994,8 @@
             lines: admLines,
             message: admLines.join("\n"),
             url: rec.detailsUrl,
-            createdAt: rec.month || "Admit Card",
+            timestampMs: portalTs,
+            createdAt: resolvePortalNotificationDateLabel(rec),
             read: false,
             starred: false
           })) changed = true;
@@ -2949,7 +3018,8 @@
             lines: extLines,
             message: extLines.join("\n"),
             url: rec.detailsUrl,
-            createdAt: rec.month || "Updated",
+            timestampMs: portalTs,
+            createdAt: resolvePortalNotificationDateLabel(rec),
             read: false,
             starred: false
           })) changed = true;
@@ -2972,7 +3042,8 @@
             lines: examLines,
             message: examLines.join("\n"),
             url: rec.detailsUrl,
-            createdAt: rec.month || "Exam Date",
+            timestampMs: portalTs,
+            createdAt: resolvePortalNotificationDateLabel(rec),
             read: false,
             starred: false
           })) changed = true;
@@ -3035,7 +3106,8 @@
           lines: dlLines,
           message: msg,
           url: rec.detailsUrl,
-          createdAt: label,
+          timestampMs: resolvePortalNotificationTimestamp(rec),
+          createdAt: resolvePortalNotificationDateLabel(rec),
           read: false,
           starred: false
         })) {
@@ -3406,7 +3478,7 @@
     }
 
     function getUnreadNotificationsCount() {
-      return appNotifications.filter(n => !n.read).length;
+      return appNotifications.filter(n => n && !n.read && !isRecordSkippedSuppressed(n.recordId)).length;
     }
 
     function toggleNotificationReadStatus(notifId, shouldReRender = true) {
@@ -5078,8 +5150,9 @@
 
       const pushEntry = (e) => {
         if (!e || !e.id) return;
-        // Cascade rule: never display News for a deleted/trashed Recruitment card
+        // Cascade rule: never display News for a deleted/trashed or Skipped Recruitment card
         if (e.recordId && !activeRecordIds.has(e.recordId)) return;
+        if (!includeTrashed && e.recordId && isRecordSkippedSuppressed(e.recordId)) return;
         const newsTok = `news:${e.id}`;
         if (typeof globalRemovedKeySet !== "undefined" && (globalRemovedKeySet.has(newsTok) || (e.recordId && globalRemovedKeySet.has(`id:${e.recordId}`)))) return;
         if (!includeTrashed) {
@@ -5104,8 +5177,8 @@
           portal: url ? inferPortalNameFromUrl(url, n.portal) : (n.portal || "SARKARI NETWORK"),
           url,
           applyUrl: (linked && linked.applyUrl) || "",
-          createdAt: n.createdAt || "Latest Update",
-          ts: Number(n.timestampMs) || (Date.now() - idx * 60000)
+          createdAt: resolvePortalNotificationDateLabel(linked, n.createdAt),
+          ts: Number(n.timestampMs) || resolvePortalNotificationTimestamp(linked, Date.now() - idx * 60000)
         });
       });
 
@@ -5143,7 +5216,7 @@
             const ex = r.exam && r.exam !== "-" ? `Exam Date: ${r.exam}` : (r.deadline && r.deadline !== "-" ? `Closing: ${r.deadline}` : "Schedule updated");
             exactSummary = `Examination / process schedule updated for ${r.title} (${ex}).`;
           }
-          const origDateLabel = r.publishedAtLabel || (isAdmissionNews ? (r.start && r.start !== "-" ? r.start : r.month) : (r.resultFlag && r.resultDate && r.resultDate !== "-" ? r.resultDate : (r.exam && r.exam !== "-" ? r.exam : (r.start && r.start !== "-" ? r.start : r.month))));
+          const origDateLabel = resolvePortalNotificationDateLabel(r, r.publishedAtLabel || "");
           const rawTs = (dParsed && !Number.isNaN(dParsed.getTime())) ? dParsed.getTime() : Date.parse("2026-10-01T10:00:00+05:30");
           pushEntry({
             id: `rec-news-${r.id}`,
@@ -5217,10 +5290,26 @@
         output.innerHTML = `<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center"><p class="text-sm font-bold">No matching news updates</p></div>`;
         return;
       }
+      const formatShortNewsTag = (rawTag) => {
+        const up = String(rawTag || "UPDATE").toUpperCase().trim();
+        if (/MERIT/.test(up)) return "MERIT LIST";
+        if (/RESULT/.test(up)) return "RESULT";
+        if (/ADMIT/.test(up)) return "ADMIT CARD";
+        if (/ANSWER/.test(up)) return "ANSWER KEY";
+        if (/EXTEND/.test(up)) return "EXTENDED";
+        if (/CLOSING|DEADLINE\s*ALERT/.test(up)) return "CLOSING";
+        if (/EXAM|SCHEDULE/.test(up)) return "EXAM DATE";
+        if (/ADMISSION/.test(up)) return "ADMISSION";
+        if (/NEW\s*NOTIFICATION|NEW\s*FORM/.test(up)) return "NEW FORM";
+        if (/URGENT/.test(up)) return "URGENT";
+        return up.slice(0, 14);
+      };
+
       output.innerHTML = `
         <div class="space-y-1.5">
           ${filtered.map((item) => {
             const linked = records.find(r => r.id === item.recordId);
+            const shortTag = formatShortNewsTag(item.tag);
             const tagCls = /MERIT|RESULT/i.test(item.tag)
               ? "bg-purple-600 text-white"
               : /ADMIT\s*CARD/i.test(item.tag)
@@ -5232,54 +5321,62 @@
               : /EXTENDED|ALERT/i.test(item.tag)
               ? "bg-amber-600 text-white"
               : "bg-emerald-600 text-white";
-            const portalLink = item.url || (linked && linked.detailsUrl) || "";
+            const portalLink = (item.url || (linked && linked.detailsUrl) || "").trim();
             const officialLink = (item.applyUrl || (linked && linked.applyUrl) || "").trim();
+            const notifLink = (item.notificationUrl || (linked && linked.notificationUrl) || "").trim();
+            const videoLink = (linked && isValidHttpUrl(linked.videoUrl)) ? linked.videoUrl : "";
             const showDistinctOfficial = isDirectOfficialApplyUrl(officialLink) && officialLink !== portalLink;
-            const secondBtnLabel = /ADMIT/i.test(item.tag)
-              ? "Official Admit Card ↗"
-              : /RESULT|MERIT/i.test(item.tag)
-              ? "Official Result / Scorecard ↗"
-              : /ANSWER/i.test(item.tag)
-              ? "Official Answer Key ↗"
-              : /SCHEDULE|EXAM\s*DATE/i.test(item.tag)
-              ? "Official Schedule / Notice ↗"
-              : "Official Notification / Apply ↗";
+            const showDistinctNotif = isValidHttpUrl(notifLink) && notifLink !== portalLink && notifLink !== officialLink;
+
+            let officialBtnLabel = "Official Link";
+            if (/ADMIT/i.test(item.tag)) officialBtnLabel = "Admit Card";
+            else if (/SCORECARD|SCORE\s*CARD/i.test(`${item.title} ${item.summary}`) && /RESULT|MERIT/i.test(item.tag)) officialBtnLabel = "Scorecard";
+            else if (/MERIT/i.test(item.tag)) officialBtnLabel = "Merit List";
+            else if (/RESULT/i.test(item.tag)) officialBtnLabel = "Official Result";
+            else if (/ANSWER/i.test(item.tag)) officialBtnLabel = "Answer Key";
+            else if (/SCHEDULE|EXAM\s*DATE/i.test(item.tag)) officialBtnLabel = "Exam Schedule";
+            else if (/NEW|ADMISSION|EXTENDED|ALERT/i.test(item.tag)) officialBtnLabel = "Apply Online";
+
+            const portalDateTimeLabel = resolvePortalNotificationDateLabel(linked, item.createdAt);
+            const bottomLinks = [];
+            if (portalLink) {
+              bottomLinks.push(`<a href="${escapeHtml(portalLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(item.portal)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase bg-sky-50/75 hover:bg-sky-100/85 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 transition whitespace-nowrap"><span>${escapeHtml(item.portal)}</span><span class="text-[9px] opacity-75">↗</span></a>`);
+            } else {
+              bottomLinks.push(`<span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase bg-sky-50/75 dark:bg-sky-950/35 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 whitespace-nowrap">${escapeHtml(item.portal)}</span>`);
+            }
+            if (showDistinctOfficial) {
+              bottomLinks.push(`<a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50/85 hover:bg-indigo-100/85 dark:bg-indigo-950/45 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/75 dark:border-indigo-700/60 text-[10px] font-semibold transition whitespace-nowrap"><span>${escapeHtml(officialBtnLabel)}</span><span class="text-[9px] opacity-75">↗</span></a>`);
+            }
+            if (showDistinctNotif) {
+              bottomLinks.push(`<a href="${escapeHtml(notifLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/55 text-emerald-700 dark:text-emerald-300 border border-emerald-200/75 dark:border-emerald-800/55 text-[10px] font-semibold transition whitespace-nowrap"><span>Notice PDF</span><span class="text-[9px] opacity-75">↗</span></a>`);
+            }
+            if (videoLink) {
+              bottomLinks.push(`<a href="${escapeHtml(videoLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50/60 hover:bg-rose-100/75 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/45 text-[10px] font-semibold transition whitespace-nowrap"><span>▶ Video</span><span class="text-[9px] opacity-75">↗</span></a>`);
+            }
+
             return `
               <article
                 ${linked ? `onclick="openRecordFromNews('${linked.id}')"` : ""}
                 class="group rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-surface border border-indigo-200/75 dark:border-indigo-500/25 p-3.5 sm:p-4 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.16)] transition-all ${linked ? "cursor-pointer hover:border-indigo-400/80 hover:-translate-y-0.5" : ""} space-y-2"
               >
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide ${tagCls}">${escapeHtml(item.tag)}</span>
-                    ${portalLink ? `
-                      <a
-                        href="${escapeHtml(portalLink)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onclick="event.stopPropagation()"
-                        aria-label="Open ${escapeHtml(item.portal)}"
-                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/70 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 transition"
-                      >
-                        <span>${escapeHtml(item.portal)}</span>
-                        <span class="text-[9px]">↗</span>
-                      </a>
-                    ` : `
-                      <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50">${escapeHtml(item.portal)}</span>
-                    `}
-                    <span class="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">🕒 ${escapeHtml(item.createdAt)}</span>
+                <div class="flex items-center justify-between gap-2 flex-nowrap">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide whitespace-nowrap truncate ${tagCls}">${escapeHtml(shortTag)}</span>
                   </div>
-                  <button
-                    type="button"
-                    onclick="event.stopPropagation(); moveNewsItemToTrash('${escapeHtml(item.id)}')"
-                    data-tip="Move to Trash"
-                    aria-label="Move News to Trash"
-                    class="w-7 h-7 rounded-lg bg-rose-50/85 hover:bg-rose-100 dark:bg-rose-950/45 dark:hover:bg-rose-900/65 text-rose-600 dark:text-rose-300 border border-rose-200/75 dark:border-rose-800/60 flex items-center justify-center transition shrink-0"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14M10 11v6M14 11v6"></path>
-                    </svg>
-                  </button>
+                  <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                    <span class="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap tabular-nums">🕒 ${escapeHtml(portalDateTimeLabel)}</span>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); moveNewsItemToTrash('${escapeHtml(item.id)}')"
+                      data-tip="Move to Trash"
+                      aria-label="Move News to Trash"
+                      class="w-7 h-7 rounded-lg bg-rose-50/85 hover:bg-rose-100 dark:bg-rose-950/45 dark:hover:bg-rose-900/65 text-rose-600 dark:text-rose-300 border border-rose-200/75 dark:border-rose-800/60 flex items-center justify-center transition shrink-0"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14M10 11v6M14 11v6"></path>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
 
                 <h3 class="text-[14px] sm:text-[14.5px] font-bold text-slate-900 dark:text-slate-50 ${linked ? "group-hover:text-indigo-600 dark:group-hover:text-indigo-300" : ""} leading-snug tracking-tight transition-colors">${escapeHtml(item.title)}</h3>
@@ -5291,22 +5388,18 @@
                   </p>
                   ${linked ? `
                     <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-medium text-slate-600 dark:text-slate-300">
-                      ${linked.deadline && linked.deadline !== "-" ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Deadline: ${highlightCardSentenceKeywords(linked.deadline)}</span>` : ""}
-                      ${linked.exam && linked.exam !== "-" ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Exam: ${highlightCardSentenceKeywords(linked.exam)}</span>` : ""}
-                      <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Vacancy: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.vacancy || "-")}</strong></span>
-                      <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Fees: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.fees || "-")}</strong></span>
+                      ${hasClearedCardField(linked.deadline) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Deadline: ${highlightCardSentenceKeywords(linked.deadline)}</span>` : ""}
+                      ${hasClearedCardField(linked.exam) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Exam: ${highlightCardSentenceKeywords(linked.exam)}</span>` : ""}
+                      ${hasClearedCardField(linked.vacancy) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Vacancy: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.vacancy)}</strong></span>` : ""}
+                      ${hasClearedCardField(linked.fees) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Fees: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.fees)}</strong></span>` : ""}
                       <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Status: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.status)}</strong></span>
                     </div>
                   ` : ""}
                 </div>
 
-                ${showDistinctOfficial ? `
-                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5" onclick="event.stopPropagation()">
-                    <a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold transition whitespace-nowrap shadow-2xs">
-                      <span>✓ ${secondBtnLabel}</span>
-                    </a>
-                  </div>
-                ` : ""}
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5" onclick="event.stopPropagation()">
+                  <div class="flex flex-wrap items-center gap-1.5">${bottomLinks.join("")}</div>
+                </div>
               </article>
             `;
           }).join("")}
@@ -5520,7 +5613,7 @@
 
       syncDeadlineNotifications();
       const unreadCount = getUnreadNotificationsCount();
-      const starredCount = appNotifications.filter(n => Boolean(n.starred)).length;
+      const starredCount = appNotifications.filter(n => Boolean(n && n.starred && !isRecordSkippedSuppressed(n.recordId))).length;
 
       const badgeEl = document.getElementById("reminder-badge");
       if (badgeEl) {
@@ -5604,7 +5697,10 @@
       persistData();
       logActivity(`Status → ${newStatus}`, normalizeRecruitmentTitle(records[idx].title).slice(0, 48));
       recordTimeVersionSnapshot(`Status → ${newStatus}: ${normalizeRecruitmentTitle(records[idx].title).slice(0, 24)}`);
+      syncDeadlineNotifications();
       renderApp();
+      const drawer = document.getElementById("reminders-drawer");
+      if (drawer && !drawer.classList.contains("hidden")) renderNotificationsDrawerList();
       showToast(`Status updated to ${newStatus.toUpperCase()}`);
     }
 
@@ -5740,13 +5836,14 @@
           : "relative w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/70 dark:hover:bg-amber-900/80 text-amber-700 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800/60 flex items-center justify-center transition shrink-0";
       }
 
-      let sourceList = appNotifications;
+      const activeNotifs = appNotifications.filter(n => n && !isRecordSkippedSuppressed(n.recordId));
+      let sourceList = activeNotifs;
       if (isArchiveMode) {
         sourceList = archivedNotifications;
       } else if (isUnreadMode) {
-        sourceList = appNotifications.filter(n => !n.read);
+        sourceList = activeNotifs.filter(n => !n.read);
       } else if (isStarredMode) {
-        sourceList = appNotifications.filter(n => Boolean(n.starred));
+        sourceList = activeNotifs.filter(n => Boolean(n.starred));
       }
       if (!isArchiveMode && notifPriorityFilter !== "ALL") {
         sourceList = sourceList.filter(n => getNotificationPriority(n) === notifPriorityFilter);
@@ -5785,9 +5882,11 @@
         return;
       }
 
-      const sortedNotifs = isArchiveMode
-        ? [...sourceList].sort((a, b) => (b.updatedTs || 0) - (a.updatedTs || 0))
-        : [...sourceList];
+      const sortedNotifs = [...sourceList].sort((a, b) => {
+        const tsA = Number((a && (a.timestampMs || a.updatedTs)) || 0);
+        const tsB = Number((b && (b.timestampMs || b.updatedTs)) || 0);
+        return tsB - tsA;
+      });
 
       const openBookIconSvg = (isRead) => `
         <svg class="w-3.5 h-3.5" fill="${isRead ? "currentColor" : "none"}" fill-opacity="${isRead ? "0.18" : "0"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -5846,7 +5945,7 @@
             .replace(/\s*[—-]\s*$/g, "")
             .trim()
           )
-          .filter(Boolean);
+          .filter(l => Boolean(l) && !/:\s*(?:-|–|—|n\/?a|tba|soon|unknown|none|not\s*disclosed)\s*$/i.test(l));
 
         const primaryLines = cleanedLines.filter(l => /^latest\s*change\s*:/i.test(l));
         const dateOnlyLines = cleanedLines.filter(l => !/^latest\s*change\s*:/i.test(l) && /\bdate\b\s*:/i.test(l));

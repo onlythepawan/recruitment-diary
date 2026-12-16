@@ -31,6 +31,20 @@ function getIstNowParts() {
   };
 }
 
+function formatPortalPublishedIst(rawIso = "") {
+  if (!rawIso) return "";
+  const ts = Date.parse(rawIso);
+  if (!ts || Number.isNaN(ts)) return "";
+  return new Date(ts).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
 function getCurrentMonthCodeIst() {
   const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   const { year, month } = getIstNowParts();
@@ -245,6 +259,12 @@ function enrichExistingRecord(existing, verified, post) {
     existing.resultDate = verified.resultDate;
     changed = true;
   }
+  if (post.publishedAt && !existing.publishedAt) {
+    existing.publishedAt = post.publishedAt;
+    existing.publishedAtLabel = formatPortalPublishedIst(post.publishedAt);
+    changed = true;
+  }
+
   return changed;
 }
 
@@ -407,6 +427,8 @@ async function runAutoFetch() {
         experience: verified.experience || "Fresher",
         status: "Pending",
         portal: portal.name,
+        publishedAt: post.publishedAt || verified.publishedAt || "",
+        publishedAtLabel: formatPortalPublishedIst(post.publishedAt || verified.publishedAt || ""),
         addedAt: runTs,
         addedDate: istDateStr,
         addedTime: istTimeStr,

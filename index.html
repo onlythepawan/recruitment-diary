@@ -126,7 +126,7 @@
       transform: translateY(0) scale(1);
     }
     main {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc((20px / var(--rd-ui-scale, 1)) + 4.25rem + env(safe-area-inset-bottom, 0px));
     }
   </style>
 </head>
@@ -314,7 +314,7 @@
 
   <!-- ==================== FIXED MOBILE-APP BOTTOM NAVIGATION BAR ==================== -->
   <nav aria-label="Bottom App Navigation" class="fixed bottom-3 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-lg mx-auto p-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 glass-surface border border-indigo-200/70 dark:border-indigo-500/25 shadow-[0_12px_36px_-6px_rgba(99,102,241,0.22),0_0_24px_-4px_rgba(45,212,191,0.14),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_38px_-6px_rgba(79,70,229,0.34),inset_0_1px_0_0_rgba(255,255,255,0.08)] grid grid-cols-5 gap-1 pointer-events-auto" id="desktop-tabs">
+    <div style="max-width: min(32rem, calc((100vw - 1.5rem) / var(--rd-ui-scale, 1)));" class="max-w-lg mx-auto p-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 glass-surface border border-indigo-200/70 dark:border-indigo-500/25 shadow-[0_12px_36px_-6px_rgba(99,102,241,0.22),0_0_24px_-4px_rgba(45,212,191,0.14),inset_0_1px_0_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_38px_-6px_rgba(79,70,229,0.34),inset_0_1px_0_0_rgba(255,255,255,0.08)] grid grid-cols-5 gap-1 pointer-events-auto" id="desktop-tabs">
       <button type="button" data-tab="dashboard" onclick="navigateTo('dashboard')" class="nav-tab group flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-[10px] font-semibold tracking-wide transition-all duration-300">
         <span class="nav-icon-wrap w-6 h-6 rounded-full flex items-center justify-center mb-0.5 transition-all duration-300">
           <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

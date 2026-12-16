@@ -551,7 +551,7 @@
 
     function applyUserPrefsToUi() {
       applyThemeFromMode();
-      const sc = Math.max(85, Math.min(120, Number(userPrefs.fontScale) || 100));
+      const sc = Math.max(50, Math.min(150, Number(userPrefs.fontScale) || 100));
       const scaleFactor = sc / 100;
       if (document && document.documentElement && document.documentElement.style) {
         if (typeof document.documentElement.style.setProperty === "function") {
@@ -571,12 +571,12 @@
       const decBtn = document.getElementById("font-dec-btn");
       const incBtn = document.getElementById("font-inc-btn");
       if (decBtn) {
-        decBtn.disabled = sc <= 85;
-        decBtn.style.opacity = sc <= 85 ? "0.4" : "";
+        decBtn.disabled = sc <= 50;
+        decBtn.style.opacity = sc <= 50 ? "0.4" : "";
       }
       if (incBtn) {
-        incBtn.disabled = sc >= 120;
-        incBtn.style.opacity = sc >= 120 ? "0.4" : "";
+        incBtn.disabled = sc >= 150;
+        incBtn.style.opacity = sc >= 150 ? "0.4" : "";
       }
       const kpiStrip = document.getElementById("kpi-strip-section");
       if (kpiStrip) kpiStrip.classList.toggle("hidden", !userPrefs.showKpis);
@@ -4773,6 +4773,7 @@
         }
 
         for (const portal of portalsToFetch) {
+          if (isDeltaMode && !isManualClick && serverApiHandledUrls.size > 0) break;
           if (serverApiHandledUrls.has(portal.url)) continue;
           if (stopFetchingRequested || isPortalSyncPaused(portal.url) || stoppedPortalUrls.has(portal.url)) {
             const stopTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
@@ -6383,7 +6384,7 @@
     }
 
     function adjustAppFontSize(step) {
-      const steps = [85, 90, 95, 100, 105, 110, 115, 120];
+      const steps = [50, 60, 70, 80, 90, 95, 100, 105, 110, 120, 130, 140, 150];
       const curr = Number(userPrefs.fontScale) || 100;
       let idx = steps.indexOf(curr);
       if (idx === -1) idx = steps.indexOf(100);

@@ -3735,6 +3735,72 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
           };
 var PORTAL_SYNC_HISTORY = [
             {
+              "ts": 1797472284632,
+              "date": "17 Dec",
+              "time": "07:21 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797472284631,
+              "date": "17 Dec",
+              "time": "07:21 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797472284630,
+              "date": "17 Dec",
+              "time": "07:21 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797472284629,
+              "date": "17 Dec",
+              "time": "07:21 AM",
+              "portal": "SARKARI HUB",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797472284628,
+              "date": "17 Dec",
+              "time": "07:21 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797472284627,
+              "date": "17 Dec",
+              "time": "07:21 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 16,
+              "added": 0,
+              "updated": 0,
+              "detail": "16 scanned, +0 new, ~0 updated"
+            },
+            {
               "ts": 1797449568780,
               "date": "17 Dec",
               "time": "01:02 AM",

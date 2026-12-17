@@ -1372,7 +1372,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkariresult.com.cm/indian-navy-102-b-tech-july-2027/",
               "applyUrl": "https://www.joinindiannavy.gov.in/",
               "linkVerified": true,
-              "remarks": "Indian Navy Permanent Commission 10+2 B.Tech Entry July 2027"
+              "remarks": "Indian Navy Permanent Commission 10+2 B.Tech Entry July 2027",
+              "publishedAt": "2026-12-18T00:39:23",
+              "publishedAtLabel": "18 Dec 2026, 06:09 am"
             },
             {
               "id": "dec26-33",
@@ -1620,7 +1622,7 @@ var MASTER_RECORDS = [
               "vacancy": "85",
               "selection": "VIA TEST / SKILL",
               "experience": "Both",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI NETWORK",
               "videoUrl": "https://www.youtube.com/results?search_query=JMI+Non+Teaching+Recruitment+2026",
               "detailsUrl": "https://sarkarinetwork.com/delhi-jmi-non-teaching-recruitment-2026/",
@@ -1945,7 +1947,7 @@ var MASTER_RECORDS = [
               "fees": "₹300 / ₹0",
               "vacancy": "1393",
               "selection": "VIA CBT",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI NETWORK",
               "videoUrl": "https://www.youtube.com/results?search_query=ASRB+ICAR+Technical+Assistant+Recruitment+2026+Form+Fill+Up",
               "detailsUrl": "https://sarkarinetwork.com/asrb-icar-recruitment-2026/",
@@ -4093,6 +4095,72 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
           };
 var PORTAL_SYNC_HISTORY = [
             {
+              "ts": 1797546069897,
+              "date": "18 Dec",
+              "time": "03:51 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797546069896,
+              "date": "18 Dec",
+              "time": "03:51 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 1,
+              "detail": "14 scanned, +0 new, ~1 updated"
+            },
+            {
+              "ts": 1797546069895,
+              "date": "18 Dec",
+              "time": "03:51 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797546069894,
+              "date": "18 Dec",
+              "time": "03:51 AM",
+              "portal": "SARKARI HUB",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797546069893,
+              "date": "18 Dec",
+              "time": "03:51 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797546069892,
+              "date": "18 Dec",
+              "time": "03:51 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 16,
+              "added": 0,
+              "updated": 0,
+              "detail": "16 scanned, +0 new, ~0 updated"
+            },
+            {
               "ts": 1797530359627,
               "date": "17 Dec",
               "time": "11:29 PM",
@@ -4421,71 +4489,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 1,
               "detail": "16 scanned, +0 new, ~1 updated"
-            },
-            {
-              "ts": 1797357649439,
-              "date": "15 Dec",
-              "time": "11:30 PM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 3,
-              "updated": 0,
-              "detail": "15 scanned, +3 new, ~0 updated"
-            },
-            {
-              "ts": 1797357649438,
-              "date": "15 Dec",
-              "time": "11:30 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 2,
-              "updated": 0,
-              "detail": "14 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1797357649437,
-              "date": "15 Dec",
-              "time": "11:30 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 2,
-              "updated": 0,
-              "detail": "15 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1797357649436,
-              "date": "15 Dec",
-              "time": "11:30 PM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 1,
-              "updated": 0,
-              "detail": "15 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1797357649435,
-              "date": "15 Dec",
-              "time": "11:30 PM",
-              "portal": "ADDA247",
-              "status": "synced",
-              "scanned": 15,
-              "added": 1,
-              "updated": 0,
-              "detail": "15 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1797357649434,
-              "date": "15 Dec",
-              "time": "11:30 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 16,
-              "added": 0,
-              "updated": 0,
-              "detail": "16 scanned, +0 new, ~0 updated"
             }
           ];

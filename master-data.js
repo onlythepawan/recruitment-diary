@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-eliw9p",
+              "title": "RRB Group D Notification 2026 Out, Total 35,600 Level 1 Vacancies Approved By Ministry of Railway",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "-",
+              "deadline": "-",
+              "deadlineTime": "-",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "₹500 / ₹5",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "ADDA247",
+              "publishedAt": "2026-12-18T18:26:40+05:30",
+              "publishedAtLabel": "18 Dec 2026, 06:26 pm",
+              "addedAt": 1797641198795,
+              "addedDate": "19 Dec",
+              "addedTime": "06:16 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=RRB%20Group%20D%20Notification%202026%20Out%2C%20Total%2035%2C600%20Level%201%20Vacancies%20Approved%20By%20Ministry%20of%20Railway",
+              "detailsUrl": "https://www.adda247.com/jobs/rrb-group-d-notification-2026-out/",
+              "applyUrl": "https://www.adda247.com/jobs/rrb-group-d-notification-2026-out/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (ADDA247) on 19/12/2026"
+            },
+            {
+              "id": "live-1x24y3k",
+              "title": "SSC CGL Syllabus 2027, Tier 1 and Tier 2 Subject-Wise Topics, Exam Pattern PDF",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "-",
+              "deadline": "-",
+              "deadlineTime": "-",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "ADDA247",
+              "publishedAt": "2026-12-18T12:25:29+05:30",
+              "publishedAtLabel": "18 Dec 2026, 12:25 pm",
+              "addedAt": 1797641198795,
+              "addedDate": "19 Dec",
+              "addedTime": "06:16 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=SSC%20CGL%20Syllabus%202027%2C%20Tier%201%20and%20Tier%202%20Subject-Wise%20Topics%2C%20Exam%20Pattern%20PDF",
+              "detailsUrl": "https://www.adda247.com/jobs/ssc-cgl-syllabus-and-exam-pattern-2026/",
+              "applyUrl": "https://www.adda247.com/jobs/ssc-cgl-syllabus-and-exam-pattern-2026/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (ADDA247) on 19/12/2026"
+            },
+            {
               "id": "live-1fimmk9",
               "title": "Gujarat HC Stenographer, Translator Online Form",
               "month": "DEC26",
@@ -4443,9 +4501,87 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarirojgar.com.in/up-police-si-asi-recruitment-2026/",
               "applyUrl": "https://www.upprpb.in/",
               "videoUrl": "https://www.youtube.com/results?search_query=UP%20Police%20SI%20%26%20ASI%20Recruitment%202026%3A%20151%20Posts%2C%20Apply%20Online"
+            },
+            "live-eliw9p": {
+              "portal": "ADDA247",
+              "detailsUrl": "https://www.adda247.com/jobs/rrb-group-d-notification-2026-out/",
+              "applyUrl": "https://www.adda247.com/jobs/rrb-group-d-notification-2026-out/",
+              "videoUrl": "https://www.youtube.com/results?search_query=RRB%20Group%20D%20Notification%202026%20Out%2C%20Total%2035%2C600%20Level%201%20Vacancies%20Approved%20By%20Ministry%20of%20Railway"
+            },
+            "live-1x24y3k": {
+              "portal": "ADDA247",
+              "detailsUrl": "https://www.adda247.com/jobs/ssc-cgl-syllabus-and-exam-pattern-2026/",
+              "applyUrl": "https://www.adda247.com/jobs/ssc-cgl-syllabus-and-exam-pattern-2026/",
+              "videoUrl": "https://www.youtube.com/results?search_query=SSC%20CGL%20Syllabus%202027%2C%20Tier%201%20and%20Tier%202%20Subject-Wise%20Topics%2C%20Exam%20Pattern%20PDF"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1797641198801,
+              "date": "19 Dec",
+              "time": "06:16 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797641198800,
+              "date": "19 Dec",
+              "time": "06:16 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797641198799,
+              "date": "19 Dec",
+              "time": "06:16 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797641198798,
+              "date": "19 Dec",
+              "time": "06:16 AM",
+              "portal": "SARKARI HUB",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797641198797,
+              "date": "19 Dec",
+              "time": "06:16 AM",
+              "portal": "ADDA247",
+              "status": "synced",
+              "scanned": 15,
+              "added": 2,
+              "updated": 0,
+              "detail": "15 scanned, +2 new, ~0 updated"
+            },
+            {
+              "ts": 1797641198796,
+              "date": "19 Dec",
+              "time": "06:16 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 16,
+              "added": 0,
+              "updated": 0,
+              "detail": "16 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1797623677715,
               "date": "19 Dec",
@@ -4775,71 +4911,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 2,
               "updated": 1,
               "detail": "16 scanned, +2 new, ~1 updated"
-            },
-            {
-              "ts": 1797502477972,
-              "date": "17 Dec",
-              "time": "03:44 PM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 14,
-              "added": 2,
-              "updated": 0,
-              "detail": "14 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1797502477971,
-              "date": "17 Dec",
-              "time": "03:44 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 2,
-              "updated": 1,
-              "detail": "14 scanned, +2 new, ~1 updated"
-            },
-            {
-              "ts": 1797502477970,
-              "date": "17 Dec",
-              "time": "03:44 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797502477969,
-              "date": "17 Dec",
-              "time": "03:44 PM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797502477968,
-              "date": "17 Dec",
-              "time": "03:44 PM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797502477967,
-              "date": "17 Dec",
-              "time": "03:44 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 16,
-              "added": 0,
-              "updated": 0,
-              "detail": "16 scanned, +0 new, ~0 updated"
             }
           ];

@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-b70qwt",
+              "title": "HPRCA 468 Assistant Forest Guard Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "26/12/2026",
+              "deadline": "27/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-19T18:04:45",
+              "publishedAtLabel": "19 Dec 2026, 11:34 pm",
+              "addedAt": 1797692832880,
+              "addedDate": "19 Dec",
+              "addedTime": "08:37 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=HPRCA%20468%20Assistant%20Forest%20Guard%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/hprca-assistant-forest-guard-recruitment-2026/",
+              "applyUrl": "https://hprca.hp.gov.in/homepage",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 19/12/2026"
+            },
+            {
+              "id": "live-5isnyl",
+              "title": "BSF Deputy Commandant (Pilot) Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "19/12/2026",
+              "deadline": "17/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-19T16:18:14",
+              "publishedAtLabel": "19 Dec 2026, 09:48 pm",
+              "addedAt": 1797692832880,
+              "addedDate": "19 Dec",
+              "addedTime": "08:37 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=BSF%20Deputy%20Commandant%20(Pilot)%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/bsf-deputy-commandant-pilot-recruitment-2026/",
+              "applyUrl": "https://rectt.bsf.gov.in/register?guid=c7fb8ecb-20ca-4112-bb26-ca903e51d4ed",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 19/12/2026"
+            },
+            {
               "id": "live-zrzjou",
               "title": "Railway RRB Group D Vacancy Online Form",
               "month": "DEC26",
@@ -2266,7 +2324,9 @@ var MASTER_RECORDS = [
               "applyUrl": "https://ibpsonline.ibps.in/sidbiamnov26/",
               "remarks": "Closes 11/12/2026 at 11:59 PM | Phase I & II Exam: 27/12/2026",
               "linkVerified": true,
-              "experience": "Both"
+              "experience": "Both",
+              "publishedAt": "2026-12-19T20:26:25",
+              "publishedAtLabel": "20 Dec 2026, 01:56 am"
             },
             {
               "id": "dec26-08",
@@ -2615,7 +2675,9 @@ var MASTER_RECORDS = [
               "applyUrl": "https://www.rrbapply.gov.in/#/auth/home",
               "remarks": "Application Status Out (30/11) — CBT-1 from 4th Week Dec 2026",
               "linkVerified": true,
-              "experience": "Fresher"
+              "experience": "Fresher",
+              "publishedAt": "2026-12-19T18:35:58",
+              "publishedAtLabel": "20 Dec 2026, 12:05 am"
             },
             {
               "id": "nov26-02",
@@ -4583,9 +4645,87 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://www.madeeasy.in/blog/nmdc-junior-engineer-recruitment",
               "applyUrl": "https://www.nmdc.co.in/",
               "videoUrl": "https://www.youtube.com/results?search_query=NMDC%20Junior%20Engineer%20Recruitment%202026%3A%20208%20Posts%2C%20Salary%2C%20Eligibility%20%26%20Apply%20Online"
+            },
+            "live-b70qwt": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/hprca-assistant-forest-guard-recruitment-2026/",
+              "applyUrl": "https://hprca.hp.gov.in/homepage",
+              "videoUrl": "https://www.youtube.com/results?search_query=HPRCA%20468%20Assistant%20Forest%20Guard%20Online%20Form"
+            },
+            "live-5isnyl": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/bsf-deputy-commandant-pilot-recruitment-2026/",
+              "applyUrl": "https://rectt.bsf.gov.in/register?guid=c7fb8ecb-20ca-4112-bb26-ca903e51d4ed",
+              "videoUrl": "https://www.youtube.com/results?search_query=BSF%20Deputy%20Commandant%20(Pilot)%20Online%20Form"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1797692832886,
+              "date": "19 Dec",
+              "time": "08:37 PM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 2,
+              "updated": 2,
+              "detail": "15 scanned, +2 new, ~2 updated"
+            },
+            {
+              "ts": 1797692832885,
+              "date": "19 Dec",
+              "time": "08:37 PM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797692832884,
+              "date": "19 Dec",
+              "time": "08:37 PM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797692832883,
+              "date": "19 Dec",
+              "time": "08:37 PM",
+              "portal": "SARKARI HUB",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797692832882,
+              "date": "19 Dec",
+              "time": "08:37 PM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797692832881,
+              "date": "19 Dec",
+              "time": "08:37 PM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1797672597616,
               "date": "19 Dec",
@@ -4909,72 +5049,6 @@ var PORTAL_SYNC_HISTORY = [
               "ts": 1797572528559,
               "date": "18 Dec",
               "time": "11:12 AM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 16,
-              "added": 0,
-              "updated": 0,
-              "detail": "16 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797546069897,
-              "date": "18 Dec",
-              "time": "03:51 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797546069896,
-              "date": "18 Dec",
-              "time": "03:51 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 1,
-              "detail": "14 scanned, +0 new, ~1 updated"
-            },
-            {
-              "ts": 1797546069895,
-              "date": "18 Dec",
-              "time": "03:51 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797546069894,
-              "date": "18 Dec",
-              "time": "03:51 AM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797546069893,
-              "date": "18 Dec",
-              "time": "03:51 AM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797546069892,
-              "date": "18 Dec",
-              "time": "03:51 AM",
               "portal": "MADE EASY",
               "status": "synced",
               "scanned": 16,

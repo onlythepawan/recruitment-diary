@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-zrzjou",
+              "title": "Railway RRB Group D Vacancy Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "-",
+              "deadline": "-",
+              "deadlineTime": "-",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "₹500 / ₹0",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-19T11:11:09",
+              "publishedAtLabel": "19 Dec 2026, 04:41 pm",
+              "addedAt": 1797672597610,
+              "addedDate": "19 Dec",
+              "addedTime": "02:59 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Railway%20RRB%20Group%20D%20Vacancy%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/railway-rrb-group-d-recruitment-2027/",
+              "applyUrl": "https://rrb.indianrailways.gov.in/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 19/12/2026"
+            },
+            {
+              "id": "live-129piaq",
+              "title": "NMDC Junior Engineer Recruitment 2026: 208 Posts, Salary, Eligibility & Apply Online",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "ENGG_CS",
+              "eligibility": "B.Tech CS / IT / DA",
+              "start": "24/12/2026",
+              "deadline": "-",
+              "deadlineTime": "-",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "208 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "MADE EASY",
+              "publishedAt": "2026-12-19T13:59:17",
+              "publishedAtLabel": "19 Dec 2026, 07:29 pm",
+              "addedAt": 1797672597610,
+              "addedDate": "19 Dec",
+              "addedTime": "02:59 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=NMDC%20Junior%20Engineer%20Recruitment%202026%3A%20208%20Posts%2C%20Salary%2C%20Eligibility%20%26%20Apply%20Online",
+              "detailsUrl": "https://www.madeeasy.in/blog/nmdc-junior-engineer-recruitment",
+              "applyUrl": "https://www.nmdc.co.in/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (MADE EASY) on 19/12/2026"
+            },
+            {
               "id": "live-eliw9p",
               "title": "RRB Group D Notification 2026 Out, Total 35,600 Level 1 Vacancies Approved By Ministry of Railway",
               "month": "DEC26",
@@ -4513,9 +4571,87 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://www.adda247.com/jobs/ssc-cgl-syllabus-and-exam-pattern-2026/",
               "applyUrl": "https://www.adda247.com/jobs/ssc-cgl-syllabus-and-exam-pattern-2026/",
               "videoUrl": "https://www.youtube.com/results?search_query=SSC%20CGL%20Syllabus%202027%2C%20Tier%201%20and%20Tier%202%20Subject-Wise%20Topics%2C%20Exam%20Pattern%20PDF"
+            },
+            "live-zrzjou": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/railway-rrb-group-d-recruitment-2027/",
+              "applyUrl": "https://rrb.indianrailways.gov.in/",
+              "videoUrl": "https://www.youtube.com/results?search_query=Railway%20RRB%20Group%20D%20Vacancy%20Online%20Form"
+            },
+            "live-129piaq": {
+              "portal": "MADE EASY",
+              "detailsUrl": "https://www.madeeasy.in/blog/nmdc-junior-engineer-recruitment",
+              "applyUrl": "https://www.nmdc.co.in/",
+              "videoUrl": "https://www.youtube.com/results?search_query=NMDC%20Junior%20Engineer%20Recruitment%202026%3A%20208%20Posts%2C%20Salary%2C%20Eligibility%20%26%20Apply%20Online"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1797672597616,
+              "date": "19 Dec",
+              "time": "02:59 PM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 1,
+              "updated": 0,
+              "detail": "15 scanned, +1 new, ~0 updated"
+            },
+            {
+              "ts": 1797672597615,
+              "date": "19 Dec",
+              "time": "02:59 PM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797672597614,
+              "date": "19 Dec",
+              "time": "02:59 PM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797672597613,
+              "date": "19 Dec",
+              "time": "02:59 PM",
+              "portal": "SARKARI HUB",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797672597612,
+              "date": "19 Dec",
+              "time": "02:59 PM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797672597611,
+              "date": "19 Dec",
+              "time": "02:59 PM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 1,
+              "updated": 0,
+              "detail": "15 scanned, +1 new, ~0 updated"
+            },
             {
               "ts": 1797641198801,
               "date": "19 Dec",
@@ -4845,71 +4981,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 0,
               "detail": "16 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797530359627,
-              "date": "17 Dec",
-              "time": "11:29 PM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 3,
-              "updated": 2,
-              "detail": "15 scanned, +3 new, ~2 updated"
-            },
-            {
-              "ts": 1797530359626,
-              "date": "17 Dec",
-              "time": "11:29 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 1,
-              "updated": 0,
-              "detail": "14 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1797530359625,
-              "date": "17 Dec",
-              "time": "11:29 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797530359624,
-              "date": "17 Dec",
-              "time": "11:29 PM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797530359623,
-              "date": "17 Dec",
-              "time": "11:29 PM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797530359622,
-              "date": "17 Dec",
-              "time": "11:29 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 16,
-              "added": 2,
-              "updated": 1,
-              "detail": "16 scanned, +2 new, ~1 updated"
             }
           ];

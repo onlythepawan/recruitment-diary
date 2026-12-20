@@ -1,6 +1,35 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-1nlg3e7",
+              "title": "SBI SCO Rajbhasha Adhikari Online Form 2026 - Last Date Today",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "30/11/2026",
+              "deadline": "20/12/2026",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "21 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI RESULT CM",
+              "publishedAt": "2026-12-20T07:52:21",
+              "publishedAtLabel": "20 Dec 2026, 01:22 pm",
+              "addedAt": 1797744398189,
+              "addedDate": "20 Dec",
+              "addedTime": "10:56 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=SBI%20SCO%20Rajbhasha%20Adhikari%20Online%20Form%202026%20-%20Last%20Date%20Today",
+              "detailsUrl": "https://sarkariresult.com.cm/sbi-sco-rajbhasha-adhikari-2026/",
+              "applyUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI RESULT CM) on 20/12/2026"
+            },
+            {
               "id": "live-b70qwt",
               "title": "HPRCA 468 Assistant Forest Guard Online Form",
               "month": "DEC26",
@@ -1395,7 +1424,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkariresult.com.cm/exim-bank-mt-manager-2026/",
               "applyUrl": "https://ibpsreg.ibps.in/iebmtmnov26/",
               "linkVerified": true,
-              "remarks": "Exim Bank 120 Management Trainee & Manager Posts — Deadline Extended to 20/12/2026"
+              "remarks": "Exim Bank 120 Management Trainee & Manager Posts — Deadline Extended to 20/12/2026",
+              "publishedAt": "2026-12-20T07:52:41",
+              "publishedAtLabel": "20 Dec 2026, 01:22 pm"
             },
             {
               "id": "dec26-52",
@@ -4657,9 +4688,81 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarinetwork.com/bsf-deputy-commandant-pilot-recruitment-2026/",
               "applyUrl": "https://rectt.bsf.gov.in/register?guid=c7fb8ecb-20ca-4112-bb26-ca903e51d4ed",
               "videoUrl": "https://www.youtube.com/results?search_query=BSF%20Deputy%20Commandant%20(Pilot)%20Online%20Form"
+            },
+            "live-1nlg3e7": {
+              "portal": "SARKARI RESULT CM",
+              "detailsUrl": "https://sarkariresult.com.cm/sbi-sco-rajbhasha-adhikari-2026/",
+              "applyUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+              "videoUrl": "https://www.youtube.com/results?search_query=SBI%20SCO%20Rajbhasha%20Adhikari%20Online%20Form%202026%20-%20Last%20Date%20Today"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1797744398195,
+              "date": "20 Dec",
+              "time": "10:56 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797744398194,
+              "date": "20 Dec",
+              "time": "10:56 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 1,
+              "updated": 1,
+              "detail": "14 scanned, +1 new, ~1 updated"
+            },
+            {
+              "ts": 1797744398193,
+              "date": "20 Dec",
+              "time": "10:56 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797744398192,
+              "date": "20 Dec",
+              "time": "10:56 AM",
+              "portal": "SARKARI HUB",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797744398191,
+              "date": "20 Dec",
+              "time": "10:56 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797744398190,
+              "date": "20 Dec",
+              "time": "10:56 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1797724595206,
               "date": "20 Dec",
@@ -4983,72 +5086,6 @@ var PORTAL_SYNC_HISTORY = [
               "ts": 1797641198796,
               "date": "19 Dec",
               "time": "06:16 AM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 16,
-              "added": 0,
-              "updated": 0,
-              "detail": "16 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797623677715,
-              "date": "19 Dec",
-              "time": "01:24 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797623677714,
-              "date": "19 Dec",
-              "time": "01:24 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797623677713,
-              "date": "19 Dec",
-              "time": "01:24 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797623677712,
-              "date": "19 Dec",
-              "time": "01:24 AM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797623677711,
-              "date": "19 Dec",
-              "time": "01:24 AM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797623677710,
-              "date": "19 Dec",
-              "time": "01:24 AM",
               "portal": "MADE EASY",
               "status": "synced",
               "scanned": 16,

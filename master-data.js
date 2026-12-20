@@ -4698,6 +4698,72 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
           };
 var PORTAL_SYNC_HISTORY = [
             {
+              "ts": 1797770620081,
+              "date": "20 Dec",
+              "time": "06:13 PM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797770620080,
+              "date": "20 Dec",
+              "time": "06:13 PM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797770620079,
+              "date": "20 Dec",
+              "time": "06:13 PM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797770620078,
+              "date": "20 Dec",
+              "time": "06:13 PM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797770620077,
+              "date": "20 Dec",
+              "time": "06:13 PM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797770620076,
+              "date": "20 Dec",
+              "time": "06:13 PM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
               "ts": 1797744398195,
               "date": "20 Dec",
               "time": "10:56 AM",
@@ -5026,71 +5092,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 1,
               "updated": 0,
               "detail": "15 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1797641198801,
-              "date": "19 Dec",
-              "time": "06:16 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797641198800,
-              "date": "19 Dec",
-              "time": "06:16 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797641198799,
-              "date": "19 Dec",
-              "time": "06:16 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797641198798,
-              "date": "19 Dec",
-              "time": "06:16 AM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797641198797,
-              "date": "19 Dec",
-              "time": "06:16 AM",
-              "portal": "ADDA247",
-              "status": "synced",
-              "scanned": 15,
-              "added": 2,
-              "updated": 0,
-              "detail": "15 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1797641198796,
-              "date": "19 Dec",
-              "time": "06:16 AM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 16,
-              "added": 0,
-              "updated": 0,
-              "detail": "16 scanned, +0 new, ~0 updated"
             }
           ];

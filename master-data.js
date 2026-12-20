@@ -1,6 +1,35 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-aqn31j",
+              "title": "NABARD 158 Assistant Manager Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "23/12/2026",
+              "deadline": "11/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "₹850 / ₹150",
+              "vacancy": "158 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-20T19:01:08",
+              "publishedAtLabel": "21 Dec 2026, 12:31 am",
+              "addedAt": 1797794758146,
+              "addedDate": "21 Dec",
+              "addedTime": "12:55 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=NABARD%20158%20Assistant%20Manager%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/nabard-assistant-manager-grade-a-recruitment-2026/",
+              "applyUrl": "https://www.nabard.org/careers-notices1.aspx?cid=693&amp;id=26",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 21/12/2026"
+            },
+            {
               "id": "live-1nlg3e7",
               "title": "SBI SCO Rajbhasha Adhikari Online Form 2026 - Last Date Today",
               "month": "DEC26",
@@ -16,7 +45,7 @@ var MASTER_RECORDS = [
               "vacancy": "21 Posts",
               "selection": "VIA CBT",
               "experience": "Fresher",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI RESULT CM",
               "publishedAt": "2026-12-20T07:52:21",
               "publishedAtLabel": "20 Dec 2026, 01:22 pm",
@@ -1418,7 +1447,7 @@ var MASTER_RECORDS = [
               "vacancy": "120",
               "selection": "WRITTEN + INTERVIEW",
               "experience": "Both",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI RESULT CM",
               "videoUrl": "https://www.youtube.com/results?search_query=Exim+Bank+MT+Recruitment+2026",
               "detailsUrl": "https://sarkariresult.com.cm/exim-bank-mt-manager-2026/",
@@ -1764,7 +1793,7 @@ var MASTER_RECORDS = [
               "vacancy": "324",
               "selection": "MERIT / TEST",
               "experience": "Fresher",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI ROJGAR",
               "videoUrl": "https://www.youtube.com/results?search_query=IOCL+Apprentice+Recruitment+2026+324",
               "detailsUrl": "https://sarkarirojgar.com.in/iocl-apprentice-recruitment-2026/",
@@ -1963,7 +1992,7 @@ var MASTER_RECORDS = [
               "vacancy": "155",
               "selection": "WRITTEN + WALK-IN",
               "experience": "Both",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI ROJGAR",
               "videoUrl": "https://www.youtube.com/results?search_query=BEL+Trainee+Engineer+Recruitment+2026+155",
               "detailsUrl": "https://sarkarirojgar.com.in/bel-trainee-engineer-recruitment-2026/",
@@ -2492,14 +2521,16 @@ var MASTER_RECORDS = [
               "fees": "₹2500 / ₹1250",
               "vacancy": "-",
               "selection": "VIA CBT",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI NETWORK",
               "videoUrl": "https://www.youtube.com/results?search_query=NTA+CMAT+2027+Online+Form+Fill+Up+Step+by+Step",
               "detailsUrl": "https://sarkarinetwork.com/nta-cmat-2027/",
               "applyUrl": "https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFU3Rihn/LCw46teQC5bcj4oiu/CnFSdpnIlae3eSeer3",
               "remarks": "Closes 20/12/2026 at 11:50 PM (Late Fee till 25/12) | Exam 11/02 | Result 25/02/2027",
               "linkVerified": true,
-              "experience": "Fresher"
+              "experience": "Fresher",
+              "publishedAt": "2025-02-14T11:49:48",
+              "publishedAtLabel": "14 Feb 2025, 05:19 pm"
             },
             {
               "id": "dec26-16",
@@ -4694,9 +4725,81 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkariresult.com.cm/sbi-sco-rajbhasha-adhikari-2026/",
               "applyUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
               "videoUrl": "https://www.youtube.com/results?search_query=SBI%20SCO%20Rajbhasha%20Adhikari%20Online%20Form%202026%20-%20Last%20Date%20Today"
+            },
+            "live-aqn31j": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/nabard-assistant-manager-grade-a-recruitment-2026/",
+              "applyUrl": "https://www.nabard.org/careers-notices1.aspx?cid=693&amp;id=26",
+              "videoUrl": "https://www.youtube.com/results?search_query=NABARD%20158%20Assistant%20Manager%20Online%20Form"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1797794758152,
+              "date": "21 Dec",
+              "time": "12:55 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 1,
+              "updated": 1,
+              "detail": "15 scanned, +1 new, ~1 updated"
+            },
+            {
+              "ts": 1797794758151,
+              "date": "21 Dec",
+              "time": "12:55 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797794758150,
+              "date": "21 Dec",
+              "time": "12:55 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797794758149,
+              "date": "21 Dec",
+              "time": "12:55 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797794758148,
+              "date": "21 Dec",
+              "time": "12:55 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797794758147,
+              "date": "21 Dec",
+              "time": "12:55 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1797770620081,
               "date": "20 Dec",
@@ -5026,71 +5129,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 0,
               "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797672597616,
-              "date": "19 Dec",
-              "time": "02:59 PM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 1,
-              "updated": 0,
-              "detail": "15 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1797672597615,
-              "date": "19 Dec",
-              "time": "02:59 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797672597614,
-              "date": "19 Dec",
-              "time": "02:59 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797672597613,
-              "date": "19 Dec",
-              "time": "02:59 PM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797672597612,
-              "date": "19 Dec",
-              "time": "02:59 PM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797672597611,
-              "date": "19 Dec",
-              "time": "02:59 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 1,
-              "updated": 0,
-              "detail": "15 scanned, +1 new, ~0 updated"
             }
           ];

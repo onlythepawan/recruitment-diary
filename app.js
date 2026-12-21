@@ -6256,8 +6256,6 @@
             <div class="flex items-center justify-between gap-1.5 mb-1.5">
               <div class="flex items-center gap-1.5 min-w-0">
                 ${isUnread ? `<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0 animate-pulse"></span>` : `<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0"></span>`}
-                ${prioBadgeHtml}
-                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-md ${tagStyle} truncate">${escapeHtml(n.tag)}</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${!isArchiveMode ? `

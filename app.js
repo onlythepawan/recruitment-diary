@@ -5260,7 +5260,7 @@
         const tg = String(entry.tag || "").toUpperCase();
         const isKeepMilestone = /ADMIT|RESULT|MERIT|SCORE|ANSWER|SYLLABUS|EXAM\s*SCHEDULE|EXAM\s*DATE|NEW\s*NOTIFICATION|NEW\s*FORM|NEW\s*UPDATE|ADMISSION|EXTEND/.test(tg);
         if (isKeepMilestone) return false;
-        return /DEADLINE\s*ALERT|CLOSING|LAST\s*DATE\s*ALERT|REMINDER|EXPIRED|EXPIRING/.test(tg);
+        return /DEADLINE\s*ALERT|CLOSING|CLOSES?\s*TODAY|CLOSE\s*TO\s*DATE|CLOSE\s*DATE|LAST\s*DATE\s*ALERT|\b\d+\s*DAYS?\s*LEFT\b|REMINDER|EXPIRED|EXPIRING/.test(tg);
       };
 
       const pushEntry = (e, isCuratedSeed = false) => {
@@ -5455,13 +5455,17 @@
             const shortTag = formatShortNewsTag(item.tag);
             const tagCls = /MERIT|RESULT/i.test(item.tag)
               ? "bg-purple-600 text-white"
-              : /ADMIT\s*CARD/i.test(item.tag)
+              : /ANSWER/i.test(item.tag)
+              ? "bg-orange-600 text-white"
+              : /SYLLABUS/i.test(item.tag)
+              ? "bg-fuchsia-600 text-white"
+              : /ADMIT/i.test(item.tag)
               ? "bg-sky-600 text-white"
               : /ADMISSION/i.test(item.tag)
               ? "bg-indigo-600 text-white"
               : /SCHEDULE|EXAM\s*DATE/i.test(item.tag)
               ? "bg-teal-600 text-white"
-              : /EXTENDED|ALERT/i.test(item.tag)
+              : /EXTEND/i.test(item.tag)
               ? "bg-amber-600 text-white"
               : "bg-emerald-600 text-white";
             const portalLink = (item.url || (linked && linked.detailsUrl) || "").trim();

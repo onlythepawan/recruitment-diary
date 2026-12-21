@@ -21,8 +21,10 @@
       let clean = normalizeRecruitmentTitle(rawTitle || "");
       if (!clean) return "";
 
-      // Strip SEO / blog junk after colon when it lists posts, salary, eligibility, apply, etc.
-      clean = clean.replace(/\s*:\s*(?:\d[\d,+]*\s*(?:posts?|vacanc(?:y|ies)|seats?)|salary|eligib\w*|apply\b|check\b|how\s+to|exam\s+(?:date|details?|pattern)|subject[\s-]*wise|short\s+notes?|registration|selection\s+process|important\s+dates?|syllabus|pdf|download|step[\s-]*by[\s-]*step|last\s+date|direct\s+link|notification\s+out|complete\s+details?).*$/i, "");
+      // Strip ANY SEO/blog suffix after colon when preceded by a year or common recruitment noun
+      clean = clean.replace(/(\b202[4-9](?:\s*[-–]\s*\d{2,4})?)\s*:\s*.*$/i, "$1");
+      // Strip SEO / blog junk after colon when it lists posts, recruitments, salary, eligibility, apply, etc.
+      clean = clean.replace(/\s*:\s*(?:\d[\d,+]*\s*(?:posts?|vacanc(?:y|ies)|seats?|recruitments?|openings?|jobs?|bharti)|salary|eligib\w*|apply\b|check\b|how\s+to|exam\s+(?:date|details?|pattern)|subject[\s-]*wise|short\s+notes?|registration|selection\s+process|important\s+dates?|syllabus|pdf|download|step[\s-]*by[\s-]*step|last\s+date|direct\s+link|notification\s+out|complete\s+details?).*$/i, "");
 
       // Strip trailing SEO phrases ("for 350+ Posts...", "Out, Total...", ", Check Eligibility...", ", Apply Online...")
       clean = clean

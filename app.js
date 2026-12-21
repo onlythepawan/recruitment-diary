@@ -23,7 +23,6 @@
 
       // Strip ANY SEO/blog suffix after colon when preceded by a year or common recruitment noun
       clean = clean.replace(/(\b202[4-9](?:\s*[-–]\s*\d{2,4})?)\s*:\s*.*$/i, "$1");
-      // Strip SEO / blog junk after colon when it lists posts, recruitments, salary, eligibility, apply, etc.
       clean = clean.replace(/\s*:\s*(?:\d[\d,+]*\s*(?:posts?|vacanc(?:y|ies)|seats?|recruitments?|openings?|jobs?|bharti)|salary|eligib\w*|apply\b|check\b|how\s+to|exam\s+(?:date|details?|pattern)|subject[\s-]*wise|short\s+notes?|registration|selection\s+process|important\s+dates?|syllabus|pdf|download|step[\s-]*by[\s-]*step|last\s+date|direct\s+link|notification\s+out|complete\s+details?).*$/i, "");
 
       // Strip trailing SEO phrases ("for 350+ Posts...", "Out, Total...", ", Check Eligibility...", ", Apply Online...")
@@ -36,24 +35,44 @@
         .replace(/[\s,:\-–—]+$/g, "")
         .trim();
 
-      // Ensure exam/recruitment year is preserved or appended when clearly known from record dates
-      if (!/\b202[4-9](?:\s*[-–]\s*\d{2,4})?\b/.test(clean) && rec && typeof rec === "object") {
-        let inferredYear = "";
+      // Extract year (prefer year inside title, else from record dates/month)
+      let year = "";
+      const titleYearMatch = clean.match(/\b(202[4-9])\b/);
+      if (titleYearMatch) {
+        year = titleYearMatch[1];
+      } else if (rec && typeof rec === "object") {
         const candidates = [rec.exam, rec.deadline, rec.start, rec.resultDate];
         for (let i = 0; i < candidates.length; i++) {
-          const val = String(candidates[i] || "");
-          const ym = val.match(/\b(202[4-9])\b/);
-          if (ym) { inferredYear = ym[1]; break; }
+          const ym = String(candidates[i] || "").match(/\b(202[4-9])\b/);
+          if (ym) { year = ym[1]; break; }
         }
-        if (!inferredYear && rec.month) {
+        if (!year && rec.month) {
           const mm = String(rec.month).match(/(\d{2})$/);
-          if (mm) inferredYear = `20${mm[1]}`;
-        }
-        if (inferredYear) {
-          clean = `${clean} ${inferredYear}`;
+          if (mm) year = `20${mm[1]}`;
         }
       }
-      return clean.replace(/\s+/g, " ").trim();
+
+      // Detect canonical type label
+      const isAdmission = (rec && rec.category === "ADMISSION") || /\badmission\b/i.test(clean);
+      let typeLabel = "Recruitment";
+      if (/\bsyllabus\b/i.test(clean)) typeLabel = "Syllabus";
+      else if (/\bresult|merit\s*list|scorecard\b/i.test(clean)) typeLabel = "Result";
+      else if (/\badmit\s*card|hall\s*ticket\b/i.test(clean)) typeLabel = "Admit Card";
+      else if (/\banswer\s*key\b/i.test(clean)) typeLabel = "Answer Key";
+      else if (isAdmission) typeLabel = "Admission";
+      else if (/\bexam\s*date\s*sheet|time\s*table|datesheet|schedule\b/i.test(clean)) typeLabel = "Exam Schedule";
+      else if (/\bnotes?\b/i.test(clean)) typeLabel = "Notes";
+
+      // Remove scattered type words & year from core name so we format strictly as: <Name> <Type> <Year>
+      let core = clean
+        .replace(/\b202[4-9](?:\s*[-–]\s*\d{2,4})?\b/g, " ")
+        .replace(/\b(?:recruitment|online\s+form|notification|vacancy|vacancies|admission|syllabus|result|merit\s*list|scorecard|admit\s*card|hall\s*ticket|answer\s*key|exam\s*date\s*sheet|time\s*table|datesheet|schedule|notes|out|form)\b/gi, " ")
+        .replace(/[\s,:\-–—]+$/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+
+      if (!core) core = clean;
+      return year ? `${core} ${typeLabel} ${year}` : `${core} ${typeLabel}`;
     }
 
     function detectLifecycleMilestoneType(rawText = "") {

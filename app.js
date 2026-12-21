@@ -5084,6 +5084,42 @@
       }
     }
 
+    let liveCountdownTimerId = null;
+
+    function formatLiveCountdownHhMmSs(diffMs) {
+      const totalSec = Math.max(0, Math.floor((Number(diffMs) || 0) / 1000));
+      const hh = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(totalSec % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function ensureLiveDeadlineCountdownLoop() {
+      if (liveCountdownTimerId || typeof document === "undefined") return;
+      liveCountdownTimerId = setInterval(() => {
+        if (document.hidden) return;
+        const els = document.querySelectorAll(".rd-live-countdown[data-deadline-ts]");
+        if (!els || els.length === 0) {
+          clearInterval(liveCountdownTimerId);
+          liveCountdownTimerId = null;
+          return;
+        }
+        const nowMs = Date.now();
+        els.forEach(el => {
+          const endMs = Number(el.getAttribute("data-deadline-ts")) || 0;
+          if (!endMs) return;
+          const diff = endMs - nowMs;
+          if (diff <= 0) {
+            el.textContent = "CLOSED";
+            el.classList.remove("animate-pulse", "bg-rose-600", "text-white", "rd-live-countdown");
+            el.classList.add("bg-rose-100", "text-rose-800");
+          } else {
+            el.textContent = `TODAY ${formatLiveCountdownHhMmSs(diff)}`;
+          }
+        });
+      }, 1000);
+    }
+
     function renderDeadlinePill(rec) {
       if (rec.status !== "Pending") {
         const examDays = getDaysRemaining(rec.exam);
@@ -5102,8 +5138,10 @@
       }
       if (days === 0) {
         const exactEnd = parseDeadlineDateTime(rec.deadline, rec.deadlineTime);
-        const hrsLeft = exactEnd ? Math.max(1, Math.ceil((exactEnd.getTime() - Date.now()) / (1000 * 60 * 60))) : 1;
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-600 text-white animate-pulse">TODAY (${hrsLeft}H LEFT)</span>`;
+        const endMs = exactEnd ? exactEnd.getTime() : 0;
+        const formatted = endMs ? formatLiveCountdownHhMmSs(endMs - Date.now()) : "00:00:00";
+        ensureLiveDeadlineCountdownLoop();
+        return `<span data-deadline-ts="${endMs}" class="rd-live-countdown px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tabular-nums bg-rose-600 text-white animate-pulse">TODAY ${formatted}</span>`;
       }
       if (days === 1) {
         return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-200">1 DAY LEFT</span>`;

@@ -17,6 +17,43 @@
         .trim();
     }
 
+    function formatCleanDisplayTitle(rawTitle, rec = null) {
+      let clean = normalizeRecruitmentTitle(rawTitle || "");
+      if (!clean) return "";
+
+      // Strip SEO / blog junk after colon when it lists posts, salary, eligibility, apply, etc.
+      clean = clean.replace(/\s*:\s*(?:\d[\d,+]*\s*(?:posts?|vacanc(?:y|ies)|seats?)|salary|eligib\w*|apply\b|check\b|how\s+to|exam\s+(?:date|details?|pattern)|subject[\s-]*wise|short\s+notes?|registration|selection\s+process|important\s+dates?|syllabus|pdf|download|step[\s-]*by[\s-]*step|last\s+date|direct\s+link|notification\s+out|complete\s+details?).*$/i, "");
+
+      // Strip trailing SEO phrases ("for 350+ Posts...", "Out, Total...", ", Check Eligibility...", ", Apply Online...")
+      clean = clean
+        .replace(/\s+\bfor\s+\d[\d,+]*\s*(?:expected\s*)?(?:posts?|vacanc(?:y|ies)|seats?|candidates?).*$/i, "")
+        .replace(/\s+\bout\s*,\s*(?:total|check|\d).*$/i, "")
+        .replace(/\s*,\s*(?:check\s+eligib\w*|eligib\w*|salary|registration|exam\s+dates?|exam\s+details?|apply\s+online|selection\s+process|last\s+date|download|direct\s+link|pdf).*$/i, "")
+        .replace(/\s*\|\s*(?:apply\s+online|download|check|eligib\w*|sarkari|notification|latest|pdf).*$/i, "")
+        .replace(/\s+(?:eligib\w*\s+(?:and|&)\s+apply|check\s+details?|apply\s+now|apply\s+online)\s*$/i, "")
+        .replace(/[\s,:\-–—]+$/g, "")
+        .trim();
+
+      // Ensure exam/recruitment year is preserved or appended when clearly known from record dates
+      if (!/\b202[4-9](?:\s*[-–]\s*\d{2,4})?\b/.test(clean) && rec && typeof rec === "object") {
+        let inferredYear = "";
+        const candidates = [rec.exam, rec.deadline, rec.start, rec.resultDate];
+        for (let i = 0; i < candidates.length; i++) {
+          const val = String(candidates[i] || "");
+          const ym = val.match(/\b(202[4-9])\b/);
+          if (ym) { inferredYear = ym[1]; break; }
+        }
+        if (!inferredYear && rec.month) {
+          const mm = String(rec.month).match(/(\d{2})$/);
+          if (mm) inferredYear = `20${mm[1]}`;
+        }
+        if (inferredYear) {
+          clean = `${clean} ${inferredYear}`;
+        }
+      }
+      return clean.replace(/\s+/g, " ").trim();
+    }
+
     function detectLifecycleMilestoneType(rawText = "") {
       const lower = normalizeRecruitmentTitle(rawText || "").toLowerCase();
       if (!lower) return null;
@@ -5464,7 +5501,7 @@
                   </div>
                 </div>
 
-                <h3 class="text-[14px] sm:text-[14.5px] font-bold text-slate-900 dark:text-slate-50 ${linked ? "group-hover:text-indigo-600 dark:group-hover:text-indigo-300" : ""} leading-snug tracking-tight transition-colors">${escapeHtml(item.title)}</h3>
+                <h3 class="text-[14px] sm:text-[14.5px] font-bold text-slate-900 dark:text-slate-50 ${linked ? "group-hover:text-indigo-600 dark:group-hover:text-indigo-300" : ""} leading-snug tracking-tight transition-colors">${escapeHtml(formatCleanDisplayTitle(item.title, linked))}</h3>
 
                 <div class="px-3 py-2 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-indigo-200/70 dark:border-slate-700/80 space-y-1.5">
                   <p class="text-[11.5px] sm:text-[12px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed flex items-start gap-2">
@@ -5536,7 +5573,7 @@
 
             <div class="mb-2.5">
               <h3 class="w-full text-[14.5px] font-bold text-slate-900 dark:text-slate-50 leading-snug tracking-tight">
-                ${escapeHtml(normalizeRecruitmentTitle(rec.title))}
+                ${escapeHtml(formatCleanDisplayTitle(rec.title, rec))}
               </h3>
             </div>
 

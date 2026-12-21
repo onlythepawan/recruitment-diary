@@ -722,8 +722,8 @@
         const newsItems = [
           { id: "ALL", label: "ALL" },
           { id: "EXTENDED", label: "EXTENDED" },
-          { id: "EXAM", label: "EXAM" },
           { id: "ADMIT", label: "ADMIT" },
+          { id: "EXAM", label: "EXAM" },
           { id: "RESULT", label: "RESULT" }
         ];
         bar.innerHTML = newsItems.map(it => {

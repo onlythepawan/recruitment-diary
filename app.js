@@ -5535,9 +5535,9 @@
             const tagCls = /MERIT|RESULT/i.test(item.tag)
               ? "bg-purple-600 text-white"
               : /ANSWER/i.test(item.tag)
-              ? "bg-orange-600 text-white"
+              ? "bg-rose-600 text-white"
               : /SYLLABUS/i.test(item.tag)
-              ? "bg-fuchsia-600 text-white"
+              ? "bg-indigo-600 text-white"
               : /ADMIT/i.test(item.tag)
               ? "bg-sky-600 text-white"
               : /ADMISSION/i.test(item.tag)

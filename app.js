@@ -643,6 +643,7 @@
       if (kpiBtn) kpiBtn.textContent = `KPI Strip: ${userPrefs.showKpis ? "Shown" : "Hidden"}`;
 
       const densBtn = document.getElementById("pref-density-btn");
+      if (typeof syncHubNotifToggleUi === "function") syncHubNotifToggleUi();
       if (densBtn) densBtn.textContent = `View: ${userPrefs.compact ? "Compact" : "Standard"}`;
 
       const skipBtn = document.getElementById("pref-skipped-btn");
@@ -6332,7 +6333,40 @@
       syncBackgroundScrollLock();
     }
 
+    function syncHubNotifToggleUi() {
+      const btn = document.getElementById("hub-notif-toggle-btn");
+      if (!btn) return;
+      const isOn = userPrefs.notificationsEnabled !== false;
+      btn.textContent = isOn ? "ON" : "OFF";
+      btn.className = isOn
+        ? "px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wide border transition bg-emerald-600 text-white border-emerald-600"
+        : "px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wide border transition bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+    }
+
+    function toggleDeviceNotifications() {
+      const next = userPrefs.notificationsEnabled === false;
+      userPrefs.notificationsEnabled = next;
+      try { localStorage.setItem("rd_notif_enabled", next ? "1" : "0"); } catch (_err) {}
+      syncHubNotifToggleUi();
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
+      if (next) {
+        if (typeof Notification !== "undefined" && Notification.permission === "default") {
+          Notification.requestPermission().then(perm => {
+            updateNotifDevicePermBadge();
+            if (perm === "granted") {
+              showSystemNotification("RECRUITMENT DIARY", "Notifications turned ON!", "./");
+            }
+          });
+        }
+        showToast("Notifications turned ON");
+      } else {
+        showToast("Notifications turned OFF");
+      }
+      logActivity("Notifications", next ? "ON" : "OFF");
+    }
+
     function showSystemNotification(title, body, targetUrl = "./") {
+      if (userPrefs && userPrefs.notificationsEnabled === false) return;
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       const opts = {
         body: String(body || "New update available."),

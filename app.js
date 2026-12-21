@@ -6253,8 +6253,13 @@
           const formattedStr = formatDisplayDateWithoutBrackets(rawStr || "");
           const safe = escapeHtml(formattedStr);
           const unifiedHighlightClass = "px-1.5 py-0.5 mx-0.5 rounded bg-amber-100/75 dark:bg-amber-400/15 text-amber-900 dark:text-amber-200 font-semibold";
-          return safe.replace(
-            /\b(\d{2}\/\d{2}\/\d{4}(?:\s+(?:at|•|-|—)\s+\d{1,2}:\d{2}\s*(?:AM|PM))?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|today|yesterday|closing\s+today|closing\s+tomorrow|closing\s+soon|closing|extended|declared|released|available|announced|updated)\b/gi,
+          const redUrgentClass = "px-1.5 py-0.5 mx-0.5 rounded bg-rose-100/85 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold";
+          const withUrgentRed = safe.replace(
+            /\b(\d+\s*(?:day|days|hr|hrs|hour|hours)\s*left|closes?\s+today|closing\s+today|closing\s+tomorrow)\b/gi,
+            `<mark class="${redUrgentClass}">$1</mark>`
+          );
+          return withUrgentRed.replace(
+            /\b(\d{2}\/\d{2}\/\d{4}(?:\s+(?:at|•|-|—)\s+\d{1,2}:\d{2}\s*(?:AM|PM))?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|today|yesterday|closing\s+soon|closing|extended|declared|released|available|announced|updated)\b/gi,
             `<mark class="${unifiedHighlightClass}">$1</mark>`
           );
         };

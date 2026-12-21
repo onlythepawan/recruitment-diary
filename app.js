@@ -6165,11 +6165,26 @@
                   : "bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 shadow-xs")
               : "bg-slate-50/75 dark:bg-slate-800/45 border-slate-200/80 dark:border-slate-800 opacity-85");
 
-        let tagStyle = isUpdate ? "bg-indigo-600 text-white" : "bg-amber-500 text-slate-950";
-        if (n.tag === "DEADLINE EXTENDED") tagStyle = "bg-violet-600 text-white";
-        else if (n.tag === "ADMIT CARD OUT") tagStyle = "bg-sky-600 text-white";
-        else if (n.tag === "ANSWER KEY OUT") tagStyle = "bg-teal-600 text-white";
-        else if (n.tag === "RESULT DECLARED") tagStyle = "bg-purple-600 text-white";
+        let tagStyle = isUpdate ? "bg-indigo-600 text-white" : "bg-sky-600 text-white";
+        const tagUp = String(n.tag || "").toUpperCase();
+        const linkedForColor = n.recordId ? records.find(r => r.id === n.recordId) : null;
+        const notifDaysLeft = linkedForColor ? getDaysRemaining(linkedForColor.deadline) : null;
+        if (!isUpdate) {
+          if (/CLOSES?\s*TODAY|0\s*DAY/i.test(tagUp) || notifDaysLeft === 0) {
+            tagStyle = "bg-rose-600 text-white";
+          } else if (/^1\s*DAY\s*LEFT/i.test(tagUp) || notifDaysLeft === 1) {
+            tagStyle = "bg-amber-500 text-slate-950";
+          } else if (/^2\s*DAYS?\s*LEFT/i.test(tagUp) || notifDaysLeft === 2) {
+            tagStyle = "bg-purple-600 text-white";
+          } else if (/^3\s*DAYS?\s*LEFT/i.test(tagUp) || notifDaysLeft === 3) {
+            tagStyle = "bg-teal-600 text-white";
+          } else {
+            tagStyle = "bg-sky-600 text-white";
+          }
+        } else if (tagUp === "DEADLINE EXTENDED") tagStyle = "bg-amber-500 text-slate-950";
+        else if (tagUp === "ADMIT CARD OUT") tagStyle = "bg-sky-600 text-white";
+        else if (tagUp === "ANSWER KEY OUT") tagStyle = "bg-rose-600 text-white";
+        else if (tagUp === "RESULT DECLARED") tagStyle = "bg-purple-600 text-white";
 
         const rawLines = Array.isArray(n.lines) && n.lines.length > 0
           ? n.lines

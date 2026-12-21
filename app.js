@@ -4303,6 +4303,18 @@
           if (vA !== vB) return vA - vB;
         }
 
+        if (rankA === 0) {
+          const dA = getDaysRemaining(a.deadline);
+          const dB = getDaysRemaining(b.deadline);
+          const vA = dA === null ? 99999 : (dA < 0 ? 50000 - dA : dA);
+          const vB = dB === null ? 99999 : (dB < 0 ? 50000 - dB : dB);
+          if (vA !== vB) return vA - vB;
+        } else {
+          const suA = Number(a.statusUpdatedAt) || 0;
+          const suB = Number(b.statusUpdatedAt) || 0;
+          if (suB !== suA) return suB - suA;
+        }
+
         const getSortTs = (rec) => {
           const dt = parseIndianDate(rec.deadline) || parseIndianDate(rec.start);
           if (dt) return dt.getTime();
@@ -5916,6 +5928,7 @@
       const idx = records.findIndex(r => r.id === id);
       if (idx === -1) return;
       records[idx].status = newStatus;
+      records[idx].statusUpdatedAt = Date.now();
       if (newStatus === "Skipped" || newStatus === "Not Qualified") {
         records[idx].pinned = false;
       }

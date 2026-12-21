@@ -5176,8 +5176,17 @@
         return 1;
       };
 
+      const isDeadlineReminderNoise = (entry) => {
+        if (!entry) return false;
+        const tg = String(entry.tag || "").toUpperCase();
+        const isKeepMilestone = /ADMIT|RESULT|MERIT|SCORE|ANSWER|SYLLABUS|EXAM\s*SCHEDULE|EXAM\s*DATE|NEW\s*NOTIFICATION|NEW\s*FORM|NEW\s*UPDATE|ADMISSION|EXTEND/.test(tg);
+        if (isKeepMilestone) return false;
+        return /DEADLINE\s*ALERT|CLOSING|LAST\s*DATE\s*ALERT|REMINDER|EXPIRED|EXPIRING/.test(tg);
+      };
+
       const pushEntry = (e, isCuratedSeed = false) => {
         if (!e || !e.id) return;
+        if (isDeadlineReminderNoise(e)) return;
         // Cascade rule: never display News for a deleted/trashed or Skipped Recruitment card
         if (e.recordId && !activeRecordIds.has(e.recordId)) return;
         if (!includeTrashed && e.recordId && isRecordSkippedSuppressed(e.recordId)) return;
@@ -5235,7 +5244,8 @@
       records.forEach((r) => {
         const isAdmissionNews = r.category === "ADMISSION" && /(dec26|jan27)/i.test(r.month || "");
         const isScheduleNews = /schedule|time\s*table|exam\s*date/i.test(`${r.remarks || ""} ${r.title || ""}`);
-        if (r.resultFlag || r.admitCardFlag || r.answerKeyFlag || isAdmissionNews || isScheduleNews) {
+        const isSyllabusNews = /syllabus|exam\s*pattern/i.test(`${r.remarks || ""} ${r.title || ""}`);
+        if (r.resultFlag || r.admitCardFlag || r.answerKeyFlag || isSyllabusNews || isAdmissionNews || isScheduleNews) {
           const dParsed = (r.publishedAt && Date.parse(r.publishedAt))
             ? new Date(Date.parse(r.publishedAt))
             : (isAdmissionNews
@@ -5255,6 +5265,9 @@
             tag = "ANSWER KEY OUT";
             const ex = r.exam && r.exam !== "-" ? ` (Exam Held: ${r.exam})` : "";
             exactSummary = `Official Answer Key & Response Sheet released for ${r.title}${ex}.`;
+          } else if (isSyllabusNews) {
+            tag = "SYLLABUS";
+            exactSummary = `Official Syllabus / Exam Pattern update available for ${r.title}. Check official link for details.`;
           } else if (isAdmissionNews) {
             tag = "ADMISSION UPDATE";
             const dl = r.deadline && r.deadline !== "-" ? `Last Date: ${r.deadline}` : "Check dates on card";
@@ -5344,6 +5357,7 @@
         if (/RESULT/.test(up)) return "RESULT";
         if (/ADMIT/.test(up)) return "ADMIT CARD";
         if (/ANSWER/.test(up)) return "ANSWER KEY";
+        if (/SYLLABUS/.test(up)) return "SYLLABUS";
         if (/EXTEND/.test(up)) return "EXTENDED";
         if (/CLOSING|DEADLINE\s*ALERT/.test(up)) return "CLOSING";
         if (/EXAM|SCHEDULE/.test(up)) return "EXAM DATE";

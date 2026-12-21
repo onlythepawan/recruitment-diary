@@ -724,6 +724,7 @@
           { id: "EXTENDED", label: "EXTENDED" },
           { id: "ADMIT", label: "ADMIT" },
           { id: "EXAM", label: "EXAM" },
+          { id: "ANSWER", label: "ANSWER" },
           { id: "RESULT", label: "RESULT" }
         ];
         bar.innerHTML = newsItems.map(it => {
@@ -5355,6 +5356,7 @@
         if (newsChipFilter === "RESULT" && !/RESULT|MERIT|SCORE/i.test(e.tag + " " + e.title)) return false;
         if (newsChipFilter === "ADMIT" && !/ADMIT|HALL\s*TICKET|CALL\s*LETTER/i.test(e.tag + " " + e.title)) return false;
         if (newsChipFilter === "EXTENDED" && !/EXTEND|LAST\s*DATE|ALERT/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
+        if (newsChipFilter === "ANSWER" && !/ANSWER\s*KEY|RESPONSE\s*SHEET/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
         if (newsChipFilter === "EXAM" && !/EXAM|SCHEDULE|DATE\s*SHEET/i.test(e.tag + " " + e.title)) return false;
         if (searchVal) {
           const hay = `${e.title} ${e.summary} ${e.tag} ${e.portal}`.toLowerCase();

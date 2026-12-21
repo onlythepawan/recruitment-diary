@@ -5263,20 +5263,40 @@
         return /DEADLINE\s*ALERT|CLOSING|CLOSES?\s*TODAY|CLOSE\s*TO\s*DATE|CLOSE\s*DATE|LAST\s*DATE\s*ALERT|\b\d+\s*DAYS?\s*LEFT\b|REMINDER|EXPIRED|EXPIRING/.test(tg);
       };
 
+      const getNewsEventGroupKey = (entry) => {
+        const tg = String((entry && entry.tag) || "").toUpperCase();
+        if (/RESULT|MERIT|SCORE/.test(tg)) return "RESULT";
+        if (/ANSWER/.test(tg)) return "ANSWER";
+        if (/SYLLABUS/.test(tg)) return "SYLLABUS";
+        if (/ADMIT|HALL\s*TICKET/.test(tg)) return "ADMIT";
+        if (/EXAM|SCHEDULE|CBT/.test(tg)) return "EXAM";
+        if (/EXTEND/.test(tg)) return "EXTEND";
+        return "FORM";
+      };
+
+      const isPublicMilestoneEntry = (entry) => {
+        const g = getNewsEventGroupKey(entry);
+        return g === "RESULT" || g === "ANSWER" || g === "SYLLABUS" || g === "ADMIT" || g === "EXAM";
+      };
+
       const pushEntry = (e, isCuratedSeed = false) => {
         if (!e || !e.id) return;
         if (isDeadlineReminderNoise(e)) return;
-        // Cascade rule: never display News for a deleted/trashed or Skipped Recruitment card
+        // Cascade rule: never display News for a deleted/trashed Recruitment card.
+        // Public milestones (Admit Card, Result, Answer Key, Syllabus, Exam Schedule) stay visible in News even if the application form deadline expired ("Skipped").
         if (e.recordId && !activeRecordIds.has(e.recordId)) return;
-        if (!includeTrashed && e.recordId && isRecordSkippedSuppressed(e.recordId)) return;
+        if (!includeTrashed && e.recordId && !isPublicMilestoneEntry(e) && isRecordSkippedSuppressed(e.recordId)) return;
         const newsTok = `news:${e.id}`;
         if (typeof globalRemovedKeySet !== "undefined" && (globalRemovedKeySet.has(newsTok) || (e.recordId && globalRemovedKeySet.has(`id:${e.recordId}`)))) return;
         if (!includeTrashed) {
           if (trashedNewsIds.has(e.id) || permanentlyDeletedKeys.includes(newsTok)) return;
         }
+        const grp = getNewsEventGroupKey(e);
         const fp = getCoreApplicationFingerprint(e.title || "");
-        const recMatchIdx = e.recordId && byRecordIdx.has(e.recordId) ? byRecordIdx.get(e.recordId) : -1;
-        const fpMatchIdx = fp && fp.length >= 6 && byFpIdx.has(fp) ? byFpIdx.get(fp) : -1;
+        const recKey = e.recordId ? `${e.recordId}::${grp}` : "";
+        const fpKey = fp && fp.length >= 6 ? `${fp}::${grp}` : "";
+        const recMatchIdx = recKey && byRecordIdx.has(recKey) ? byRecordIdx.get(recKey) : -1;
+        const fpMatchIdx = fpKey && byFpIdx.has(fpKey) ? byFpIdx.get(fpKey) : -1;
         const existingIdx = recMatchIdx >= 0 ? recMatchIdx : fpMatchIdx;
 
         if (existingIdx >= 0) {
@@ -5284,20 +5304,22 @@
           const newPrio = getNewsMilestonePriority(e);
           const prevPrio = getNewsMilestonePriority(prev);
           const prevIsSeed = String((prev && prev.id) || "").indexOf("news-seed-") === 0;
+          const prevRank = getPortalPriorityRank(prev && prev.portal);
+          const newRank = getPortalPriorityRank(e && e.portal);
           const shouldReplace =
             newPrio > prevPrio ||
-            (newPrio === prevPrio && ((isCuratedSeed && !prevIsSeed) || ((Number(e.ts) || 0) > (Number(prev.ts) || 0) && isCuratedSeed === prevIsSeed)));
+            (newPrio === prevPrio && (newRank < prevRank || (newRank === prevRank && ((isCuratedSeed && !prevIsSeed) || ((Number(e.ts) || 0) > (Number(prev.ts) || 0) && isCuratedSeed === prevIsSeed)))));
           if (!shouldReplace) return;
           combined[existingIdx] = e;
-          if (e.recordId) byRecordIdx.set(e.recordId, existingIdx);
-          if (fp && fp.length >= 6) byFpIdx.set(fp, existingIdx);
+          if (recKey) byRecordIdx.set(recKey, existingIdx);
+          if (fpKey) byFpIdx.set(fpKey, existingIdx);
           return;
         }
 
         const nextIdx = combined.length;
         combined.push(e);
-        if (e.recordId) byRecordIdx.set(e.recordId, nextIdx);
-        if (fp && fp.length >= 6) byFpIdx.set(fp, nextIdx);
+        if (recKey) byRecordIdx.set(recKey, nextIdx);
+        if (fpKey) byFpIdx.set(fpKey, nextIdx);
       };
 
       (appNotifications || []).forEach((n, idx) => {
@@ -5322,53 +5344,125 @@
 
       records.forEach((r) => {
         const isAdmissionNews = r.category === "ADMISSION" && /(dec26|jan27)/i.test(r.month || "");
-        const isScheduleNews = /schedule|time\s*table|exam\s*date/i.test(`${r.remarks || ""} ${r.title || ""}`);
+        const isScheduleNews = /schedule|time\s*table|exam\s*date|cbt[\s-]*1|cbt[\s-]*2|application\s*status/i.test(`${r.remarks || ""} ${r.title || ""}`);
         const isSyllabusNews = /syllabus|exam\s*pattern/i.test(`${r.remarks || ""} ${r.title || ""}`);
-        if (r.resultFlag || r.admitCardFlag || r.answerKeyFlag || isSyllabusNews || isAdmissionNews || isScheduleNews) {
-          const dParsed = (r.publishedAt && Date.parse(r.publishedAt))
-            ? new Date(Date.parse(r.publishedAt))
-            : (isAdmissionNews
-              ? (parseIndianDate(r.start) || parseIndianDate(r.deadline))
-              : (parseIndianDate(r.resultDate) || parseIndianDate(r.exam) || parseIndianDate(r.start) || parseIndianDate(r.deadline)));
-          let tag = "NEW UPDATE";
-          let exactSummary = "";
-          if (r.resultFlag) {
-            tag = /merit/i.test(`${r.title} ${r.remarks}`) ? "MERIT LIST OUT" : "RESULT DECLARED";
-            const rd = r.resultDate && r.resultDate !== "-" ? ` on ${r.resultDate}` : "";
-            exactSummary = `Result / Scorecard has been released for ${r.title}${rd}. Click View Card for status & official links.`;
-          } else if (r.admitCardFlag) {
-            tag = "ADMIT CARD OUT";
-            const ex = r.exam && r.exam !== "-" ? ` (Exam Date: ${r.exam})` : "";
-            exactSummary = `Admit Card / Hall Ticket has been released for ${r.title}${ex}. Download directly via official link.`;
-          } else if (r.answerKeyFlag) {
-            tag = "ANSWER KEY OUT";
-            const ex = r.exam && r.exam !== "-" ? ` (Exam Held: ${r.exam})` : "";
-            exactSummary = `Official Answer Key & Response Sheet released for ${r.title}${ex}.`;
-          } else if (isSyllabusNews) {
-            tag = "SYLLABUS";
-            exactSummary = `Official Syllabus / Exam Pattern update available for ${r.title}. Check official link for details.`;
-          } else if (isAdmissionNews) {
-            tag = "ADMISSION UPDATE";
-            const dl = r.deadline && r.deadline !== "-" ? `Last Date: ${r.deadline}` : "Check dates on card";
-            exactSummary = `Admission notification & online form open for ${r.title} (${dl}).`;
-          } else {
-            tag = "EXAM SCHEDULE";
-            const ex = r.exam && r.exam !== "-" ? `Exam Date: ${r.exam}` : (r.deadline && r.deadline !== "-" ? `Closing: ${r.deadline}` : "Schedule updated");
-            exactSummary = `Examination / process schedule updated for ${r.title} (${ex}).`;
+        const isExtendedNews = /extended/i.test(`${r.remarks || ""} ${r.title || ""}`);
+        const basePortal = r.detailsUrl ? inferPortalNameFromUrl(r.detailsUrl, r.portal) : (r.portal || "SARKARI NETWORK");
+        const baseUrl = r.detailsUrl || r.applyUrl || "";
+        const origDateLabel = resolvePortalNotificationDateLabel(r, r.publishedAtLabel || "");
+        const pubParsed = (r.publishedAt && Date.parse(r.publishedAt)) ? new Date(Date.parse(r.publishedAt)) : null;
+        const makeTs = (preferredDates) => {
+          if (pubParsed && !Number.isNaN(pubParsed.getTime())) return Math.min(pubParsed.getTime(), Date.now());
+          for (let i = 0; i < preferredDates.length; i++) {
+            const p = parseIndianDate(preferredDates[i]);
+            if (p && !Number.isNaN(p.getTime())) return Math.min(p.getTime(), Date.now());
           }
-          const origDateLabel = resolvePortalNotificationDateLabel(r, r.publishedAtLabel || "");
-          const rawTs = (dParsed && !Number.isNaN(dParsed.getTime())) ? dParsed.getTime() : Date.parse("2026-10-01T10:00:00+05:30");
+          return Date.parse("2026-10-01T10:00:00+05:30");
+        };
+
+        if (r.resultFlag) {
+          const rTag = /merit/i.test(`${r.title} ${r.remarks}`) ? "MERIT LIST OUT" : "RESULT DECLARED";
+          const rd = r.resultDate && r.resultDate !== "-" ? ` on ${r.resultDate}` : "";
           pushEntry({
-            id: `rec-news-${r.id}`,
+            id: `rec-news-res-${r.id}`,
             recordId: r.id,
-            tag,
+            tag: rTag,
             title: r.title,
-            summary: exactSummary,
-            portal: r.detailsUrl ? inferPortalNameFromUrl(r.detailsUrl, r.portal) : (r.portal || "SARKARI NETWORK"),
-            url: r.detailsUrl || r.applyUrl || "",
+            summary: `Result / Scorecard has been released for ${r.title}${rd}.`,
+            portal: basePortal,
+            url: baseUrl,
             applyUrl: r.applyUrl || "",
             createdAt: origDateLabel,
-            ts: Math.min(rawTs, Date.now())
+            ts: makeTs([r.resultDate, r.exam, r.deadline])
+          });
+        }
+        if (r.admitCardFlag) {
+          const ex = r.exam && r.exam !== "-" ? ` (Exam Date: ${r.exam})` : "";
+          pushEntry({
+            id: `rec-news-adm-${r.id}`,
+            recordId: r.id,
+            tag: "ADMIT CARD OUT",
+            title: r.title,
+            summary: `Admit Card / Hall Ticket released for ${r.title}${ex}.`,
+            portal: basePortal,
+            url: baseUrl,
+            applyUrl: r.applyUrl || "",
+            createdAt: origDateLabel,
+            ts: makeTs([r.exam, r.start, r.deadline])
+          });
+        }
+        if (r.answerKeyFlag) {
+          const ex = r.exam && r.exam !== "-" ? ` (Exam Held: ${r.exam})` : "";
+          pushEntry({
+            id: `rec-news-ans-${r.id}`,
+            recordId: r.id,
+            tag: "ANSWER KEY OUT",
+            title: r.title,
+            summary: `Official Answer Key & Response Sheet released for ${r.title}${ex}.`,
+            portal: basePortal,
+            url: baseUrl,
+            applyUrl: r.applyUrl || "",
+            createdAt: origDateLabel,
+            ts: makeTs([r.exam, r.resultDate, r.deadline])
+          });
+        }
+        if (isSyllabusNews) {
+          pushEntry({
+            id: `rec-news-syl-${r.id}`,
+            recordId: r.id,
+            tag: "SYLLABUS",
+            title: r.title,
+            summary: `Official Syllabus / Exam Pattern update available for ${r.title}.`,
+            portal: basePortal,
+            url: baseUrl,
+            applyUrl: r.applyUrl || "",
+            createdAt: origDateLabel,
+            ts: makeTs([r.start, r.deadline])
+          });
+        }
+        if (isExtendedNews) {
+          const dl = r.deadline && r.deadline !== "-" ? `New Last Date: ${r.deadline}` : "Deadline extended";
+          pushEntry({
+            id: `rec-news-ext-${r.id}`,
+            recordId: r.id,
+            tag: "EXTENDED",
+            title: r.title,
+            summary: `Application deadline extended for ${r.title} (${dl}).`,
+            portal: basePortal,
+            url: baseUrl,
+            applyUrl: r.applyUrl || "",
+            createdAt: origDateLabel,
+            ts: makeTs([r.deadline, r.start])
+          });
+        }
+        if (isScheduleNews) {
+          const ex = r.exam && r.exam !== "-" ? `Exam Date: ${r.exam}` : (r.remarks || "Schedule updated");
+          pushEntry({
+            id: `rec-news-sch-${r.id}`,
+            recordId: r.id,
+            tag: "EXAM DATE",
+            title: r.title,
+            summary: `Exam / schedule update for ${r.title} (${ex}).`,
+            portal: basePortal,
+            url: baseUrl,
+            applyUrl: r.applyUrl || "",
+            createdAt: origDateLabel,
+            ts: makeTs([r.exam, r.start, r.deadline])
+          });
+        }
+        if (isAdmissionNews) {
+          const dl = r.deadline && r.deadline !== "-" ? `Last Date: ${r.deadline}` : "Check dates on card";
+          pushEntry({
+            id: `rec-news-new-${r.id}`,
+            recordId: r.id,
+            tag: "NEW UPDATE",
+            title: r.title,
+            summary: `New notification & online form open for ${r.title} (${dl}).`,
+            portal: basePortal,
+            url: baseUrl,
+            applyUrl: r.applyUrl || "",
+            createdAt: origDateLabel,
+            ts: makeTs([r.start, r.deadline])
           });
         }
       });

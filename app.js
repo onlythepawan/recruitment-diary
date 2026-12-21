@@ -722,6 +722,7 @@
         const newsItems = [
           { id: "ALL", label: "ALL" },
           { id: "EXTENDED", label: "EXTENDED" },
+          { id: "SYLLABUS", label: "SYLLABUS" },
           { id: "ADMIT", label: "ADMIT" },
           { id: "EXAM", label: "EXAM" },
           { id: "ANSWER", label: "ANSWER" },
@@ -5356,6 +5357,7 @@
         if (newsChipFilter === "RESULT" && !/RESULT|MERIT|SCORE/i.test(e.tag + " " + e.title)) return false;
         if (newsChipFilter === "ADMIT" && !/ADMIT|HALL\s*TICKET|CALL\s*LETTER/i.test(e.tag + " " + e.title)) return false;
         if (newsChipFilter === "EXTENDED" && !/EXTEND|LAST\s*DATE|ALERT/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
+        if (newsChipFilter === "SYLLABUS" && !/SYLLABUS|EXAM\s*PATTERN/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
         if (newsChipFilter === "ANSWER" && !/ANSWER\s*KEY|RESPONSE\s*SHEET/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
         if (newsChipFilter === "EXAM" && !/EXAM|SCHEDULE|DATE\s*SHEET/i.test(e.tag + " " + e.title)) return false;
         if (searchVal) {

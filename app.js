@@ -780,7 +780,6 @@
         const newsItems = [
           { id: "ALL", label: "ALL" },
           { id: "EXTENDED", label: "EXTENDED" },
-          { id: "SYLLABUS", label: "SYLLABUS" },
           { id: "ADMIT", label: "ADMIT" },
           { id: "EXAM", label: "EXAM" },
           { id: "ANSWER", label: "ANSWER" },
@@ -5258,7 +5257,9 @@
       const isDeadlineReminderNoise = (entry) => {
         if (!entry) return false;
         const tg = String(entry.tag || "").toUpperCase();
-        const isKeepMilestone = /ADMIT|RESULT|MERIT|SCORE|ANSWER|SYLLABUS|EXAM\s*SCHEDULE|EXAM\s*DATE|NEW\s*NOTIFICATION|NEW\s*FORM|NEW\s*UPDATE|ADMISSION|EXTEND/.test(tg);
+        const tt = String(entry.title || "");
+        if (/SYLLABUS|STUDY\s*NOTES|\bNOTES\b/i.test(tg + " " + tt)) return true;
+        const isKeepMilestone = /ADMIT|RESULT|MERIT|SCORE|ANSWER|EXAM\s*SCHEDULE|EXAM\s*DATE|NEW\s*NOTIFICATION|NEW\s*FORM|NEW\s*UPDATE|ADMISSION|EXTEND/.test(tg);
         if (isKeepMilestone) return false;
         return /DEADLINE\s*ALERT|CLOSING|CLOSES?\s*TODAY|CLOSE\s*TO\s*DATE|CLOSE\s*DATE|LAST\s*DATE\s*ALERT|\b\d+\s*DAYS?\s*LEFT\b|REMINDER|EXPIRED|EXPIRING/.test(tg);
       };
@@ -5344,8 +5345,7 @@
 
       records.forEach((r) => {
         const isAdmissionNews = r.category === "ADMISSION" && /(dec26|jan27)/i.test(r.month || "");
-        const isScheduleNews = /schedule|time\s*table|exam\s*date|cbt[\s-]*1|cbt[\s-]*2|application\s*status/i.test(`${r.remarks || ""} ${r.title || ""}`);
-        const isSyllabusNews = /syllabus|exam\s*pattern/i.test(`${r.remarks || ""} ${r.title || ""}`);
+        const isScheduleNews = /schedule|time\s*table|exam\s*date|cbt[\s-]*1|cbt[\s-]*2|application\s*status/i.test(`${r.remarks || ""} ${r.title || ""}`) && !/syllabus|notes/i.test(r.title || "");
         const isExtendedNews = /extended/i.test(`${r.remarks || ""} ${r.title || ""}`);
         const basePortal = r.detailsUrl ? inferPortalNameFromUrl(r.detailsUrl, r.portal) : (r.portal || "SARKARI NETWORK");
         const baseUrl = r.detailsUrl || r.applyUrl || "";
@@ -5404,20 +5404,6 @@
             applyUrl: r.applyUrl || "",
             createdAt: origDateLabel,
             ts: makeTs([r.exam, r.resultDate, r.deadline])
-          });
-        }
-        if (isSyllabusNews) {
-          pushEntry({
-            id: `rec-news-syl-${r.id}`,
-            recordId: r.id,
-            tag: "SYLLABUS",
-            title: r.title,
-            summary: `Official Syllabus / Exam Pattern update available for ${r.title}.`,
-            portal: basePortal,
-            url: baseUrl,
-            applyUrl: r.applyUrl || "",
-            createdAt: origDateLabel,
-            ts: makeTs([r.start, r.deadline])
           });
         }
         if (isExtendedNews) {
@@ -5509,9 +5495,8 @@
         if (newsChipFilter === "RESULT" && !/RESULT|MERIT|SCORE/i.test(e.tag + " " + e.title)) return false;
         if (newsChipFilter === "ADMIT" && !/ADMIT|HALL\s*TICKET|CALL\s*LETTER/i.test(e.tag + " " + e.title)) return false;
         if (newsChipFilter === "EXTENDED" && !/EXTEND|LAST\s*DATE|ALERT/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
-        if (newsChipFilter === "SYLLABUS" && !/SYLLABUS|EXAM\s*PATTERN/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
         if (newsChipFilter === "ANSWER" && !/ANSWER\s*KEY|RESPONSE\s*SHEET/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
-        if (newsChipFilter === "EXAM" && !/EXAM|SCHEDULE|DATE\s*SHEET/i.test(e.tag + " " + e.title)) return false;
+        if (newsChipFilter === "EXAM" && (!/EXAM|SCHEDULE|DATE\s*SHEET/i.test(e.tag) || /SYLLABUS|NOTES/i.test(e.title))) return false;
         if (searchVal) {
           const hay = `${e.title} ${e.summary} ${e.tag} ${e.portal}`.toLowerCase();
           if (!hay.includes(searchVal)) return false;

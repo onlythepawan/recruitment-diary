@@ -1,0 +1,16 @@
+<svg width="512" height="512" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" fill="url(#rd_mask_grad)"/>
+  <g transform="translate(20 20) scale(0.72) translate(-20 -20)">
+    <path d="M11 10.5C11 9.67157 11.6716 9 12.5 9H24.5L29 13.5V29.5C29 30.3284 28.3284 31 27.5 31H12.5C11.6716 31 11 30.3284 11 29.5V10.5Z" fill="white" fill-opacity="0.98"/>
+    <path d="M24 9V14H29" fill="#C7D2FE"/>
+    <path d="M14 15H22M14 19.5H20M14 24H18" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="27.5" cy="26.5" r="6.5" fill="#10B981" stroke="#312E81" stroke-width="2"/>
+    <path d="M24.8 26.5L26.6 28.3L30.3 24.7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <defs>
+    <linearGradient id="rd_mask_grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+</svg>

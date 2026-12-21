@@ -202,8 +202,8 @@
       "SARKARI RESULT CM",
       "SARKARI ROJGAR",
       "SARKARI HUB",
-      "MADE EASY",
-      "ADDA247"
+      "ADDA247",
+      "MADE EASY"
     ];
 
     function getPortalPriorityRank(portalName) {
@@ -5420,23 +5420,23 @@
             else if (/RESULT/i.test(item.tag)) officialBtnLabel = "OFFICIAL RESULT";
             else if (/ANSWER/i.test(item.tag)) officialBtnLabel = "ANSWER KEY";
             else if (/SCHEDULE|EXAM\s*DATE/i.test(item.tag)) officialBtnLabel = "EXAM SCHEDULE";
-            else if (/NEW|ADMISSION|EXTENDED|ALERT/i.test(item.tag)) officialBtnLabel = "APPLY ONLINE";
+            else if (/NEW|ADMISSION|EXTENDED|ALERT/i.test(item.tag)) officialBtnLabel = "APPLY";
 
             const portalDateTimeLabel = resolvePortalNotificationDateLabel(linked, item.createdAt);
             const bottomLinks = [];
             if (portalLink) {
-              bottomLinks.push(`<a href="${escapeHtml(portalLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(item.portal)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase bg-sky-50/75 hover:bg-sky-100/85 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 transition whitespace-nowrap"><span>${escapeHtml(item.portal)}</span><span class="text-[9px] opacity-75">↗</span></a>`);
+              bottomLinks.push(`<a href="${escapeHtml(portalLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(item.portal)}" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[9px] font-semibold uppercase bg-sky-50/75 hover:bg-sky-100/85 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 transition whitespace-nowrap"><span>${escapeHtml(item.portal)}</span><span class="text-[8px] opacity-75">↗</span></a>`);
             } else {
-              bottomLinks.push(`<span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase bg-sky-50/75 dark:bg-sky-950/35 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 whitespace-nowrap">${escapeHtml(item.portal)}</span>`);
+              bottomLinks.push(`<span class="px-2 py-0.5 rounded-md text-[9px] font-semibold uppercase bg-sky-50/75 dark:bg-sky-950/35 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 whitespace-nowrap">${escapeHtml(item.portal)}</span>`);
             }
             if (showDistinctOfficial) {
-              bottomLinks.push(`<a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50/85 hover:bg-indigo-100/85 dark:bg-indigo-950/45 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/75 dark:border-indigo-700/60 text-[10px] font-semibold uppercase transition whitespace-nowrap"><span>${escapeHtml(officialBtnLabel)}</span><span class="text-[9px] opacity-75">↗</span></a>`);
+              bottomLinks.push(`<a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-indigo-50/85 hover:bg-indigo-100/85 dark:bg-indigo-950/45 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/75 dark:border-indigo-700/60 text-[9px] font-semibold uppercase transition whitespace-nowrap"><span>${escapeHtml(officialBtnLabel)}</span><span class="text-[8px] opacity-75">↗</span></a>`);
             }
             if (showDistinctNotif) {
-              bottomLinks.push(`<a href="${escapeHtml(notifLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/55 text-emerald-700 dark:text-emerald-300 border border-emerald-200/75 dark:border-emerald-800/55 text-[10px] font-semibold uppercase transition whitespace-nowrap"><span>NOTICE PDF</span><span class="text-[9px] opacity-75">↗</span></a>`);
+              bottomLinks.push(`<a href="${escapeHtml(notifLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/55 text-emerald-700 dark:text-emerald-300 border border-emerald-200/75 dark:border-emerald-800/55 text-[9px] font-semibold uppercase transition whitespace-nowrap"><span>NOTIFICATION</span><span class="text-[8px] opacity-75">↗</span></a>`);
             }
             if (videoLink) {
-              bottomLinks.push(`<a href="${escapeHtml(videoLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50/60 hover:bg-rose-100/75 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/45 text-[10px] font-semibold uppercase transition whitespace-nowrap"><span>▶ VIDEO</span><span class="text-[9px] opacity-75">↗</span></a>`);
+              bottomLinks.push(`<a href="${escapeHtml(videoLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-rose-50/60 hover:bg-rose-100/75 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/45 text-[9px] font-semibold uppercase transition whitespace-nowrap"><span>▶ VIDEO</span><span class="text-[8px] opacity-75">↗</span></a>`);
             }
 
             return `

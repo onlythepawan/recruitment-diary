@@ -6156,6 +6156,25 @@
       syncBackgroundScrollLock();
     }
 
+    function showSystemNotification(title, body, targetUrl = "./") {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const opts = {
+        body: String(body || "New update available."),
+        icon: "./icon-192.png",
+        badge: "./icon-192.png",
+        data: { url: targetUrl || "./" }
+      };
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready
+          .then(reg => reg.showNotification(String(title || "Recruitment Diary"), opts))
+          .catch(() => {
+            try { new Notification(String(title || "Recruitment Diary"), opts); } catch (_err) {}
+          });
+      } else {
+        try { new Notification(String(title || "Recruitment Diary"), opts); } catch (_err) {}
+      }
+    }
+
     function enableBrowserNotifications() {
       if (!("Notification" in window)) {
         showToast("Browser notifications not supported here.");
@@ -6164,11 +6183,13 @@
       Notification.requestPermission().then(perm => {
         updateNotifDevicePermBadge();
         if (perm === "granted") {
-          new Notification("RECRUITMENT DIARY PRO", {
-            body: "Local deadline alerts activated on your device!"
-          });
+          showSystemNotification(
+            "RECRUITMENT DIARY",
+            "Device alerts activated! You'll receive system notifications here.",
+            "./"
+          );
           logActivity("Device Alerts", "Enabled");
-          showToast("Push notifications enabled!");
+          showToast("Device alerts enabled!");
         } else {
           showToast("Notification permission dismissed.");
         }

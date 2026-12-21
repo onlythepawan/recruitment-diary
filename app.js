@@ -5409,14 +5409,14 @@
             const showDistinctOfficial = isDirectOfficialApplyUrl(officialLink) && officialLink !== portalLink;
             const showDistinctNotif = isValidHttpUrl(notifLink) && notifLink !== portalLink && notifLink !== officialLink;
 
-            let officialBtnLabel = "Official Link";
-            if (/ADMIT/i.test(item.tag)) officialBtnLabel = "Admit Card";
-            else if (/SCORECARD|SCORE\s*CARD/i.test(`${item.title} ${item.summary}`) && /RESULT|MERIT/i.test(item.tag)) officialBtnLabel = "Scorecard";
-            else if (/MERIT/i.test(item.tag)) officialBtnLabel = "Merit List";
-            else if (/RESULT/i.test(item.tag)) officialBtnLabel = "Official Result";
-            else if (/ANSWER/i.test(item.tag)) officialBtnLabel = "Answer Key";
-            else if (/SCHEDULE|EXAM\s*DATE/i.test(item.tag)) officialBtnLabel = "Exam Schedule";
-            else if (/NEW|ADMISSION|EXTENDED|ALERT/i.test(item.tag)) officialBtnLabel = "Apply Online";
+            let officialBtnLabel = "OFFICIAL LINK";
+            if (/ADMIT/i.test(item.tag)) officialBtnLabel = "ADMIT CARD";
+            else if (/SCORECARD|SCORE\s*CARD/i.test(`${item.title} ${item.summary}`) && /RESULT|MERIT/i.test(item.tag)) officialBtnLabel = "SCORECARD";
+            else if (/MERIT/i.test(item.tag)) officialBtnLabel = "MERIT LIST";
+            else if (/RESULT/i.test(item.tag)) officialBtnLabel = "OFFICIAL RESULT";
+            else if (/ANSWER/i.test(item.tag)) officialBtnLabel = "ANSWER KEY";
+            else if (/SCHEDULE|EXAM\s*DATE/i.test(item.tag)) officialBtnLabel = "EXAM SCHEDULE";
+            else if (/NEW|ADMISSION|EXTENDED|ALERT/i.test(item.tag)) officialBtnLabel = "APPLY ONLINE";
 
             const portalDateTimeLabel = resolvePortalNotificationDateLabel(linked, item.createdAt);
             const bottomLinks = [];
@@ -5426,13 +5426,13 @@
               bottomLinks.push(`<span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase bg-sky-50/75 dark:bg-sky-950/35 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 whitespace-nowrap">${escapeHtml(item.portal)}</span>`);
             }
             if (showDistinctOfficial) {
-              bottomLinks.push(`<a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50/85 hover:bg-indigo-100/85 dark:bg-indigo-950/45 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/75 dark:border-indigo-700/60 text-[10px] font-semibold transition whitespace-nowrap"><span>${escapeHtml(officialBtnLabel)}</span><span class="text-[9px] opacity-75">↗</span></a>`);
+              bottomLinks.push(`<a href="${escapeHtml(officialLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50/85 hover:bg-indigo-100/85 dark:bg-indigo-950/45 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/75 dark:border-indigo-700/60 text-[10px] font-semibold uppercase transition whitespace-nowrap"><span>${escapeHtml(officialBtnLabel)}</span><span class="text-[9px] opacity-75">↗</span></a>`);
             }
             if (showDistinctNotif) {
-              bottomLinks.push(`<a href="${escapeHtml(notifLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/55 text-emerald-700 dark:text-emerald-300 border border-emerald-200/75 dark:border-emerald-800/55 text-[10px] font-semibold transition whitespace-nowrap"><span>Notice PDF</span><span class="text-[9px] opacity-75">↗</span></a>`);
+              bottomLinks.push(`<a href="${escapeHtml(notifLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/55 text-emerald-700 dark:text-emerald-300 border border-emerald-200/75 dark:border-emerald-800/55 text-[10px] font-semibold uppercase transition whitespace-nowrap"><span>NOTICE PDF</span><span class="text-[9px] opacity-75">↗</span></a>`);
             }
             if (videoLink) {
-              bottomLinks.push(`<a href="${escapeHtml(videoLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50/60 hover:bg-rose-100/75 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/45 text-[10px] font-semibold transition whitespace-nowrap"><span>▶ Video</span><span class="text-[9px] opacity-75">↗</span></a>`);
+              bottomLinks.push(`<a href="${escapeHtml(videoLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50/60 hover:bg-rose-100/75 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/45 text-[10px] font-semibold uppercase transition whitespace-nowrap"><span>▶ VIDEO</span><span class="text-[9px] opacity-75">↗</span></a>`);
             }
 
             return `
@@ -5569,23 +5569,23 @@
           <div class="pt-2.5 border-t border-indigo-100/50 dark:border-slate-800/60">
             <div class="flex items-center gap-1.5">
               <div class="flex items-center gap-1.5 flex-1 min-w-0">
-                <a href="${escapeHtml(videoUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'video')" target="_blank" rel="noopener noreferrer" class="shrink-0 py-1.5 px-2.5 rounded-xl bg-rose-50/55 hover:bg-rose-100/65 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/55 dark:border-rose-800/45 text-[10.5px] font-semibold tracking-wide flex items-center justify-center gap-1 transition-all whitespace-nowrap">
+                <a href="${escapeHtml(videoUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'video')" target="_blank" rel="noopener noreferrer" class="shrink-0 py-1.5 px-2.5 rounded-xl bg-rose-50/55 hover:bg-rose-100/65 dark:bg-rose-950/30 dark:hover:bg-rose-900/45 text-rose-600 dark:text-rose-300 border border-rose-200/55 dark:border-rose-800/45 text-[10.5px] font-semibold uppercase tracking-wide flex items-center justify-center gap-1 transition-all whitespace-nowrap">
                   <span class="text-rose-400 text-[9px]">▶</span>
-                  <span>Video</span>
+                  <span>VIDEO</span>
                 </a>
                 ${portalUnverified
-                  ? `<button type="button" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-100/80 hover:bg-amber-50 dark:bg-slate-800/80 dark:hover:bg-amber-950/40 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 text-[10.5px] font-semibold tracking-wide flex items-center justify-center gap-1 transition-all">
-                      <span class="truncate">Unverified</span>
+                  ? `<button type="button" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-100/80 hover:bg-amber-50 dark:bg-slate-800/80 dark:hover:bg-amber-950/40 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 text-[10.5px] font-semibold uppercase tracking-wide flex items-center justify-center gap-1 transition-all">
+                      <span class="truncate">UNVERIFIED</span>
                       <span class="opacity-70 shrink-0">↻</span>
                     </button>`
-                  : `<a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10.5px] font-semibold tracking-wide flex items-center justify-center gap-1 transition-all">
+                  : `<a href="${escapeHtml(detailsUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'portal')" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-sky-50/60 hover:bg-sky-100/70 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50 text-[10.5px] font-semibold uppercase tracking-wide flex items-center justify-center gap-1 transition-all">
                       ${rec.linkVerified === true ? `<span class="text-emerald-500 text-[10px] shrink-0">✓</span>` : ""}
                       <span class="uppercase whitespace-nowrap">${escapeHtml(portalLabel)}</span>
                       <span class="opacity-70 shrink-0">↗</span>
                     </a>`
                 }
-                <a href="${escapeHtml(applyUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'apply')" target="_blank" rel="noopener noreferrer" class="shrink-0 py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-indigo-50/90 via-violet-50/85 to-purple-50/80 hover:from-indigo-100/90 hover:via-violet-100/85 hover:to-purple-100/80 dark:from-indigo-950/55 dark:via-violet-950/50 dark:to-purple-950/45 dark:hover:from-indigo-900/65 dark:hover:to-violet-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-700/65 text-[10.5px] font-bold tracking-wide flex items-center justify-center gap-1 transition-all whitespace-nowrap shadow-[0_3px_12px_-3px_rgba(99,102,241,0.22)] hover:shadow-[0_5px_16px_-3px_rgba(99,102,241,0.32)]">
-                  <span>Apply</span>
+                <a href="${escapeHtml(applyUrl)}" onclick="handleCardSmartLinkOpen(event, '${rec.id}', 'apply')" target="_blank" rel="noopener noreferrer" class="shrink-0 py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-indigo-50/90 via-violet-50/85 to-purple-50/80 hover:from-indigo-100/90 hover:via-violet-100/85 hover:to-purple-100/80 dark:from-indigo-950/55 dark:via-violet-950/50 dark:to-purple-950/45 dark:hover:from-indigo-900/65 dark:hover:to-violet-900/60 text-indigo-700 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-700/65 text-[10.5px] font-bold uppercase tracking-wide flex items-center justify-center gap-1 transition-all whitespace-nowrap shadow-[0_3px_12px_-3px_rgba(99,102,241,0.22)] hover:shadow-[0_5px_16px_-3px_rgba(99,102,241,0.32)]">
+                  <span>APPLY</span>
                   <span class="text-indigo-400 dark:text-indigo-300 shrink-0">↗</span>
                 </a>
               </div>

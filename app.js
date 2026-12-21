@@ -5484,7 +5484,8 @@
             else if (/SCHEDULE|EXAM\s*DATE/i.test(item.tag)) officialBtnLabel = "EXAM SCHEDULE";
             else if (/NEW|ADMISSION|EXTENDED|ALERT/i.test(item.tag)) officialBtnLabel = "APPLY";
 
-            const portalDateTimeLabel = resolvePortalNotificationDateLabel(linked, item.createdAt);
+            const rawPortalDateLabel = resolvePortalNotificationDateLabel(linked, item.createdAt);
+            const portalDateTimeLabel = String(rawPortalDateLabel || "").replace(/\s*(?:,|•|-|at)?\s*\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?\s*(?:IST|GMT[+\-]\d{1,2}:?\d{0,2})?\s*$/i, "").trim() || rawPortalDateLabel;
             const bottomLinks = [];
             if (portalLink) {
               bottomLinks.push(`<a href="${escapeHtml(portalLink)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(item.portal)}" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[9px] font-semibold uppercase bg-sky-50/75 hover:bg-sky-100/85 dark:bg-sky-950/35 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50 transition whitespace-nowrap"><span>${escapeHtml(item.portal)}</span><span class="text-[8px] opacity-75">↗</span></a>`);

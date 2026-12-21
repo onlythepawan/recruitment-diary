@@ -2907,6 +2907,18 @@
         }
       }
       if (rec && rec.addedDate) return String(rec.addedDate);
+      if (rec && rec.remarks) {
+        const rmMatch = String(rec.remarks).match(/(\d{2}\/\d{2}\/\d{4})/);
+        if (rmMatch) {
+          const parsedRm = parseIndianDate(rmMatch[1]);
+          if (parsedRm && !Number.isNaN(parsedRm.getTime())) {
+            return parsedRm.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+          }
+        }
+      }
+      if (rec && rec.month && !monthCodeRe.test(String(rec.month).trim())) {
+        return String(rec.month);
+      }
       return "Date on Portal";
     }
 

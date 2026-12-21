@@ -2731,10 +2731,10 @@
         if (incomingItem.exam && !/^(soon|tba|-)$/i.test(String(incomingItem.exam).trim())) {
           existingRec.exam = incomingItem.exam;
         }
-        const examInfo = existingRec.exam && !/^(soon|admit card out)$/i.test(existingRec.exam.trim()) ? existingRec.exam : "";
+        const examInfo = existingRec.exam && !/^(soon|tba|-|admit card out)$/i.test(existingRec.exam.trim()) ? existingRec.exam : "";
         lines = [
           `Latest Change: Exam Admit Card has been released for ${existingRec.title}${examInfo ? ` (Exam Date: ${examInfo})` : ""}. Please download your admit card and check details.`,
-          `Exam Date: ${existingRec.exam || "Admit Card Out"}`
+          ...(examInfo ? [`Exam Date: ${examInfo}`] : [])
         ];
       } else if (milestoneType === "RESULT" || /result|scorecard|merit\s*list|cut\s*off/i.test(lower)) {
         updateTag = "RESULT DECLARED";
@@ -2742,24 +2742,26 @@
         if (incomingItem.resultDate && !/^(soon|tba|-)$/i.test(String(incomingItem.resultDate).trim())) {
           existingRec.resultDate = incomingItem.resultDate;
         }
-        const resInfo = existingRec.resultDate && !/^(soon|declared)$/i.test(existingRec.resultDate.trim()) ? existingRec.resultDate : "";
+        const resInfo = existingRec.resultDate && !/^(soon|tba|-|declared)$/i.test(existingRec.resultDate.trim()) ? existingRec.resultDate : "";
         lines = [
           `Latest Change: Exam / Final Result has been declared for ${existingRec.title}${resInfo ? ` on ${resInfo}` : ""}. Please check your result status now.`,
-          `Result Date: ${existingRec.resultDate || "Declared"}`
+          ...(resInfo ? [`Result Date: ${resInfo}`] : [])
         ];
       } else if (milestoneType === "ANSWER_KEY" || /answer\s*key|response\s*sheet/i.test(lower)) {
         updateTag = "ANSWER KEY OUT";
         existingRec.answerKeyFlag = true;
-        const examInfo = existingRec.exam && !/^(soon|completed)$/i.test(existingRec.exam.trim()) ? existingRec.exam : "";
+        const examInfo = existingRec.exam && !/^(soon|tba|-|completed)$/i.test(existingRec.exam.trim()) ? existingRec.exam : "";
         lines = [
           `Latest Change: Official Answer Key & Response Sheet released for ${existingRec.title}${examInfo ? ` (Exam Held: ${examInfo})` : ""}. Review your answers carefully.`,
-          `Exam Date: ${existingRec.exam || "Completed"}`
+          ...(examInfo ? [`Exam Date: ${examInfo}`] : [])
         ];
       } else if (/extended|last\s*date|deadline/i.test(lower)) {
         updateTag = "DEADLINE EXTENDED";
+        const newClose = formatDeadlineWithTime(existingRec);
+        const hasNewClose = newClose && !/^(soon|tba|-|closed\s*\(past\))$/i.test(String(newClose).trim());
         lines = [
-          `Latest Change: The application submission deadline has been officially extended${closeInfo && !/^(soon|closed\s*\(past\))$/i.test(closeInfo) ? ` up to ${closeInfo}` : ""}. Complete your form before the revised date.`,
-          `New Closing Date: ${formatDeadlineWithTime(existingRec)}`
+          `Latest Change: The application submission deadline has been officially extended${hasNewClose ? ` up to ${newClose}` : ""}. Complete your form before the revised date.`,
+          ...(hasNewClose ? [`New Closing Date: ${newClose}`] : [])
         ];
       } else if (milestoneType === "EXAM_DATE" || /exam\s*date|schedule|postponed/i.test(lower)) {
         updateTag = "EXAM DATE OUT";
@@ -2767,10 +2769,10 @@
         if (examDateMatch && (!existingRec.exam || /^soon$/i.test(existingRec.exam.trim()))) {
           existingRec.exam = examDateMatch[1];
         }
-        const examInfo = existingRec.exam && !/^soon$/i.test(existingRec.exam.trim()) ? existingRec.exam : "";
+        const examInfo = existingRec.exam && !/^(soon|tba|-)$/i.test(existingRec.exam.trim()) ? existingRec.exam : "";
         lines = [
           `Latest Change: The examination schedule has been officially announced${examInfo ? ` for ${examInfo}` : ""}. Please note your exam date and prepare accordingly.`,
-          `Exam Date: ${existingRec.exam || "Check Notice"}`
+          ...(examInfo ? [`Exam Date: ${examInfo}`] : [])
         ];
       }
 
@@ -5452,9 +5454,8 @@
                     <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-medium text-slate-600 dark:text-slate-300">
                       ${hasClearedCardField(linked.deadline) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Deadline: ${highlightCardSentenceKeywords(linked.deadline)}</span>` : ""}
                       ${hasClearedCardField(linked.exam) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Exam: ${highlightCardSentenceKeywords(linked.exam)}</span>` : ""}
-                      ${hasClearedCardField(linked.vacancy) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Vacancy: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.vacancy)}</strong></span>` : ""}
-                      ${hasClearedCardField(linked.fees) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Fees: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.fees)}</strong></span>` : ""}
-                      <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Status: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.status)}</strong></span>
+                      ${hasClearedCardField(linked.resultDate) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Result: ${highlightCardSentenceKeywords(linked.resultDate)}</span>` : ""}
+                      <span class="ml-auto px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Status: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.status)}</strong></span>
                     </div>
                   ` : ""}
                 </div>

@@ -7265,7 +7265,7 @@
         return;
       }
       if (cloudSyncDebounceId) clearTimeout(cloudSyncDebounceId);
-      cloudSyncDebounceId = setTimeout(() => { pushAllToSupabaseCloud(); }, 450);
+      cloudSyncDebounceId = setTimeout(() => { pushAllToSupabaseCloud(); }, 2500);
     }
 
     let globalDiscoveredRecordsCache = [];
@@ -7722,44 +7722,17 @@
           updateRealtimeCloudIndicators();
           return;
         }
-        realtimeStatus = "connecting";
+        // Realtime postgres_changes subscriptions intentionally disabled to prevent
+        // feedback loops and keep Supabase Free Tier usage near zero (sync runs on load, login, save, and focus).
+        realtimeStatus = "standby";
         updateRealtimeCloudIndicators();
-        const triggerRealtimePull = () => {
-          if (cloudRealtimeTimerId) clearTimeout(cloudRealtimeTimerId);
-          cloudRealtimeTimerId = setTimeout(() => {
-            if (!isPullingOrPushingCloud && currentCloudUser) {
-              pullOrPushCloudState(false);
-            }
-          }, 700);
-        };
-        realtimeChannel = client
-          .channel(`rd-live-sync-${uid.slice(0, 8)}`)
-          .on("postgres_changes", { event: "*", schema: "public", table: "user_applications", filter: `user_id=eq.${uid}` }, triggerRealtimePull)
-          .on("postgres_changes", { event: "*", schema: "public", table: "user_diary_state", filter: `user_id=eq.${uid}` }, triggerRealtimePull)
-          .on("postgres_changes", { event: "*", schema: "public", table: "global_removed_items" }, () => loadGlobalRemovedItems(true))
-          .subscribe(status => {
-            if (status === "SUBSCRIBED") realtimeStatus = "live";
-            else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") realtimeStatus = "error";
-            else if (status === "CLOSED") realtimeStatus = "standby";
-            updateRealtimeCloudIndicators();
-          });
       } catch (rtErr) {
         captureRuntimeError("realtime", rtErr && rtErr.message);
       }
     }
 
-    function setupPublicGlobalRealtimeChannel(client) {
-      try {
-        if (!client || typeof client.channel !== "function" || globalPublicRealtimeChannel) return;
-        globalPublicRealtimeChannel = client
-          .channel("rd-global-discovered-sync")
-          .on("postgres_changes", { event: "INSERT", schema: "public", table: "global_discovered_records" }, async () => {
-            await loadGlobalDiscoveredRecords(true);
-            showToast("New live recruitment synced globally!");
-          })
-          .on("postgres_changes", { event: "*", schema: "public", table: "global_portal_sources" }, () => loadGlobalPortalSources())
-          .subscribe();
-      } catch (_err) {}
+    function setupPublicGlobalRealtimeChannel(_client) {
+      // Disabled to keep Supabase Realtime message count at 0/month on Free Tier.
     }
 
     async function initCloudAuthAndSync() {

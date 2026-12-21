@@ -3568,7 +3568,7 @@
     }
 
     function getUnreadNotificationsCount() {
-      return appNotifications.filter(n => n && !n.read && !isRecordSkippedSuppressed(n.recordId)).length;
+      return appNotifications.filter(n => n && !n.read && !isRecordSkippedSuppressed(n.recordId) && !/SYLLABUS|STUDY\s*NOTES|\bNOTES\b/i.test(`${n.tag || ""} ${n.title || ""}`)).length;
     }
 
     function toggleNotificationReadStatus(notifId, shouldReRender = true) {
@@ -5492,10 +5492,10 @@
       const portalVal = (document.getElementById("filter-portal") ? document.getElementById("filter-portal").value : "") || "ALL";
       const filtered = entries.filter(e => {
         if (portalVal !== "ALL" && e.portal !== portalVal) return false;
-        if (newsChipFilter === "RESULT" && !/RESULT|MERIT|SCORE/i.test(e.tag + " " + e.title)) return false;
-        if (newsChipFilter === "ADMIT" && !/ADMIT|HALL\s*TICKET|CALL\s*LETTER/i.test(e.tag + " " + e.title)) return false;
-        if (newsChipFilter === "EXTENDED" && !/EXTEND|LAST\s*DATE|ALERT/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
-        if (newsChipFilter === "ANSWER" && !/ANSWER\s*KEY|RESPONSE\s*SHEET/i.test(e.tag + " " + e.title + " " + e.summary)) return false;
+        if (newsChipFilter === "RESULT" && !/RESULT|MERIT|SCORE/i.test(e.tag)) return false;
+        if (newsChipFilter === "ADMIT" && !/ADMIT|HALL\s*TICKET|CALL\s*LETTER/i.test(e.tag)) return false;
+        if (newsChipFilter === "EXTENDED" && !/EXTEND/i.test(e.tag)) return false;
+        if (newsChipFilter === "ANSWER" && !/ANSWER/i.test(e.tag)) return false;
         if (newsChipFilter === "EXAM" && (!/EXAM|SCHEDULE|DATE\s*SHEET/i.test(e.tag) || /SYLLABUS|NOTES/i.test(e.title))) return false;
         if (searchVal) {
           const hay = `${e.title} ${e.summary} ${e.tag} ${e.portal}`.toLowerCase();
@@ -6062,7 +6062,7 @@
           : "relative w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/70 dark:hover:bg-amber-900/80 text-amber-700 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800/60 flex items-center justify-center transition shrink-0";
       }
 
-      const activeNotifs = appNotifications.filter(n => n && !isRecordSkippedSuppressed(n.recordId));
+      const activeNotifs = appNotifications.filter(n => n && !isRecordSkippedSuppressed(n.recordId) && !/SYLLABUS|STUDY\s*NOTES|\bNOTES\b/i.test(`${n.tag || ""} ${n.title || ""}`));
       let sourceList = activeNotifs;
       if (isArchiveMode) {
         sourceList = archivedNotifications;

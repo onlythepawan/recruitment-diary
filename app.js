@@ -840,7 +840,9 @@
       persistTrashState();
       persistNotificationsState();
       if (currentCloudUser && getSupabaseClient()) {
-        try { getSupabaseClient().from("user_applications").delete().eq("user_id", currentCloudUser.id).eq("record_id", removed.id); } catch (_err) {}
+        try {
+          getSupabaseClient().from("user_applications").delete().eq("user_id", currentCloudUser.id).eq("record_id", removed.id).then(() => {}, () => {});
+        } catch (_err) {}
       }
       recordTimeVersionSnapshot(`Moved to Trash: ${normalizeRecruitmentTitle(removed.title).slice(0, 28)}`);
       renderTrashBinList();
@@ -890,6 +892,11 @@
       purgeOrphanAndTrashedNotifications();
       persistTrashState();
       persistNotificationsState();
+      if (currentCloudUser && getSupabaseClient()) {
+        try {
+          getSupabaseClient().from("user_applications").delete().eq("user_id", currentCloudUser.id).eq("record_id", removed.id).then(() => {}, () => {});
+        } catch (_err) {}
+      }
       recordTimeVersionSnapshot(`Deleted Forever: ${normalizeRecruitmentTitle(removed.title).slice(0, 26)}`);
       renderTrashBinList();
       updateKpiCounts();
@@ -2189,8 +2196,14 @@
           persistData();
           renderMonthPills();
           renderApp();
-          const w = window.open(directRes.url, "_blank", "noopener,noreferrer");
-          if (!w) window.location.href = directRes.url;
+          const tmpA = document.createElement("a");
+          tmpA.href = directRes.url;
+          tmpA.target = "_blank";
+          tmpA.rel = "noopener noreferrer";
+          tmpA.style.display = "none";
+          document.body.appendChild(tmpA);
+          tmpA.click();
+          tmpA.remove();
         } else {
           rec.detailsUrl = "";
           rec.linkVerified = false;
@@ -2201,10 +2214,14 @@
         return;
       }
 
-      const win = window.open(targetUrl, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = targetUrl;
-      }
+      const tmpLink = document.createElement("a");
+      tmpLink.href = targetUrl;
+      tmpLink.target = "_blank";
+      tmpLink.rel = "noopener noreferrer";
+      tmpLink.style.display = "none";
+      document.body.appendChild(tmpLink);
+      tmpLink.click();
+      tmpLink.remove();
     }
 
     function extractDeadlineFromContext(contextText = "") {
@@ -2557,7 +2574,7 @@
     function getCoreApplicationFingerprint(title) {
       return normalizeRecruitmentTitle(title || "")
         .toLowerCase()
-        .replace(/\b(2025|2026|2027|recruitment|vacancy|vacancies|notification|online\s*form|admission|exam|examination|admit\s*card|hall\s*ticket|result|declared|out|answer\s*key|cut\s*off|date|extended|latest\s*update|apply\s*online)\b/gi, " ")
+        .replace(/\b(2025|2026|2027|recruitment|vacancy|vacancies|notification|online\s*form|online|form|apply|last\s*date|direct\s*link|pdf|short\s*notice|notice|post|posts|admission|exam|examination|admit\s*card|hall\s*ticket|result|declared|out|answer\s*key|cut\s*off|date|extended|latest\s*update|update)\b/gi, " ")
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
     }
@@ -3840,10 +3857,10 @@
         if (rec.deadline && isHistoricalYearMismatchDeadline(rec.title, rec.deadline)) {
           rec.deadline = "-";
           rec.deadlineTime = "-";
-          if (rec.status === "Pending") rec.status = "Skipped";
+          if (rec.status === "Pending" && !rec.userEdited) rec.status = "Skipped";
           changed = true;
         }
-        if (rec.status === "Pending" && isDeadlineExpiredExact(rec)) {
+        if (rec.status === "Pending" && !rec.userEdited && isDeadlineExpiredExact(rec)) {
           rec.status = "Skipped";
           changed = true;
         }
@@ -5146,9 +5163,20 @@
       const activeRecordIds = new Set(records.map(r => r.id));
       const trashedNewsIds = new Set(trashedNews.map(n => n.id));
       const combined = [];
-      const seen = new Set();
+      const byRecordIdx = new Map();
+      const byFpIdx = new Map();
 
-      const pushEntry = (e) => {
+      const getNewsMilestonePriority = (entry) => {
+        const tg = String((entry && entry.tag) || "").toUpperCase();
+        if (/RESULT|MERIT/.test(tg)) return 6;
+        if (/ANSWER/.test(tg)) return 5;
+        if (/ADMIT/.test(tg)) return 4;
+        if (/EXAM|SCHEDULE/.test(tg)) return 3;
+        if (/EXTEND/.test(tg)) return 2;
+        return 1;
+      };
+
+      const pushEntry = (e, isCuratedSeed = false) => {
         if (!e || !e.id) return;
         // Cascade rule: never display News for a deleted/trashed or Skipped Recruitment card
         if (e.recordId && !activeRecordIds.has(e.recordId)) return;
@@ -5158,10 +5186,30 @@
         if (!includeTrashed) {
           if (trashedNewsIds.has(e.id) || permanentlyDeletedKeys.includes(newsTok)) return;
         }
-        const key = `${e.recordId || ""}::${(e.title || "").toLowerCase().slice(0, 48)}`;
-        if (seen.has(key)) return;
-        seen.add(key);
+        const fp = getCoreApplicationFingerprint(e.title || "");
+        const recMatchIdx = e.recordId && byRecordIdx.has(e.recordId) ? byRecordIdx.get(e.recordId) : -1;
+        const fpMatchIdx = fp && fp.length >= 6 && byFpIdx.has(fp) ? byFpIdx.get(fp) : -1;
+        const existingIdx = recMatchIdx >= 0 ? recMatchIdx : fpMatchIdx;
+
+        if (existingIdx >= 0) {
+          const prev = combined[existingIdx];
+          const newPrio = getNewsMilestonePriority(e);
+          const prevPrio = getNewsMilestonePriority(prev);
+          const prevIsSeed = String((prev && prev.id) || "").indexOf("news-seed-") === 0;
+          const shouldReplace =
+            newPrio > prevPrio ||
+            (newPrio === prevPrio && ((isCuratedSeed && !prevIsSeed) || ((Number(e.ts) || 0) > (Number(prev.ts) || 0) && isCuratedSeed === prevIsSeed)));
+          if (!shouldReplace) return;
+          combined[existingIdx] = e;
+          if (e.recordId) byRecordIdx.set(e.recordId, existingIdx);
+          if (fp && fp.length >= 6) byFpIdx.set(fp, existingIdx);
+          return;
+        }
+
+        const nextIdx = combined.length;
         combined.push(e);
+        if (e.recordId) byRecordIdx.set(e.recordId, nextIdx);
+        if (fp && fp.length >= 6) byFpIdx.set(fp, nextIdx);
       };
 
       (appNotifications || []).forEach((n, idx) => {
@@ -5179,10 +5227,10 @@
           applyUrl: (linked && linked.applyUrl) || "",
           createdAt: resolvePortalNotificationDateLabel(linked, n.createdAt),
           ts: Number(n.timestampMs) || resolvePortalNotificationTimestamp(linked, Date.now() - idx * 60000)
-        });
+        }, false);
       });
 
-      seedUpdates.forEach(pushEntry);
+      seedUpdates.forEach(s => pushEntry(s, true));
 
       records.forEach((r) => {
         const isAdmissionNews = r.category === "ADMISSION" && /(dec26|jan27)/i.test(r.month || "");
@@ -7021,6 +7069,21 @@
         if (isRecordTrashedOrDeleted(item) || !isComputerScienceEligibleRecord(item)) continue;
         const fp = getCoreApplicationFingerprint(item.title);
         if (existingIds.has(item.id) || (fp && existingFps.has(fp))) continue;
+        const fuzzyMatch = findMatchingExistingApplication(item.title, records);
+        if (fuzzyMatch) {
+          const existingRank = getPortalPriorityRank(fuzzyMatch.portal);
+          const incomingRank = getPortalPriorityRank(item.portal);
+          if (incomingRank < existingRank && isDirectPortalArticleUrl(item.detailsUrl)) {
+            fuzzyMatch.portal = String(item.portal || "").toUpperCase().trim();
+            fuzzyMatch.detailsUrl = item.detailsUrl;
+            fuzzyMatch.linkVerified = true;
+            if (!isDirectOfficialApplyUrl(fuzzyMatch.applyUrl) && isDirectOfficialApplyUrl(item.applyUrl)) {
+              fuzzyMatch.applyUrl = item.applyUrl;
+            }
+            mergedCount++;
+          }
+          continue;
+        }
         records.unshift({ ...item, linkVerified: true });
         existingIds.add(item.id);
         if (fp) existingFps.add(fp);

@@ -3667,8 +3667,13 @@
     function highlightCardSentenceKeywords(rawStr) {
       const safe = escapeHtml(rawStr || "");
       const highlightCls = "px-1 py-0.5 rounded bg-amber-100/75 dark:bg-amber-400/15 text-amber-900 dark:text-amber-200 font-bold";
-      return safe.replace(
-        /\b(\d{2}\/\d{2}\/\d{4}(?:\s+(?:at|•|-|—)\s+\d{1,2}:\d{2}\s*(?:AM|PM))?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|today|yesterday|closing\s+today|closing\s+tomorrow|closing\s+soon|closing|extended|released|available|announced|qualified|not\s+qualified|closed)\b/gi,
+      const redCountdownCls = "px-1 py-0.5 rounded bg-rose-100/85 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold";
+      const withCountdown = safe.replace(
+        /\b(\d+\s*(?:day|days|hr|hrs|hour|hours)\s*left|closes?\s+today|closing\s+today|closing\s+tomorrow)\b/gi,
+        `<mark class="${redCountdownCls}">$1</mark>`
+      );
+      return withCountdown.replace(
+        /\b(\d{2}\/\d{2}\/\d{4}(?:\s+(?:at|•|-|—)\s+\d{1,2}:\d{2}\s*(?:AM|PM))?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|today|yesterday|closing\s+soon|closing|extended|released|available|announced|qualified|not\s+qualified|closed)\b/gi,
         `<mark class="${highlightCls}">$1</mark>`
       );
     }

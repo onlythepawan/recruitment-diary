@@ -3628,8 +3628,11 @@
       }
     }
 
+    let isAutoSingleSearchActive = false;
+
     function jumpToTargetRecord(targetRec) {
       if (!targetRec) return;
+      isAutoSingleSearchActive = true;
       currentTab = "dashboard";
       currentMonth = "ALL";
       urgentOnlyFilter = false;
@@ -4627,9 +4630,10 @@
     function navigateTo(tabKey, preserveFilters = false) {
       currentTab = tabKey;
 
-      if (!preserveFilters) {
+      if (!preserveFilters && isAutoSingleSearchActive) {
         const searchEl = document.getElementById("global-search");
         if (searchEl && searchEl.value) searchEl.value = "";
+        isAutoSingleSearchActive = false;
       }
 
       if (tabKey === "dashboard" && !preserveFilters) {

@@ -31,7 +31,8 @@
         .replace(/\s+\bout\s*,\s*(?:total|check|\d).*$/i, "")
         .replace(/\s*,\s*(?:check\s+eligib\w*|eligib\w*|salary|registration|exam\s+dates?|exam\s+details?|apply\s+online|selection\s+process|last\s+date|download|direct\s+link|pdf).*$/i, "")
         .replace(/\s*\|\s*(?:apply\s+online|download|check|eligib\w*|sarkari|notification|latest|pdf).*$/i, "")
-        .replace(/\s+(?:eligib\w*\s+(?:and|&)\s+apply|check\s+details?|apply\s+now|apply\s+online)\s*$/i, "")
+        .replace(/\s*(?:[-–—]\s*)?(?:last\s+date\s+today|closing\s+today|closing\s+soon|last\s+date\s+extended|date\s+extended|today\s+last\s+date|apply\s+now|apply\s+online|eligib\w*\s+(?:and|&)\s+apply|check\s+details?)\s*$/i, "")
+        .replace(/\s*(?:&|and)?\s*\bNA\s+(?:I|II|1|2)\b/gi, "")
         .replace(/[\s,:\-–—]+$/g, "")
         .trim();
 

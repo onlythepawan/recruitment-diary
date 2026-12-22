@@ -3865,6 +3865,7 @@
         const cleaned = rec.eligibility
           .trim()
           .replace(/\b(?:ITI|Diploma|Eligible)\b/gi, "")
+          .replace(/\bCS\s*\/\s*IT\b/gi, "CS")
           .replace(/\s*\/\s*(?:\/\s*)+/g, " / ")
           .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
           .replace(/\s{2,}/g, " ")

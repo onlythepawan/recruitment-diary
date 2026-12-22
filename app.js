@@ -25,9 +25,10 @@
       clean = clean.replace(/(\b202[4-9](?:\s*[-–]\s*\d{2,4})?)\s*:\s*.*$/i, "$1");
       clean = clean.replace(/\s*:\s*(?:\d[\d,+]*\s*(?:posts?|vacanc(?:y|ies)|seats?|recruitments?|openings?|jobs?|bharti)|salary|eligib\w*|apply\b|check\b|how\s+to|exam\s+(?:date|details?|pattern)|subject[\s-]*wise|short\s+notes?|registration|selection\s+process|important\s+dates?|syllabus|pdf|download|step[\s-]*by[\s-]*step|last\s+date|direct\s+link|notification\s+out|complete\s+details?).*$/i, "");
 
-      // Strip trailing SEO phrases ("for 350+ Posts...", "Out, Total...", ", Check Eligibility...", ", Apply Online...")
+      // Strip trailing SEO phrases ("for 350+ Posts...", "for 166 Recruitment...", "Out, Total...", ", Check Eligibility...", ", Apply Online...")
       clean = clean
-        .replace(/\s+\bfor\s+\d[\d,+]*\s*(?:expected\s*)?(?:posts?|vacanc(?:y|ies)|seats?|candidates?).*$/i, "")
+        .replace(/\s+\bfor\s+\d[\d,+]*\s*(?:expected\s*)?(?:posts?|vacanc(?:y|ies)|seats?|candidates?|recruitments?|openings?|jobs?|bharti)?\b.*$/i, "")
+        .replace(/\s+\bfor\s+(?:posts?|vacanc(?:y|ies)|various\s+posts?)\b.*$/i, "")
         .replace(/\s+\bout\s*,\s*(?:total|check|\d).*$/i, "")
         .replace(/\s*,\s*(?:check\s+eligib\w*|eligib\w*|salary|registration|exam\s+dates?|exam\s+details?|apply\s+online|selection\s+process|last\s+date|download|direct\s+link|pdf).*$/i, "")
         .replace(/\s*\|\s*(?:apply\s+online|download|check|eligib\w*|sarkari|notification|latest|pdf).*$/i, "")

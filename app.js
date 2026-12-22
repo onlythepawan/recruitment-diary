@@ -3657,6 +3657,14 @@
       renderMonthPills();
       navigateTo("dashboard", true);
 
+      const scrollCardToTop = (el, behavior = "auto") => {
+        if (!el) return;
+        const headerEl = document.querySelector("header");
+        const topOffset = (headerEl ? headerEl.getBoundingClientRect().height : 64) + 12;
+        const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - topOffset);
+        window.scrollTo({ top: targetY, behavior });
+      };
+
       setTimeout(() => {
         let cardEl = document.getElementById(`rec-card-${targetRec.id}`);
         if (!cardEl && (quickChipFilter !== "ALL" || quickTrackFilter !== "ALL")) {
@@ -3666,11 +3674,13 @@
           cardEl = document.getElementById(`rec-card-${targetRec.id}`);
         }
         if (cardEl) {
-          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          scrollCardToTop(cardEl, "auto");
+          // Second pass after content-visibility measures real card heights
+          setTimeout(() => scrollCardToTop(cardEl, "smooth"), 180);
           cardEl.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
           setTimeout(() => {
             cardEl.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
-          }, 3000);
+          }, 3200);
         }
       }, 120);
     }

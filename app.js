@@ -3904,12 +3904,23 @@
           .replace(/\bB\.?E\.(?=\s|$|[\/,+&)])|\bB\.?E\b/gi, "")
           .replace(/\bCS\s*\/\s*IT\b/gi, "CS")
           .replace(/\b(?:Data\s+Science(?:\s*(?:&|and)\s*Artificial\s+Intelligence)?|Artificial\s+Intelligence|M\.?Sc\.?\s*Data\s*Science)\b/gi, "B.Tech DA")
-          .replace(/\bB\.?Tech\s+B\.?Tech\b/gi, "B.Tech")
+          .replace(/\bB\.?Tech\s+B\.?Tech\b/gi, "B.TECH")
+          .replace(/\bB\.?Tech\b/gi, "B.TECH")
+          .replace(/\bM\.?Tech\b/gi, "M.TECH")
           .replace(/\s*([\/,])\s*(?:[\/,]\s*)+/g, " $1 ")
           .replace(/\s*,\s*/g, ", ")
           .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
           .replace(/\s{2,}/g, " ")
           .trim();
+        let finalClean = cleaned;
+        if (/\bB\.TECH\b/i.test(finalClean)) {
+          finalClean = finalClean
+            .replace(/\s*(?:[\/,&+]|\band\b)?\s*\bGraduat(?:e|ion)\b\s*(?:[\/,&+]|\band\b)?/gi, " ")
+            .replace(/\s*([\/,])\s*(?:[\/,]\s*)+/g, " $1 ")
+            .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+        }
         const getEduRank = (tok) => {
           const s = String(tok || "").toLowerCase();
           if (/\b10th\b|matric/.test(s)) return 1;
@@ -3921,15 +3932,15 @@
           if (/ph\.?d/.test(s)) return 7;
           return 4;
         };
-        if (cleaned) {
-          if (cleaned.includes("/")) {
-            const parts = cleaned.split(/\s*\/\s*/).map(p => p.trim()).filter(Boolean);
+        if (finalClean) {
+          if (finalClean.includes("/")) {
+            const parts = finalClean.split(/\s*\/\s*/).map(p => p.trim()).filter(Boolean);
             if (parts.length > 1) {
               parts.sort((a, b) => getEduRank(a) - getEduRank(b));
               return parts.join(" / ");
             }
           }
-          return cleaned;
+          return finalClean;
         }
       }
       const text = `${(rec && rec.title) || ""} ${(rec && rec.remarks) || ""}`.toLowerCase();
@@ -3963,7 +3974,7 @@
         if (sel.includes("GATE") || /\bgate\b/i.test(text)) {
           return "B.Tech CS / IT + GATE Score";
         }
-        return "B.Tech CS";
+        return "B.TECH CS";
       }
       if (/\b(b\.?sc)\b/i.test(text)) {
         return "B.Sc / Graduate";

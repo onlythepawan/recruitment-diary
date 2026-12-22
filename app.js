@@ -3736,14 +3736,38 @@
       return text.includes("result issued") || text.includes("result declared") || text.includes("scorecard issued");
     }
 
+    function getCountdownLightHighlightStyle(matchStr) {
+      const s = String(matchStr || "").toLowerCase();
+      if (/closes?\s+today|closing\s+today|\b0\s*days?\s*left|\b(?:hr|hrs|hour|hours)\s*left/.test(s)) {
+        return "background:rgba(225,29,72,0.12);color:#be123c;border:1px solid rgba(225,29,72,0.22);";
+      }
+      if (/closing\s+tomorrow|\b1\s*day\s*left/.test(s)) {
+        return "background:rgba(245,158,11,0.15);color:#b45309;border:1px solid rgba(245,158,11,0.28);";
+      }
+      if (/\b2\s*days?\s*left/.test(s)) {
+        return "background:rgba(147,51,234,0.12);color:#7e22ce;border:1px solid rgba(147,51,234,0.22);";
+      }
+      if (/\b3\s*days?\s*left/.test(s)) {
+        return "background:rgba(13,148,136,0.12);color:#0f766e;border:1px solid rgba(13,148,136,0.22);";
+      }
+      if (/\b\d+\s*days?\s*left/.test(s)) {
+        return "background:rgba(2,132,199,0.12);color:#0369a1;border:1px solid rgba(2,132,199,0.22);";
+      }
+      return "";
+    }
+
     function highlightCardSentenceKeywords(rawStr) {
       const safe = escapeHtml(rawStr || "");
       const highlightCls = "px-1 py-0.5 rounded bg-amber-100/75 dark:bg-amber-400/15 text-amber-900 dark:text-amber-200 font-bold";
-      const redCountdownCls = "px-1 py-0.5 rounded bg-rose-100/85 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold";
-      const redRe = /^(\d+\s*(?:day|days|hr|hrs|hour|hours)\s*left|closes?\s+today|closing\s+today|closing\s+tomorrow)$/i;
       return safe.replace(
         /\b(\d+\s*(?:day|days|hr|hrs|hour|hours)\s*left|closes?\s+today|closing\s+today|closing\s+tomorrow|\d{2}\/\d{2}\/\d{4}(?:\s+(?:at|•|-|—)\s+\d{1,2}:\d{2}\s*(?:AM|PM))?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|today|yesterday|closing\s+soon|closing|extended|released|available|announced|qualified|not\s+qualified|closed)\b/gi,
-        (match) => `<mark class="${redRe.test(match) ? redCountdownCls : highlightCls}">${match}</mark>`
+        (match) => {
+          const inlineStyle = getCountdownLightHighlightStyle(match);
+          if (inlineStyle) {
+            return `<mark class="px-1.5 py-0.5 rounded font-bold" style="${inlineStyle}">${match}</mark>`;
+          }
+          return `<mark class="${highlightCls}">${match}</mark>`;
+        }
       );
     }
 
@@ -6358,11 +6382,15 @@
           const formattedStr = formatDisplayDateWithoutBrackets(rawStr || "");
           const safe = escapeHtml(formattedStr);
           const unifiedHighlightClass = "px-1.5 py-0.5 mx-0.5 rounded bg-amber-100/75 dark:bg-amber-400/15 text-amber-900 dark:text-amber-200 font-semibold";
-          const redUrgentClass = "px-1.5 py-0.5 mx-0.5 rounded bg-rose-100/85 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold";
-          const redRe = /^(\d+\s*(?:day|days|hr|hrs|hour|hours)\s*left|closes?\s+today|closing\s+today|closing\s+tomorrow)$/i;
           return safe.replace(
             /\b(\d+\s*(?:day|days|hr|hrs|hour|hours)\s*left|closes?\s+today|closing\s+today|closing\s+tomorrow|\d{2}\/\d{2}\/\d{4}(?:\s+(?:at|•|-|—)\s+\d{1,2}:\d{2}\s*(?:AM|PM))?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|today|yesterday|closing\s+soon|closing|extended|declared|released|available|announced|updated)\b/gi,
-            (match) => `<mark class="${redRe.test(match) ? redUrgentClass : unifiedHighlightClass}">${match}</mark>`
+            (match) => {
+              const inlineStyle = getCountdownLightHighlightStyle(match);
+              if (inlineStyle) {
+                return `<mark class="px-1.5 py-0.5 mx-0.5 rounded font-bold" style="${inlineStyle}">${match}</mark>`;
+              }
+              return `<mark class="${unifiedHighlightClass}">${match}</mark>`;
+            }
           );
         };
 

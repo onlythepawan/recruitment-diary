@@ -2945,12 +2945,10 @@ var MASTER_RECORDS = [
               "applyUrl": "https://www.rrbapply.gov.in/#/auth/home",
               "remarks": "CBT-1 Admit Card Out (19/12/2026) — Exam 23, 24, 28, 29, 30 & 31 Dec 2026",
               "admitCardFlag": true,
-              "publishedAt": "2026-12-19T10:00:00+05:30",
-              "publishedAtLabel": "19 Dec 2026",
-              "linkVerified": true,
-              "experience": "Fresher",
               "publishedAt": "2026-12-19T18:35:58",
-              "publishedAtLabel": "20 Dec 2026, 12:05 am"
+              "publishedAtLabel": "20 Dec 2026, 12:05 am",
+              "linkVerified": true,
+              "experience": "Fresher"
             },
             {
               "id": "nov26-02",
@@ -4988,6 +4986,72 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
           };
 var PORTAL_SYNC_HISTORY = [
             {
+              "ts": 1797907650018,
+              "date": "22 Dec",
+              "time": "08:17 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 13,
+              "added": 0,
+              "updated": 0,
+              "detail": "13 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797907650017,
+              "date": "22 Dec",
+              "time": "08:17 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 13,
+              "added": 0,
+              "updated": 0,
+              "detail": "13 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797907650016,
+              "date": "22 Dec",
+              "time": "08:17 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1797907650015,
+              "date": "22 Dec",
+              "time": "08:17 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797907650014,
+              "date": "22 Dec",
+              "time": "08:17 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1797907650013,
+              "date": "22 Dec",
+              "time": "08:17 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
               "ts": 1797887560741,
               "date": "22 Dec",
               "time": "02:42 AM",
@@ -5310,72 +5374,6 @@ var PORTAL_SYNC_HISTORY = [
               "ts": 1797770620076,
               "date": "20 Dec",
               "time": "06:13 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797744398195,
-              "date": "20 Dec",
-              "time": "10:56 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797744398194,
-              "date": "20 Dec",
-              "time": "10:56 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 1,
-              "updated": 1,
-              "detail": "14 scanned, +1 new, ~1 updated"
-            },
-            {
-              "ts": 1797744398193,
-              "date": "20 Dec",
-              "time": "10:56 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797744398192,
-              "date": "20 Dec",
-              "time": "10:56 AM",
-              "portal": "SARKARI HUB",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797744398191,
-              "date": "20 Dec",
-              "time": "10:56 AM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797744398190,
-              "date": "20 Dec",
-              "time": "10:56 AM",
               "portal": "MADE EASY",
               "status": "synced",
               "scanned": 15,

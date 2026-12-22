@@ -3675,8 +3675,8 @@
         }
         if (cardEl) {
           scrollCardToTop(cardEl, "auto");
-          // Second pass after content-visibility measures real card heights
-          setTimeout(() => scrollCardToTop(cardEl, "smooth"), 180);
+          // Second instant pass after content-visibility measures real card heights
+          setTimeout(() => scrollCardToTop(cardEl, "auto"), 180);
           cardEl.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
           setTimeout(() => {
             cardEl.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
@@ -5753,7 +5753,7 @@
       };
 
       output.innerHTML = `
-        <div class="space-y-1.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           ${filtered.map((item) => {
             const linked = records.find(r => r.id === item.recordId) || findMatchingExistingApplication(item.title, records);
             const shortTag = formatShortNewsTag(item.tag);

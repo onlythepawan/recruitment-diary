@@ -3621,37 +3621,58 @@
           return;
         }
 
-        currentTab = "dashboard";
-        currentMonth = "ALL";
-        urgentOnlyFilter = false;
-        quickChipFilter = "ALL";
-        quickTrackFilter = "ALL";
-        const searchEl = document.getElementById("global-search");
-        if (searchEl) searchEl.value = "";
-        const portalEl = document.getElementById("filter-portal");
-        if (portalEl) portalEl.value = "ALL";
-        const streamEl = document.getElementById("filter-stream");
-        if (streamEl) streamEl.value = "ALL";
-        const statusEl = document.getElementById("filter-status");
-        if (statusEl) statusEl.value = "ALL";
-
-        renderMonthPills();
-        navigateTo("dashboard");
-
-        setTimeout(() => {
-          const cardEl = document.getElementById(`rec-card-${targetRec.id}`);
-          if (cardEl) {
-            cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
-            cardEl.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
-            setTimeout(() => {
-              cardEl.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
-            }, 3000);
-          }
-        }, 80);
+        jumpToTargetRecord(targetRec);
       } catch (err) {
         console.error("Notification open safe recovery:", err);
         renderApp();
       }
+    }
+
+    function jumpToTargetRecord(targetRec) {
+      if (!targetRec) return;
+      currentTab = "dashboard";
+      currentMonth = "ALL";
+      urgentOnlyFilter = false;
+      const cat = String(targetRec.category || "").toUpperCase();
+      quickChipFilter = cat === "ADMISSION" ? "ADMISSION" : (cat === "JOB" ? "JOB" : "ALL");
+      const stream = String(targetRec.stream || "").toUpperCase();
+      if (/CS|DA|DATA\s*SCIENCE|AI|COMPUTER/.test(stream)) {
+        quickTrackFilter = "CSDA";
+      } else if (/TECH|ENGG|ENGINEER/.test(stream) && !/NON[\s-]*TECH/.test(stream)) {
+        quickTrackFilter = "TECH";
+      } else if (/NON[\s-]*TECH|TEACHING|BANK|SSC|RAILWAY|DEFENCE/.test(stream)) {
+        quickTrackFilter = "NONTECH";
+      } else {
+        quickTrackFilter = "ALL";
+      }
+      const searchEl = document.getElementById("global-search");
+      if (searchEl) searchEl.value = "";
+      const portalEl = document.getElementById("filter-portal");
+      if (portalEl) portalEl.value = "ALL";
+      const streamEl = document.getElementById("filter-stream");
+      if (streamEl) streamEl.value = "ALL";
+      const statusEl = document.getElementById("filter-status");
+      if (statusEl) statusEl.value = "ALL";
+
+      renderMonthPills();
+      navigateTo("dashboard");
+
+      setTimeout(() => {
+        let cardEl = document.getElementById(`rec-card-${targetRec.id}`);
+        if (!cardEl && (quickChipFilter !== "ALL" || quickTrackFilter !== "ALL")) {
+          // Fallback if strict track chip hid the card
+          quickTrackFilter = "ALL";
+          renderApp();
+          cardEl = document.getElementById(`rec-card-${targetRec.id}`);
+        }
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          cardEl.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
+          setTimeout(() => {
+            cardEl.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
+          }, 3000);
+        }
+      }, 120);
     }
 
     // ==================== DATE & HELPER FUNCTIONS ====================
@@ -5676,29 +5697,7 @@
         showToast("Linked recruitment card not found.");
         return;
       }
-      currentTab = "dashboard";
-      currentMonth = "ALL";
-      urgentOnlyFilter = false;
-      quickChipFilter = "ALL";
-      quickTrackFilter = "ALL";
-      const sEl = document.getElementById("global-search");
-      if (sEl) sEl.value = "";
-      const pEl = document.getElementById("filter-portal");
-      if (pEl) pEl.value = "ALL";
-      const stEl = document.getElementById("filter-stream");
-      if (stEl) stEl.value = "ALL";
-      const staEl = document.getElementById("filter-status");
-      if (staEl) staEl.value = "ALL";
-      renderMonthPills();
-      navigateTo("dashboard");
-      setTimeout(() => {
-        const el = document.getElementById(`rec-card-${targetRec.id}`);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-          el.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
-          setTimeout(() => el.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]"), 3000);
-        }
-      }, 90);
+      jumpToTargetRecord(targetRec);
     }
 
     function renderNewsFeedView() {

@@ -3739,19 +3739,19 @@
     function getCountdownLightHighlightStyle(matchStr) {
       const s = String(matchStr || "").toLowerCase();
       if (/closes?\s+today|closing\s+today|\b0\s*days?\s*left|\b(?:hr|hrs|hour|hours)\s*left/.test(s)) {
-        return "background:rgba(225,29,72,0.12);color:#be123c;border:1px solid rgba(225,29,72,0.22);";
+        return "background:rgba(225,29,72,0.12);color:#be123c;";
       }
       if (/closing\s+tomorrow|\b1\s*day\s*left/.test(s)) {
-        return "background:rgba(245,158,11,0.15);color:#b45309;border:1px solid rgba(245,158,11,0.28);";
+        return "background:rgba(245,158,11,0.15);color:#b45309;";
       }
       if (/\b2\s*days?\s*left/.test(s)) {
-        return "background:rgba(147,51,234,0.12);color:#7e22ce;border:1px solid rgba(147,51,234,0.22);";
+        return "background:rgba(147,51,234,0.12);color:#7e22ce;";
       }
       if (/\b3\s*days?\s*left/.test(s)) {
-        return "background:rgba(13,148,136,0.12);color:#0f766e;border:1px solid rgba(13,148,136,0.22);";
+        return "background:rgba(13,148,136,0.12);color:#0f766e;";
       }
       if (/\b\d+\s*days?\s*left/.test(s)) {
-        return "background:rgba(2,132,199,0.12);color:#0369a1;border:1px solid rgba(2,132,199,0.22);";
+        return "background:rgba(2,132,199,0.12);color:#0369a1;";
       }
       return "";
     }

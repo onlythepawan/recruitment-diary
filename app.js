@@ -3872,7 +3872,27 @@
           .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
           .replace(/\s{2,}/g, " ")
           .trim();
-        if (cleaned) return cleaned;
+        const getEduRank = (tok) => {
+          const s = String(tok || "").toLowerCase();
+          if (/\b10th\b|matric/.test(s)) return 1;
+          if (/\b12th\b|\b10\+2\b|inter/.test(s)) return 2;
+          if (/graduat|bachelor|\bb\.?a\b|\bb\.?sc\b|\bbca\b|\bllb\b|\bb\.?ed\b|\bb\.?com\b/.test(s)) return 3;
+          if (/\bb\.?tech\b|\bb\.?e\.?\b|\bcs\b|\bda\b/.test(s)) return 4;
+          if (/\bm\.?a\b|\bm\.?sc\b|\bmba\b|\bmca\b|\bpg\b/.test(s)) return 5;
+          if (/\bm\.?tech\b|\bm\.?e\.?\b/.test(s)) return 6;
+          if (/ph\.?d/.test(s)) return 7;
+          return 4;
+        };
+        if (cleaned) {
+          if (cleaned.includes("/")) {
+            const parts = cleaned.split(/\s*\/\s*/).map(p => p.trim()).filter(Boolean);
+            if (parts.length > 1) {
+              parts.sort((a, b) => getEduRank(a) - getEduRank(b));
+              return parts.join(" / ");
+            }
+          }
+          return cleaned;
+        }
       }
       const text = `${(rec && rec.title) || ""} ${(rec && rec.remarks) || ""}`.toLowerCase();
       const sel = `${(rec && rec.selection) || ""}`.toUpperCase();

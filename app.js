@@ -32,7 +32,7 @@
         .replace(/\s*,\s*(?:check\s+eligib\w*|eligib\w*|salary|registration|exam\s+dates?|exam\s+details?|apply\s+online|selection\s+process|last\s+date|download|direct\s+link|pdf).*$/i, "")
         .replace(/\s*\|\s*(?:apply\s+online|download|check|eligib\w*|sarkari|notification|latest|pdf).*$/i, "")
         .replace(/\s*(?:[-–—]\s*)?(?:last\s+date\s+today|closing\s+today|closing\s+soon|last\s+date\s+extended|date\s+extended|today\s+last\s+date|apply\s+now|apply\s+online|eligib\w*\s+(?:and|&)\s+apply|check\s+details?)\s*$/i, "")
-        .replace(/\s*(?:&|and)?\s*\bNA\s+(?:I|II|1|2)\b/gi, "")
+        .replace(/\s*(?:[\/&,\-–—]|\band\b)?\s*\bNA[\s\-–—]*(?:I|II|1|2)\b/gi, "")
         .replace(/[\s,:\-–—]+$/g, "")
         .trim();
 
@@ -5902,7 +5902,7 @@
               </div>
               <div class="px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-indigo-100/60 dark:border-slate-800/70">
                 <span class="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5">Vacancy</span>
-                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 leading-snug block truncate">${escapeHtml(rec.vacancy && rec.vacancy !== "-" ? `${rec.vacancy} Posts` : "N/A")}</span>
+                <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 leading-snug block truncate">${escapeHtml(rec.vacancy && rec.vacancy !== "-" ? (/\bposts?\b/i.test(rec.vacancy) ? rec.vacancy : `${rec.vacancy} Posts`) : "N/A")}</span>
               </div>
               <div class="px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-indigo-100/60 dark:border-slate-800/70">
                 <span class="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5">Exam Date</span>

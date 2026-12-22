@@ -3730,7 +3730,7 @@
     }
 
     function formatDeadlineWithTime(rec) {
-      if (!rec || !rec.deadline || /^(tba|soon)$/i.test(rec.deadline.trim())) return "Soon";
+      if (!rec || !rec.deadline || /^(tba|soon)$/i.test(rec.deadline.trim())) return "-";
       const t = rec.deadlineTime && !/^(tba|soon)$/i.test(rec.deadlineTime.trim()) ? ` at ${rec.deadlineTime}` : "";
       return `${rec.deadline}${t}`;
     }
@@ -6730,10 +6730,10 @@
       const editId = document.getElementById("edit-record-id").value;
       const now = new Date();
       const todayFormatted = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
-      const rawDeadline = document.getElementById("f-deadline").value.trim() || "Soon";
+      const rawDeadline = document.getElementById("f-deadline").value.trim() || "-";
       const timeMatch = rawDeadline.match(/(\d{1,2}:\d{2}\s*(?:AM|PM))/i);
-      const cleanDate = rawDeadline.split("(")[0].trim().replace(/\bSOON\b/g, "Soon") || "Soon";
-      const extractedTime = timeMatch ? timeMatch[1].toUpperCase() : (/^(tba|soon)$/i.test(cleanDate) ? "Soon" : "11:59 PM");
+      const cleanDate = rawDeadline.split("(")[0].trim().replace(/\bSOON\b/gi, "-") || "-";
+      const extractedTime = timeMatch ? timeMatch[1].toUpperCase() : (/^(tba|soon|-)$/i.test(cleanDate) ? "-" : "11:59 PM");
 
       const rawDetailsUrl = document.getElementById("f-detailsUrl").value.trim();
       const rawApplyUrl = document.getElementById("f-applyUrl").value.trim();
@@ -6747,13 +6747,13 @@
         month: document.getElementById("f-month").value,
         category: document.getElementById("f-category").value,
         stream: document.getElementById("f-stream").value,
-        start: document.getElementById("f-start").value.trim().replace(/\bSOON\b/g, "Soon") || todayFormatted,
+        start: document.getElementById("f-start").value.trim().replace(/\bSOON\b/gi, "-") || todayFormatted,
         deadline: cleanDate,
         deadlineTime: extractedTime,
-        exam: document.getElementById("f-exam").value.trim().replace(/\bSOON\b/g, "Soon") || "Soon",
-        resultDate: document.getElementById("f-resultDate").value.trim().replace(/\bSOON\b/g, "Soon") || "Soon",
-        vacancy: document.getElementById("f-vacancy").value.trim().replace(/\bSOON\b/g, "Soon") || "-",
-        fees: document.getElementById("f-fees").value.trim().replace(/\bSOON\b/g, "Soon") || "Soon",
+        exam: document.getElementById("f-exam").value.trim().replace(/\bSOON\b/gi, "-") || "-",
+        resultDate: document.getElementById("f-resultDate").value.trim().replace(/\bSOON\b/gi, "-") || "-",
+        vacancy: document.getElementById("f-vacancy").value.trim().replace(/\bSOON\b/gi, "-") || "-",
+        fees: document.getElementById("f-fees").value.trim().replace(/\bSOON\b/gi, "-") || "-",
         selection: document.getElementById("f-selection").value,
         eligibility: document.getElementById("f-eligibility").value.trim(),
         portal: document.getElementById("f-portal").value,

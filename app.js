@@ -251,10 +251,10 @@
     const ALL_MONTHS = ["ALL", "JAN27", "DEC26", "NOV26", "OCT26", "SEP26", "AUG26", "JUL26", "MAY26", "APR26", "MAR26", "FEB26", "JAN26"];
 
     const PORTAL_PRIORITY_ORDER = [
-      "CAREERPOWER",
       "SARKARI NETWORK",
       "SARKARI RESULT CM",
       "SARKARI ROJGAR",
+      "CAREERPOWER",
       "SARKARI HUB",
       "ADDA247",
       "MADE EASY"
@@ -286,15 +286,8 @@
       },
       {
         name: "SARKARI ROJGAR",
-        url: "https://sarkarirojgar.com.in/",
-        wpApi: "https://sarkarirojgar.com.in/wp-json/wp/v2/posts?per_page=12",
-        stream: "NON-TECH",
-        locked: true
-      },
-      {
-        name: "SARKARI HUB",
-        url: "https://sarkarihub.net/",
-        wpApi: "https://sarkarihub.net/wp-json/wp/v2/posts?per_page=12",
+        url: "https://sarkarirojgar.com.in/all-india-jobs/",
+        wpApi: "https://sarkarirojgar.com.in/wp-json/wp/v2/posts?per_page=15",
         stream: "NON-TECH",
         locked: true
       },
@@ -306,10 +299,10 @@
         locked: true
       },
       {
-        name: "MADE EASY",
-        url: "https://www.madeeasy.in/latest-govt-engineering-jobs",
-        wpApi: "https://www.madeeasy.in/blog/wp-json/wp/v2/posts?per_page=12",
-        stream: "ENGG",
+        name: "SARKARI HUB",
+        url: "https://sarkarihub.net/",
+        wpApi: "https://sarkarihub.net/wp-json/wp/v2/posts?per_page=12",
+        stream: "NON-TECH",
         locked: true
       },
       {
@@ -317,6 +310,13 @@
         url: "https://www.adda247.com/jobs/latest-post/",
         wpApi: "https://www.adda247.com/wp-json/wp/v2/posts?per_page=12",
         stream: "NON-TECH",
+        locked: true
+      },
+      {
+        name: "MADE EASY",
+        url: "https://www.madeeasy.in/latest-govt-engineering-jobs",
+        wpApi: "https://www.madeeasy.in/blog/wp-json/wp/v2/posts?per_page=12",
+        stream: "ENGG",
         locked: true
       }
     ];
@@ -1078,12 +1078,14 @@
         stoppedPortalUrls.delete(portalUrl);
         persistPausedPortals();
         renderPortalFetchDiagnostics();
+        if (typeof renderCustomPortalList === "function") renderCustomPortalList();
         showToast(`${portalName || "Portal"} sync resumed.`);
       } else {
         pausedPortalUrls.add(portalUrl);
         stopSinglePortalFetch(portalUrl, true);
         persistPausedPortals();
         renderPortalFetchDiagnostics();
+        if (typeof renderCustomPortalList === "function") renderCustomPortalList();
         showToast(`${portalName || "Portal"} sync paused.`);
       }
     }
@@ -4361,18 +4363,25 @@
       container.innerHTML = allSources.map((src, i) => {
         const customIdx = i - DEFAULT_PORTAL_SOURCES.length;
         const syncEntry = syncMap.get(String(src.name || "").toUpperCase().trim());
-        const syncPill = syncEntry
-          ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold shrink-0 tabular-nums ${syncEntry.status === "skipped" ? "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"}">${syncEntry.status === "skipped" ? "RETRY" : "SYNCED"} • ${escapeHtml(syncEntry.date)} ${escapeHtml(syncEntry.time)}</span>`
-          : "";
+        const isPaused = isPortalSyncPaused(src.url);
+        const safeUrl = String(src.url || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const safeName = String(src.name || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const syncPill = isPaused
+          ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold shrink-0 bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">PAUSED</span>`
+          : (syncEntry
+            ? `<span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold shrink-0 tabular-nums ${syncEntry.status === "skipped" ? "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"}">${syncEntry.status === "skipped" ? "RETRY" : "SYNCED"} • ${escapeHtml(syncEntry.date)} ${escapeHtml(syncEntry.time)}</span>`
+            : "");
+        const toggleBtn = `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); togglePortalSyncPause('${safeUrl}', '${safeName}')" aria-label="${isPaused ? "Start" : "Stop"} ${escapeHtml(src.name)} sync" class="px-2 py-0.5 rounded-md text-[9px] font-extrabold tracking-wide shrink-0 transition ${isPaused ? "bg-emerald-100 hover:bg-emerald-200 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300" : "bg-rose-100 hover:bg-rose-200 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300"}">${isPaused ? "START" : "STOP"}</button>`;
         return `
-          <div class="group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50/80 hover:bg-indigo-50/90 dark:bg-slate-800/75 dark:hover:bg-indigo-950/50 border border-slate-200/80 hover:border-indigo-300 dark:border-slate-700/80 dark:hover:border-indigo-600 shadow-2xs transition-all duration-150">
+          <div class="group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50/80 hover:bg-indigo-50/90 dark:bg-slate-800/75 dark:hover:bg-indigo-950/50 border border-slate-200/80 hover:border-indigo-300 dark:border-slate-700/80 dark:hover:border-indigo-600 shadow-2xs transition-all duration-150 ${isPaused ? "opacity-75" : ""}">
             <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-[11px] font-bold uppercase text-slate-800 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 truncate flex items-center justify-between gap-2">
               <span class="flex items-center gap-2 min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+                <span class="w-1.5 h-1.5 rounded-full ${isPaused ? "bg-slate-400" : "bg-indigo-500"} shrink-0"></span>
                 <span class="truncate">${escapeHtml(src.name)}</span>
               </span>
               <span class="flex items-center gap-1.5 shrink-0">${syncPill}<span class="text-[11px] text-indigo-500 dark:text-indigo-400 shrink-0">↗</span></span>
             </a>
+            ${toggleBtn}
             ${src.locked ? "" : `<button type="button" onclick="removeCustomPortalSource(${customIdx})" aria-label="Remove" class="px-1.5 py-0.5 rounded-md bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold transition">✕</button>`}
           </div>
         `;

@@ -3646,7 +3646,7 @@
         quickTrackFilter = "ALL";
       }
       const searchEl = document.getElementById("global-search");
-      if (searchEl) searchEl.value = "";
+      if (searchEl) searchEl.value = String(targetRec.title || "").trim();
       const portalEl = document.getElementById("filter-portal");
       if (portalEl) portalEl.value = "ALL";
       const streamEl = document.getElementById("filter-stream");
@@ -3657,32 +3657,21 @@
       renderMonthPills();
       navigateTo("dashboard", true);
 
-      const scrollCardToTop = (el, behavior = "auto") => {
-        if (!el) return;
-        const headerEl = document.querySelector("header");
-        const topOffset = (headerEl ? headerEl.getBoundingClientRect().height : 64) + 12;
-        const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - topOffset);
-        window.scrollTo({ top: targetY, behavior });
-      };
-
       setTimeout(() => {
         let cardEl = document.getElementById(`rec-card-${targetRec.id}`);
         if (!cardEl && (quickChipFilter !== "ALL" || quickTrackFilter !== "ALL")) {
-          // Fallback if strict track chip hid the card
           quickTrackFilter = "ALL";
           renderApp();
           cardEl = document.getElementById(`rec-card-${targetRec.id}`);
         }
+        window.scrollTo({ top: 0, behavior: "auto" });
         if (cardEl) {
-          scrollCardToTop(cardEl, "auto");
-          // Second instant pass after content-visibility measures real card heights
-          setTimeout(() => scrollCardToTop(cardEl, "auto"), 180);
           cardEl.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
           setTimeout(() => {
             cardEl.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
           }, 3200);
         }
-      }, 120);
+      }, 60);
     }
 
     // ==================== DATE & HELPER FUNCTIONS ====================

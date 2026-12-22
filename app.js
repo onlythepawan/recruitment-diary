@@ -3968,7 +3968,7 @@
         return "LLB (Law Graduate)";
       }
       if (/\b(cmat)\b/i.test(text)) {
-        return "Any Bachelor's Degree (MBA)";
+        return "GRADUATE (MBA)";
       }
       if (/\b(10\+2|chsl|inter\s*level|undergraduate|constable)\b/i.test(text)) {
         return "10+2 (Intermediate Pass)";
@@ -3985,7 +3985,7 @@
       if (/\b(b\.?sc)\b/i.test(text)) {
         return "B.Sc / Graduate";
       }
-      return "Any Bachelor's Degree";
+      return "GRADUATE";
     }
 
     function showToast(msg) {

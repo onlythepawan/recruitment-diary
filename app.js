@@ -5679,6 +5679,8 @@
       currentTab = "dashboard";
       currentMonth = "ALL";
       urgentOnlyFilter = false;
+      quickChipFilter = "ALL";
+      quickTrackFilter = "ALL";
       const sEl = document.getElementById("global-search");
       if (sEl) sEl.value = "";
       const pEl = document.getElementById("filter-portal");
@@ -5693,8 +5695,8 @@
         const el = document.getElementById(`rec-card-${targetRec.id}`);
         if (el) {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
-          el.classList.add("ring-2", "ring-purple-500", "scale-[1.01]");
-          setTimeout(() => el.classList.remove("ring-2", "ring-purple-500", "scale-[1.01]"), 2400);
+          el.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
+          setTimeout(() => el.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]"), 3000);
         }
       }, 90);
     }
@@ -5744,7 +5746,7 @@
       output.innerHTML = `
         <div class="space-y-1.5">
           ${filtered.map((item) => {
-            const linked = records.find(r => r.id === item.recordId);
+            const linked = records.find(r => r.id === item.recordId) || findMatchingExistingApplication(item.title, records);
             const shortTag = formatShortNewsTag(item.tag);
             const tagCls = /MERIT|RESULT/i.test(item.tag)
               ? "bg-purple-600 text-white"

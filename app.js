@@ -3901,10 +3901,12 @@
         const cleaned = rec.eligibility
           .trim()
           .replace(/\b(?:ITI|Diploma|Eligible)\b/gi, "")
+          .replace(/\bB\.?E\.(?=\s|$|[\/,+&)])|\bB\.?E\b/gi, "")
           .replace(/\bCS\s*\/\s*IT\b/gi, "CS")
           .replace(/\b(?:Data\s+Science(?:\s*(?:&|and)\s*Artificial\s+Intelligence)?|Artificial\s+Intelligence|M\.?Sc\.?\s*Data\s*Science)\b/gi, "B.Tech DA")
           .replace(/\bB\.?Tech\s+B\.?Tech\b/gi, "B.Tech")
-          .replace(/\s*\/\s*(?:\/\s*)+/g, " / ")
+          .replace(/\s*([\/,])\s*(?:[\/,]\s*)+/g, " $1 ")
+          .replace(/\s*,\s*/g, ", ")
           .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
           .replace(/\s{2,}/g, " ")
           .trim();
@@ -3955,13 +3957,13 @@
         return "10+2 (Intermediate Pass)";
       }
       if (/\b(group\s*d|10th|matric)\b/i.test(text)) {
-        return "10th Pass / ITI";
+        return "10th Pass";
       }
       if ((rec && rec.stream === "ENGG")) {
         if (sel.includes("GATE") || /\bgate\b/i.test(text)) {
           return "B.Tech CS / IT + GATE Score";
         }
-        return "B.Tech / B.E. (CS / IT)";
+        return "B.Tech CS";
       }
       if (/\b(b\.?sc)\b/i.test(text)) {
         return "B.Sc / Graduate";

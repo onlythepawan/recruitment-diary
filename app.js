@@ -4031,8 +4031,14 @@
       } catch (_err) {}
     }
 
+    function hasAnnouncedDateOrMilestone(rec) {
+      if (!rec) return false;
+      if (rec.resultFlag || rec.admitCardFlag || rec.answerKeyFlag) return true;
+      return hasClearedCardField(rec.deadline) || hasClearedCardField(rec.exam) || hasClearedCardField(rec.resultDate);
+    }
+
     function loadInitialData() {
-      records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => ({ ...r }));
+      records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r) && hasAnnouncedDateOrMilestone(r)).map(r => ({ ...r }));
       applyLocalEditsSnapshot();
       sanitizeLegacyMilestoneRecords(records);
       consolidateDuplicateRecordsByPriority();
@@ -7501,7 +7507,7 @@
 
       for (const item of globalDiscoveredRecordsCache) {
         if (!item || !item.id || !item.title || !isValidHttpUrl(item.detailsUrl)) continue;
-        if (isRecordTrashedOrDeleted(item) || !isComputerScienceEligibleRecord(item)) continue;
+        if (isRecordTrashedOrDeleted(item) || !isComputerScienceEligibleRecord(item) || !hasAnnouncedDateOrMilestone(item)) continue;
         const fp = getCoreApplicationFingerprint(item.title);
         if (existingIds.has(item.id) || (fp && existingFps.has(fp))) continue;
         const fuzzyMatch = findMatchingExistingApplication(item.title, records);

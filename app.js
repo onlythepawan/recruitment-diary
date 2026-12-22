@@ -67,6 +67,7 @@
       // Remove scattered type words & year from core name so we format strictly as: <Name> <Type> <Year>
       let core = clean
         .replace(/\b202[4-9](?:\s*[-–]\s*\d{2,4})?\b/g, " ")
+        .replace(/\s*(?:[-–—]\s*)?\b(?:last\s+date\s+today|closing\s+today|closing\s+soon|last\s+date\s+extended|date\s+extended|today\s+last\s+date|apply\s+now|apply\s+online)\b/gi, " ")
         .replace(/\b(?:recruitment|online\s+form|notification|vacancy|vacancies|admission|syllabus|result|merit\s*list|scorecard|admit\s*card|hall\s*ticket|answer\s*key|exam\s*date\s*sheet|time\s*table|datesheet|schedule|notes|out|form)\b/gi, " ")
         .replace(/[\s,:\-–—]+$/g, "")
         .replace(/\s{2,}/g, " ")

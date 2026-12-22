@@ -353,7 +353,13 @@
     let autoBackupEnabled = true;
     let autoBackupLastSavedAt = "";
     let autoBackupDownloadFileEnabled = false;
-    let currentTab = "dashboard";
+    let currentTab = (() => {
+      try {
+        return sessionStorage.getItem("rd_active_tab") || "dashboard";
+      } catch (_e) {
+        return "dashboard";
+      }
+    })();
     let currentMonth = "ALL";
     let urgentOnlyFilter = false;
     let quickChipFilter = "ALL";

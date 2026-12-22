@@ -3600,17 +3600,29 @@
         if (!item) return;
         markNotificationAsRead(notifId, false);
         drawerViewMode = "all";
-        document.getElementById("reminders-drawer").classList.add("hidden");
+        const drawerEl = document.getElementById("reminders-drawer");
+        if (drawerEl) drawerEl.classList.add("hidden");
+        syncBackgroundScrollLock();
 
         const targetRec = records.find(r => r.id === item.recordId);
         if (!targetRec) {
-          if (item.url) window.open(item.url, "_blank", "noopener,noreferrer");
+          if (item.url) {
+            const tmpA = document.createElement("a");
+            tmpA.href = item.url;
+            tmpA.target = "_blank";
+            tmpA.rel = "noopener noreferrer";
+            document.body.appendChild(tmpA);
+            tmpA.click();
+            tmpA.remove();
+          }
           return;
         }
 
         currentTab = "dashboard";
         currentMonth = "ALL";
         urgentOnlyFilter = false;
+        quickChipFilter = "ALL";
+        quickTrackFilter = "ALL";
         const searchEl = document.getElementById("global-search");
         if (searchEl) searchEl.value = "";
         const portalEl = document.getElementById("filter-portal");
@@ -3947,8 +3959,56 @@
       return changed;
     }
 
+    const dirtyRecordIds = new Set();
+    let forceFullCloudUpsert = false;
+    const LOCAL_EDITS_KEY = "rd_local_edits_v1";
+
+    function saveLocalEditsSnapshot() {
+      try {
+        const edits = {};
+        records.forEach(r => {
+          if (r && r.userEdited) {
+            edits[r.id] = {
+              status: r.status,
+              pinned: Boolean(r.pinned),
+              statusUpdatedAt: Number(r.statusUpdatedAt) || 0,
+              userEdited: true
+            };
+          }
+        });
+        localStorage.setItem(LOCAL_EDITS_KEY, JSON.stringify({
+          edits,
+          trashedIds: Array.isArray(trashedRecords) ? trashedRecords.map(t => t && t.id).filter(Boolean) : [],
+          deletedKeys: Array.isArray(permanentlyDeletedKeys) ? permanentlyDeletedKeys.slice(-500) : []
+        }));
+      } catch (_err) {}
+    }
+
+    function applyLocalEditsSnapshot() {
+      try {
+        const raw = localStorage.getItem(LOCAL_EDITS_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+        if (Array.isArray(parsed.deletedKeys)) {
+          permanentlyDeletedKeys = [...new Set([...permanentlyDeletedKeys, ...parsed.deletedKeys])].slice(-500);
+        }
+        const edits = parsed.edits && typeof parsed.edits === "object" ? parsed.edits : {};
+        records.forEach(r => {
+          const e = edits[r.id];
+          if (e && e.userEdited) {
+            if (e.status) r.status = e.status;
+            r.pinned = Boolean(e.pinned);
+            if (e.statusUpdatedAt) r.statusUpdatedAt = e.statusUpdatedAt;
+            r.userEdited = true;
+          }
+        });
+      } catch (_err) {}
+    }
+
     function loadInitialData() {
       records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r)).map(r => ({ ...r }));
+      applyLocalEditsSnapshot();
       sanitizeLegacyMilestoneRecords(records);
       consolidateDuplicateRecordsByPriority();
       autoExpireClosedPendingRecords();
@@ -4000,6 +4060,7 @@
     }
 
     function persistData() {
+      saveLocalEditsSnapshot();
       renderStorageCapacityIndicator();
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
@@ -4326,11 +4387,42 @@
       });
     }
 
+    function openRecordGoogleCalendar(event, id) {
+      if (event) event.stopPropagation();
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      const isUpcomingPending = rec.status === "Pending" && getDaysRemaining(rec.deadline) !== null && getDaysRemaining(rec.deadline) >= 0;
+      const dateStr = isUpcomingPending ? rec.deadline : (hasClearedCardField(rec.exam) ? rec.exam : rec.deadline);
+      const parsed = parseIndianDate(dateStr);
+      if (!parsed || Number.isNaN(parsed.getTime())) {
+        showToast("No valid date available to add to Calendar.");
+        return;
+      }
+      const pad = n => String(n).padStart(2, "0");
+      const startIso = `${parsed.getFullYear()}${pad(parsed.getMonth() + 1)}${pad(parsed.getDate())}`;
+      const nextDay = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate() + 1);
+      const endIso = `${nextDay.getFullYear()}${pad(nextDay.getMonth() + 1)}${pad(nextDay.getDate())}`;
+      const cleanTitle = formatCleanDisplayTitle(rec.title, rec);
+      const label = isUpcomingPending ? "Last Date" : (hasClearedCardField(rec.exam) ? "Exam Date" : "Important Date");
+      const eventTitle = `${cleanTitle} (${label})`;
+      const link = rec.applyUrl || rec.detailsUrl || "";
+      const details = `${label}: ${dateStr}${link ? `\nLink: ${link}` : ""}\nAdded via Recruitment Diary`;
+      const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startIso}/${endIso}&details=${encodeURIComponent(details)}`;
+      const tmpA = document.createElement("a");
+      tmpA.href = calUrl;
+      tmpA.target = "_blank";
+      tmpA.rel = "noopener noreferrer";
+      document.body.appendChild(tmpA);
+      tmpA.click();
+      tmpA.remove();
+    }
+
     function togglePinRecord(id) {
       const idx = records.findIndex(r => r.id === id);
       if (idx === -1) return;
       records[idx].pinned = !records[idx].pinned;
       records[idx].userEdited = true;
+      dirtyRecordIds.add(id);
       persistData();
       recordTimeVersionSnapshot(`${records[idx].pinned ? "Pinned" : "Unpinned"}: ${normalizeRecruitmentTitle(records[idx].title).slice(0, 26)}`);
       renderApp();
@@ -5141,12 +5233,15 @@
         return `<span data-deadline-ts="${endMs}" class="rd-live-countdown px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tabular-nums bg-rose-600 text-white animate-pulse">TODAY ${formatted}</span>`;
       }
       if (days === 1) {
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-200">1 DAY LEFT</span>`;
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-500 text-slate-950">1 DAY LEFT</span>`;
       }
-      if (days <= 7) {
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-200">${days} DAYS LEFT</span>`;
+      if (days === 2) {
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-purple-600 text-white">2 DAYS LEFT</span>`;
       }
-      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">${days} DAYS LEFT</span>`;
+      if (days === 3) {
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-teal-600 text-white">3 DAYS LEFT</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-sky-600 text-white">${days} DAYS LEFT</span>`;
     }
 
     let activeQuickMenuRecordId = null;
@@ -5708,6 +5803,18 @@
                 ${topRightTimer}
                 <button
                   type="button"
+                  onclick="openRecordGoogleCalendar(event, '${rec.id}')"
+                  data-tip="Add to Calendar"
+                  aria-label="Add ${escapeHtml(rec.title)} to Google Calendar"
+                  class="w-6 h-6 rounded-lg border flex items-center justify-center transition bg-white/85 hover:bg-indigo-50 dark:bg-slate-800/85 dark:hover:bg-slate-700 text-slate-500 hover:text-indigo-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-700"
+                >
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
                   onclick="togglePinRecord('${rec.id}')"
                   data-tip="${rec.pinned ? "Unpin" : "Pin Top"}"
                   aria-label="${rec.pinned ? "Unpin" : "Pin"} ${escapeHtml(rec.title)}"
@@ -5969,6 +6076,7 @@
         records[idx].pinned = false;
       }
       records[idx].userEdited = true;
+      dirtyRecordIds.add(id);
       persistData();
       logActivity(`Status → ${newStatus}`, normalizeRecruitmentTitle(records[idx].title).slice(0, 48));
       recordTimeVersionSnapshot(`Status → ${newStatus}: ${normalizeRecruitmentTitle(records[idx].title).slice(0, 24)}`);
@@ -7574,7 +7682,11 @@
       try {
         setCloudSyncBadge("Syncing...", true);
         const uid = currentCloudUser.id;
-        const rows = records.map(r => ({
+        const targetRecords = (forceFullCloudUpsert || dirtyRecordIds.size === 0)
+          ? (forceFullCloudUpsert ? records : [])
+          : records.filter(r => dirtyRecordIds.has(r.id));
+        const sentIds = targetRecords.map(r => r.id);
+        const rows = targetRecords.map(r => ({
           user_id: uid,
           record_id: String(r.id),
           title: String(r.title || ""),
@@ -7600,6 +7712,8 @@
         if (rows.length > 0) {
           const { error: appsErr } = await client.from("user_applications").upsert(rows, { onConflict: "user_id,record_id" });
           if (appsErr) throw appsErr;
+          sentIds.forEach(rid => dirtyRecordIds.delete(rid));
+          forceFullCloudUpsert = false;
         }
         const { error: stateErr } = await client.from("user_diary_state").upsert({
           user_id: uid,

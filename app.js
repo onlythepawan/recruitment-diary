@@ -3902,7 +3902,7 @@
           .trim()
           .replace(/\b(?:ITI|Diploma|Eligible)\b/gi, "")
           .replace(/\bB\.?E\.(?=\s|$|[\/,+&)])|\bB\.?E\b/gi, "")
-          .replace(/\bCS\s*\/\s*IT\b/gi, "CS")
+          .replace(/\bCS\s*(?:[\/,&+]|\band\b|\s)\s*IT\b/gi, "CS")
           .replace(/\b(?:Data\s+Science(?:\s*(?:&|and)\s*Artificial\s+Intelligence)?|Artificial\s+Intelligence|M\.?Sc\.?\s*Data\s*Science)\b/gi, "B.Tech DA")
           .replace(/\bB\.?Tech\s+B\.?Tech\b/gi, "B.TECH")
           .replace(/\bB\.?Tech\b/gi, "B.TECH")
@@ -3937,10 +3937,10 @@
             const parts = finalClean.split(/\s*\/\s*/).map(p => p.trim()).filter(Boolean);
             if (parts.length > 1) {
               parts.sort((a, b) => getEduRank(a) - getEduRank(b));
-              return parts.join(" / ");
+              return parts.join(" / ").toUpperCase();
             }
           }
-          return finalClean;
+          return finalClean.toUpperCase();
         }
       }
       const text = `${(rec && rec.title) || ""} ${(rec && rec.remarks) || ""}`.toLowerCase();

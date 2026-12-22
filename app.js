@@ -4627,8 +4627,12 @@
       return sortRecordsSmart(filtered);
     }
 
-    function navigateTo(tabKey, preserveFilters = false) {
+    function navigateTo(tabKey, preserveFilters = false, fromPopState = false) {
+      const prevTab = currentTab;
       currentTab = tabKey;
+      try {
+        sessionStorage.setItem("rd_active_tab", tabKey);
+      } catch (_e) {}
 
       if (!preserveFilters && isAutoSingleSearchActive) {
         const searchEl = document.getElementById("global-search");
@@ -4665,11 +4669,9 @@
       }
 
       syncActiveTabHighlight(tabKey);
-      if (typeof window !== "undefined" && window.__RD_BOOTED__ && window.history && typeof window.history.pushState === "function" && tabKey !== "dashboard") {
+      if (!fromPopState && typeof window !== "undefined" && window.__RD_BOOTED__ && window.history && typeof window.history.pushState === "function" && prevTab !== tabKey) {
         try {
-          if (!window.history.state || !window.history.state.rdTab) {
-            window.history.pushState({ rdTab: tabKey }, "");
-          }
+          window.history.pushState({ rdTab: tabKey }, "");
         } catch (_e) {}
       }
 
@@ -7009,7 +7011,7 @@
       });
 
       if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-        window.addEventListener("popstate", () => {
+        window.addEventListener("popstate", (event) => {
           if (suppressNextHistoryBack) {
             suppressNextHistoryBack = false;
             return;
@@ -7021,15 +7023,18 @@
             return;
           }
           const searchEl = document.getElementById("global-search");
-          if ((searchEl && searchEl.value.trim()) || quickChipFilter !== "ALL" || quickTrackFilter !== "ALL") {
+          if (isAutoSingleSearchActive || (searchEl && searchEl.value.trim()) || quickChipFilter !== "ALL" || quickTrackFilter !== "ALL") {
             if (searchEl) searchEl.value = "";
+            isAutoSingleSearchActive = false;
             quickChipFilter = "ALL";
             quickTrackFilter = "ALL";
-            renderApp();
+            const targetTab = (event && event.state && event.state.rdTab) ? event.state.rdTab : currentTab;
+            navigateTo(targetTab, false, true);
             return;
           }
-          if (typeof currentTab !== "undefined" && currentTab !== "dashboard") {
-            navigateTo("dashboard");
+          const prevTab = (event && event.state && event.state.rdTab) ? event.state.rdTab : "dashboard";
+          if (typeof currentTab !== "undefined" && currentTab !== prevTab) {
+            navigateTo(prevTab, false, true);
           }
         });
       }

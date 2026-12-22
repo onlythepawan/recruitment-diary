@@ -3655,6 +3655,11 @@
       if (statusEl) statusEl.value = "ALL";
 
       renderMonthPills();
+      if (typeof window !== "undefined" && window.history && typeof window.history.pushState === "function") {
+        try {
+          window.history.pushState({ rdSingleSearch: true }, "");
+        } catch (_e) {}
+      }
       navigateTo("dashboard", true);
 
       setTimeout(() => {
@@ -4621,6 +4626,11 @@
 
     function navigateTo(tabKey, preserveFilters = false) {
       currentTab = tabKey;
+
+      if (!preserveFilters) {
+        const searchEl = document.getElementById("global-search");
+        if (searchEl && searchEl.value) searchEl.value = "";
+      }
 
       if (tabKey === "dashboard" && !preserveFilters) {
         quickChipFilter = "ALL";
@@ -7004,6 +7014,14 @@
           if (hasAnyAppBackCloseableOverlay()) {
             closeTopMostAppOverlay();
             if (hasAnyAppBackCloseableOverlay()) syncOverlayHistoryState();
+            return;
+          }
+          const searchEl = document.getElementById("global-search");
+          if ((searchEl && searchEl.value.trim()) || quickChipFilter !== "ALL" || quickTrackFilter !== "ALL") {
+            if (searchEl) searchEl.value = "";
+            quickChipFilter = "ALL";
+            quickTrackFilter = "ALL";
+            renderApp();
             return;
           }
           if (typeof currentTab !== "undefined" && currentTab !== "dashboard") {

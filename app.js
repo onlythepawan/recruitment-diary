@@ -3642,10 +3642,10 @@
           const cardEl = document.getElementById(`rec-card-${targetRec.id}`);
           if (cardEl) {
             cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
-            cardEl.classList.add("ring-2", "ring-indigo-500", "scale-[1.01]");
+            cardEl.classList.add("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
             setTimeout(() => {
-              cardEl.classList.remove("ring-2", "ring-indigo-500", "scale-[1.01]");
-            }, 2400);
+              cardEl.classList.remove("ring-4", "ring-indigo-500", "scale-[1.01]", "shadow-[0_0_28px_rgba(99,102,241,0.7)]");
+            }, 3000);
           }
         }, 80);
       } catch (err) {

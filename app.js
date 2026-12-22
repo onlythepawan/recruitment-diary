@@ -4710,6 +4710,7 @@
           "SARKARI NETWORK",
           "SARKARI RESULT CM",
           "SARKARI ROJGAR",
+          "CAREERPOWER",
           "SARKARI HUB",
           "ADDA247",
           "MADE EASY"

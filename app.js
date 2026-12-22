@@ -53,22 +53,15 @@
         }
       }
 
-      // Detect canonical type label
+      // Canonical type: ONLY Admission or Recruitment (since top tag already displays ADMIT CARD / EXAM / ANSWER KEY / RESULT!)
       const isAdmission = (rec && rec.category === "ADMISSION") || /\badmission\b/i.test(clean);
-      let typeLabel = "Recruitment";
-      if (/\bsyllabus\b/i.test(clean)) typeLabel = "Syllabus";
-      else if (/\bresult|merit\s*list|scorecard\b/i.test(clean)) typeLabel = "Result";
-      else if (/\badmit\s*card|hall\s*ticket\b/i.test(clean)) typeLabel = "Admit Card";
-      else if (/\banswer\s*key\b/i.test(clean)) typeLabel = "Answer Key";
-      else if (isAdmission) typeLabel = "Admission";
-      else if (/\bexam\s*date\s*sheet|time\s*table|datesheet|schedule\b/i.test(clean)) typeLabel = "Exam Schedule";
-      else if (/\bnotes?\b/i.test(clean)) typeLabel = "Notes";
+      const typeLabel = isAdmission ? "Admission" : "Recruitment";
 
-      // Remove scattered type words & year from core name so we format strictly as: <Name> <Type> <Year>
+      // Remove scattered type/milestone/noise words & year from core name so we format strictly as: <Name> <Recruitment|Admission> <Year>
       let core = clean
         .replace(/\b202[4-9](?:\s*[-–]\s*\d{2,4})?\b/g, " ")
         .replace(/\s*(?:[-–—]\s*)?\b(?:last\s+date\s+today|closing\s+today|closing\s+soon|last\s+date\s+extended|date\s+extended|today\s+last\s+date|apply\s+now|apply\s+online)\b/gi, " ")
-        .replace(/\b(?:recruitment|online\s+form|notification|vacancy|vacancies|admission|syllabus|result|merit\s*list|scorecard|admit\s*card|hall\s*ticket|answer\s*key|exam\s*date\s*sheet|time\s*table|datesheet|schedule|notes|out|form)\b/gi, " ")
+        .replace(/\b(?:recruitment|online\s+form|notification|vacancy|vacancies|admission|syllabus|final\s+notice|short\s+notice|notice|result|merit\s*list|scorecard|admit\s*card|hall\s*ticket|answer\s*key|exam\s*date\s*sheet|time\s*table|datesheet|schedule|examination|released|release|exam|notes|out|form)\b/gi, " ")
         .replace(/[\s,:\-–—]+$/g, "")
         .replace(/\s{2,}/g, " ")
         .trim();
@@ -6524,7 +6517,7 @@
                 `}
               </div>
             </div>
-            <div class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug mb-1.5 tracking-tight">${escapeHtml(normalizeRecruitmentTitle(n.title))}</div>
+            <div class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug mb-1.5 tracking-tight">${escapeHtml(formatCleanDisplayTitle(n.title, linkedForColor))}</div>
             <div class="space-y-1.5 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
               ${structuredLinesHtml}
               <div class="flex items-center justify-between gap-2 pt-0.5 text-[9.5px] font-semibold uppercase tracking-wide">

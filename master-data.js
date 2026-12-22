@@ -3097,7 +3097,7 @@ var MASTER_RECORDS = [
               "start": "02/09/2026",
               "deadline": "26/09/2026",
               "deadlineTime": "11:59 PM",
-              "exam": "06/02/2027 (CS: 06-07 Feb)",
+              "exam": "06/02/2027 (CS: 06-07 Feb, DA: 14 Feb)",
               "resultDate": "19/03/2027 (Official)",
               "fees": "₹2000 / ₹1000",
               "vacancy": "-",
@@ -3107,7 +3107,7 @@ var MASTER_RECORDS = [
               "videoUrl": "https://www.youtube.com/results?search_query=GATE+2027+Branch+Wise+Exam+Dates+CS+Schedule",
               "detailsUrl": "https://sarkarinetwork.com/gate-2027/",
               "applyUrl": "https://gate2027.iitm.ac.in/examination_schedule",
-              "remarks": "Branch-Wise Datesheet Out (14/12) — CS1/CS2 on 06/02, CS3 on 07/02/2027 | Result: 19/03/2027",
+              "remarks": "Branch-Wise Datesheet Out (14/12) — CS1/CS2 on 06/02, CS3 on 07/02, DA1/DA2 on 14/02/2027 | Result: 19/03/2027",
               "linkVerified": true,
               "experience": "Fresher"
             },

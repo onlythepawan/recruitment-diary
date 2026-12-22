@@ -7017,6 +7017,21 @@
       });
 
       if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        let manualSearchHistoryPushed = false;
+        const gsEl = document.getElementById("global-search");
+        if (gsEl) {
+          gsEl.addEventListener("input", () => {
+            const hasText = Boolean(gsEl.value && gsEl.value.trim());
+            if (hasText && !manualSearchHistoryPushed && !isAutoSingleSearchActive) {
+              manualSearchHistoryPushed = true;
+              try {
+                window.history.pushState({ rdTab: currentTab, rdManualSearch: true }, "");
+              } catch (_e) {}
+            } else if (!hasText) {
+              manualSearchHistoryPushed = false;
+            }
+          });
+        }
         window.addEventListener("popstate", (event) => {
           if (suppressNextHistoryBack) {
             suppressNextHistoryBack = false;
@@ -7032,6 +7047,7 @@
           if (isAutoSingleSearchActive || (searchEl && searchEl.value.trim()) || quickChipFilter !== "ALL" || quickTrackFilter !== "ALL") {
             if (searchEl) searchEl.value = "";
             isAutoSingleSearchActive = false;
+            manualSearchHistoryPushed = false;
             quickChipFilter = "ALL";
             quickTrackFilter = "ALL";
             const targetTab = (event && event.state && event.state.rdTab) ? event.state.rdTab : currentTab;

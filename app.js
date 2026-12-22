@@ -3907,6 +3907,8 @@
           .replace(/\bany\s+(graduat(?:e|ion))\b/gi, "$1")
           .replace(/\bCS\s*(?:[\/,&+]|\band\b|\s)\s*IT\b/gi, "CS")
           .replace(/\bB\.?Tech\s+IT\b/gi, "B.TECH CS")
+          .replace(/\bB\.?Tech\s*\(\s*CS\s*\)/gi, "B.TECH CS")
+          .replace(/\bB\.?Tech\s*\(\s*DA\s*\)/gi, "B.TECH DA")
           .replace(/\b(?:Data\s+Science(?:\s*(?:&|and)\s*Artificial\s+Intelligence)?|Artificial\s+Intelligence|M\.?Sc\.?\s*Data\s*Science)\b/gi, "B.Tech DA")
           .replace(/\bB\.?Tech\s+B\.?Tech\b/gi, "B.TECH")
           .replace(/\bB\.?Tech\b/gi, "B.TECH")

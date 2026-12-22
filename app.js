@@ -5813,11 +5813,13 @@
                     <span>${highlightCardSentenceKeywords(item.summary)}</span>
                   </p>
                   ${linked ? `
-                    <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-medium text-slate-600 dark:text-slate-300">
-                      ${hasClearedCardField(linked.deadline) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Deadline: ${highlightCardSentenceKeywords(linked.deadline)}</span>` : ""}
-                      ${hasClearedCardField(linked.exam) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Exam: ${highlightCardSentenceKeywords(linked.exam)}</span>` : ""}
-                      ${hasClearedCardField(linked.resultDate) ? `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Result: ${highlightCardSentenceKeywords(linked.resultDate)}</span>` : ""}
-                      <span class="ml-auto px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">Status: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.status)}</strong></span>
+                    <div class="flex items-end justify-between gap-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70">
+                      <ul class="space-y-1 min-w-0">
+                        ${hasClearedCardField(linked.deadline) ? `<li class="flex items-baseline gap-1.5 text-[10.5px] font-medium leading-relaxed text-slate-700 dark:text-slate-200"><span class="text-indigo-500 dark:text-indigo-300 font-semibold shrink-0">•</span><span><span class="font-semibold text-slate-600 dark:text-slate-300">Closing Date:</span> ${highlightCardSentenceKeywords(linked.deadline)}</span></li>` : ""}
+                        ${hasClearedCardField(linked.exam) ? `<li class="flex items-baseline gap-1.5 text-[10.5px] font-medium leading-relaxed text-slate-700 dark:text-slate-200"><span class="text-indigo-500 dark:text-indigo-300 font-semibold shrink-0">•</span><span><span class="font-semibold text-slate-600 dark:text-slate-300">Exam Date:</span> ${highlightCardSentenceKeywords(linked.exam)}</span></li>` : ""}
+                        ${hasClearedCardField(linked.resultDate) ? `<li class="flex items-baseline gap-1.5 text-[10.5px] font-medium leading-relaxed text-slate-700 dark:text-slate-200"><span class="text-indigo-500 dark:text-indigo-300 font-semibold shrink-0">•</span><span><span class="font-semibold text-slate-600 dark:text-slate-300">Result Date:</span> ${highlightCardSentenceKeywords(linked.resultDate)}</span></li>` : ""}
+                      </ul>
+                      <span class="ml-auto shrink-0 text-[10px] font-medium text-slate-600 dark:text-slate-300">Status: <strong class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(linked.status)}</strong></span>
                     </div>
                   ` : ""}
                 </div>

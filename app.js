@@ -4537,7 +4537,7 @@
       currentTab = "dashboard";
       const statusSelect = document.getElementById("filter-status");
       if (statusSelect) statusSelect.value = statusValue;
-      navigateTo("dashboard");
+      navigateTo(currentTab || "dashboard", false, true);
     }
 
     function getDynamicSectionHeading(tabKey) {
@@ -7229,7 +7229,7 @@
       if (isOnlineHttp) {
         isInitialNotifSyncPending = true;
       }
-      navigateTo("dashboard");
+      navigateTo(currentTab || "dashboard", false, true);
       runtimeDiagnostics.bootMs = ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - runtimeDiagnostics.bootStartMs;
       renderSystemHealthUi();
       window.__RD_BOOTED__ = true;

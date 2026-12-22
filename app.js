@@ -3862,7 +3862,14 @@
 
     function getEligibilityLabel(rec) {
       if (rec && rec.eligibility && rec.eligibility.trim().length > 0) {
-        return rec.eligibility.trim().replace(/\s*\/\s*MCA\b/gi, "").replace(/\bMCA\s*\/\s*/gi, "").trim();
+        const cleaned = rec.eligibility
+          .trim()
+          .replace(/\b(?:MCA|ITI|Diploma)\b/gi, "")
+          .replace(/\s*\/\s*(?:\/\s*)+/g, " / ")
+          .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+        if (cleaned) return cleaned;
       }
       const text = `${(rec && rec.title) || ""} ${(rec && rec.remarks) || ""}`.toLowerCase();
       const sel = `${(rec && rec.selection) || ""}`.toUpperCase();

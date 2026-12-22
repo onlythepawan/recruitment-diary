@@ -2780,9 +2780,10 @@
       const milestoneType = incomingItem.incomingMilestoneType || detectLifecycleMilestoneType(incomingTitle);
       let updateTag = "NEW UPDATE";
       const closeInfo = formatDeadlineWithTime(existingRec);
+      const hasValidClose = closeInfo && !/^(?:-|–|—|n\/?a|tba|soon|closed\s*\(past\))$/i.test(String(closeInfo).trim());
       let lines = [
-        `Latest Change: ${incomingTitle} has been updated${closeInfo && !/^(soon|closed\s*\(past\))$/i.test(closeInfo) ? ` with closing date ${closeInfo}` : ""}. Please check the latest recruitment notice.`,
-        ...(closeInfo && !/^(soon|closed\s*\(past\))$/i.test(closeInfo) ? [`Closing Date: ${closeInfo}`] : [])
+        `Latest Change: ${incomingTitle} has been updated${hasValidClose ? ` with closing date ${closeInfo}` : ""}. Please check the latest recruitment notice.`,
+        ...(hasValidClose ? [`Closing Date: ${closeInfo}`] : [])
       ];
 
       if (milestoneType === "ADMIT_CARD" || /admit\s*card|hall\s*ticket|call\s*letter/i.test(lower)) {
@@ -6364,6 +6365,7 @@
             .replace(/\b(?:via|on|from)\s+(?:made\s*easy|testbook|adda247|bankersadda|sarkari\s*network|sarkari\s*result)\b/gi, "")
             .replace(/\b(?:advt|advertisement|cen|post\s*code|notification\s*no\.?)\s*(?:no\.?|number)?\s*[:#-]?\s*[a-z0-9/().-]+/gi, "")
             .replace(/\(\s*(?:advt|cen|post\s*code)[^)]*\)/gi, "")
+            .replace(/\s+with\s+closing\s+date\s+(?:-|–|—|n\/?a|tba|soon)\s*(?=[.,;]|$)/gi, "")
             .replace(/\s*[—-]\s*$/g, "")
             .trim()
           )

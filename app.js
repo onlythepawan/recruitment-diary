@@ -5951,7 +5951,7 @@
               </h3>
             </div>
 
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] mb-2.5">
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] mb-2.5 uppercase">
               <div class="px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-indigo-100/60 dark:border-slate-800/70">
                 <span class="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5">Deadline</span>
                 <span class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 leading-snug block truncate">${escapeHtml(formatDeadlineWithTime(rec))}</span>

@@ -439,6 +439,14 @@ async function runAutoFetch() {
         remarks: `Auto-Verified via GitHub Sync (${portal.name}) on ${todayStr}`
       };
 
+      const hasValidField = (v) => {
+        const s = String(v || "").trim();
+        return Boolean(s && !/^(?:-|–|—|n\/?a|na|tba|soon|unknown|none|null|not\s*(?:disclosed|available|specified)|0+)$/i.test(s));
+      };
+      if (!newCard.resultFlag && !newCard.admitCardFlag && !newCard.answerKeyFlag && !hasValidField(newCard.deadline) && !hasValidField(newCard.exam) && !hasValidField(newCard.resultDate)) {
+        continue;
+      }
+
       if (!byId.has(newCard.id) && !byUrl.has(newCard.detailsUrl.toLowerCase())) {
         newRecords.push(newCard);
         workingDirectLinks[newCard.id] = {

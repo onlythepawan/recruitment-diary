@@ -3655,7 +3655,7 @@
       if (statusEl) statusEl.value = "ALL";
 
       renderMonthPills();
-      navigateTo("dashboard");
+      navigateTo("dashboard", true);
 
       setTimeout(() => {
         let cardEl = document.getElementById(`rec-card-${targetRec.id}`);
@@ -4620,10 +4620,10 @@
       return sortRecordsSmart(filtered);
     }
 
-    function navigateTo(tabKey) {
+    function navigateTo(tabKey, preserveFilters = false) {
       currentTab = tabKey;
 
-      if (tabKey === "dashboard") {
+      if (tabKey === "dashboard" && !preserveFilters) {
         quickChipFilter = "ALL";
         quickTrackFilter = "ALL";
       } else if (tabKey === "jobs" && quickChipFilter === "ADMISSION") {

@@ -3604,7 +3604,7 @@
         if (drawerEl) drawerEl.classList.add("hidden");
         syncBackgroundScrollLock();
 
-        const targetRec = records.find(r => r.id === item.recordId);
+        const targetRec = records.find(r => r.id === item.recordId) || findMatchingExistingApplication(item.title, records);
         if (!targetRec) {
           if (item.url) {
             const tmpA = document.createElement("a");

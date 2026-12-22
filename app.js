@@ -2615,10 +2615,47 @@
     }
 
     // ==================== SMART NOTIFICATION & EXISTING-APPLICATION MATCHING ====================
+    const READ_NOTIFS_STORAGE_KEY = "rd_read_notif_ids_v1";
+
+    function loadReadNotifIdSet() {
+      try {
+        const raw = localStorage.getItem(READ_NOTIFS_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_e) {
+        return new Set();
+      }
+    }
+
+    function saveReadNotifIdSet(readSet) {
+      try {
+        localStorage.setItem(READ_NOTIFS_STORAGE_KEY, JSON.stringify(Array.from(readSet).slice(-500)));
+      } catch (_e) {}
+    }
+
     function loadNotificationsState() {
+      try {
+        const rawActive = localStorage.getItem(NOTIFICATIONS_STORAGE_KEY);
+        const parsedActive = rawActive ? JSON.parse(rawActive) : null;
+        if (Array.isArray(parsedActive)) appNotifications = parsedActive;
+
+        const rawArch = localStorage.getItem(ARCHIVED_NOTIFS_STORAGE_KEY);
+        const parsedArch = rawArch ? JSON.parse(rawArch) : null;
+        if (Array.isArray(parsedArch)) archivedNotifications = parsedArch;
+
+        const rawDismissed = localStorage.getItem(DISMISSED_NOTIFS_STORAGE_KEY);
+        const parsedDismissed = rawDismissed ? JSON.parse(rawDismissed) : null;
+        if (Array.isArray(parsedDismissed)) dismissedNotificationIds = parsedDismissed;
+      } catch (_e) {}
+
       if (!Array.isArray(appNotifications)) appNotifications = [];
       if (!Array.isArray(archivedNotifications)) archivedNotifications = [];
       if (!Array.isArray(dismissedNotificationIds)) dismissedNotificationIds = [];
+
+      const readSet = loadReadNotifIdSet();
+      appNotifications.forEach(n => {
+        if (n && readSet.has(n.id)) n.read = true;
+      });
     }
 
     function trimNotificationStorage() {
@@ -2636,6 +2673,16 @@
 
     function persistNotificationsState() {
       trimNotificationStorage();
+      try {
+        const readSet = loadReadNotifIdSet();
+        appNotifications.forEach(n => {
+          if (n && n.read && n.id) readSet.add(n.id);
+        });
+        saveReadNotifIdSet(readSet);
+        localStorage.setItem(NOTIFICATIONS_STORAGE_KEY, JSON.stringify(appNotifications));
+        localStorage.setItem(ARCHIVED_NOTIFS_STORAGE_KEY, JSON.stringify(archivedNotifications));
+        localStorage.setItem(DISMISSED_NOTIFS_STORAGE_KEY, JSON.stringify(dismissedNotificationIds));
+      } catch (_e) {}
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 

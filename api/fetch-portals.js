@@ -4,6 +4,14 @@
 
 const PORTAL_ENDPOINTS = [
   {
+    name: "CAREERPOWER",
+    url: "https://www.careerpower.in/government-jobs.html",
+    wpApi: "https://www.careerpower.in/blog/wp-json/wp/v2/posts?per_page=15",
+    mode: "wp",
+    allowedHosts: ["careerpower.in", "www.careerpower.in"],
+    rejectPathRe: /^\/(government-jobs\.html|blog\/?$|blog\/category\/|blog\/tag\/|privacy|contact|about|disclaimer|terms)/i
+  },
+  {
     name: "SARKARI NETWORK",
     url: "https://sarkarinetwork.com/todays-updates/",
     wpApi: "https://sarkarinetwork.com/wp-json/wp/v2/posts?per_page=15",

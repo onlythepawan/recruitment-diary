@@ -251,6 +251,7 @@
     const ALL_MONTHS = ["ALL", "JAN27", "DEC26", "NOV26", "OCT26", "SEP26", "AUG26", "JUL26", "MAY26", "APR26", "MAR26", "FEB26", "JAN26"];
 
     const PORTAL_PRIORITY_ORDER = [
+      "CAREERPOWER",
       "SARKARI NETWORK",
       "SARKARI RESULT CM",
       "SARKARI ROJGAR",
@@ -294,6 +295,13 @@
         name: "SARKARI HUB",
         url: "https://sarkarihub.net/",
         wpApi: "https://sarkarihub.net/wp-json/wp/v2/posts?per_page=12",
+        stream: "NON-TECH",
+        locked: true
+      },
+      {
+        name: "CAREERPOWER",
+        url: "https://www.careerpower.in/government-jobs.html",
+        wpApi: "https://www.careerpower.in/blog/wp-json/wp/v2/posts?per_page=12",
         stream: "NON-TECH",
         locked: true
       },

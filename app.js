@@ -780,6 +780,10 @@
     function renderQuickFilterChipsBar() {
       const bar = document.getElementById("quick-filter-chips-bar");
       if (!bar) return;
+      const mkBtnCls = (active) => active
+        ? "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+        : "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700";
+
       const isNews = currentTab === "results";
       if (isNews) {
         const newsItems = [
@@ -792,18 +796,10 @@
         ];
         bar.innerHTML = newsItems.map(it => {
           const active = newsChipFilter === it.id;
-          return `<button type="button" onclick="setNewsChipFilter('${it.id}')" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 ${
-            active
-              ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-              : "bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border-indigo-100/90 dark:border-slate-700"
-          }">${escapeHtml(it.label)}</button>`;
+          return `<button type="button" onclick="setNewsChipFilter('${it.id}')" class="${mkBtnCls(active)}">${escapeHtml(it.label)}</button>`;
         }).join("");
         return;
       }
-
-      const mkBtnCls = (active) => active
-        ? "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-        : "px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-tight border transition whitespace-nowrap shrink-0 bg-white/90 hover:bg-indigo-50 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-indigo-100/90 dark:border-slate-700";
 
       const allActive = quickChipFilter === "ALL" && quickTrackFilter === "ALL";
       bar.innerHTML = `

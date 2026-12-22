@@ -3866,6 +3866,8 @@
           .trim()
           .replace(/\b(?:ITI|Diploma|Eligible)\b/gi, "")
           .replace(/\bCS\s*\/\s*IT\b/gi, "CS")
+          .replace(/\b(?:Data\s+Science(?:\s*(?:&|and)\s*Artificial\s+Intelligence)?|Artificial\s+Intelligence|M\.?Sc\.?\s*Data\s*Science)\b/gi, "B.Tech DA")
+          .replace(/\bB\.?Tech\s+B\.?Tech\b/gi, "B.Tech")
           .replace(/\s*\/\s*(?:\/\s*)+/g, " / ")
           .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
           .replace(/\s{2,}/g, " ")

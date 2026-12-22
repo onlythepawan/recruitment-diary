@@ -3864,7 +3864,7 @@
       if (rec && rec.eligibility && rec.eligibility.trim().length > 0) {
         const cleaned = rec.eligibility
           .trim()
-          .replace(/\b(?:MCA|ITI|Diploma)\b/gi, "")
+          .replace(/\b(?:ITI|Diploma)\b/gi, "")
           .replace(/\s*\/\s*(?:\/\s*)+/g, " / ")
           .replace(/^[\s/,+&]+|[\s/,+&]+$/g, "")
           .replace(/\s{2,}/g, " ")

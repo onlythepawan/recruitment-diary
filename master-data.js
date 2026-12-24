@@ -1,6 +1,35 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-s3hot1",
+              "title": "HPPSC Allied Services Recruitment 2026 Notification Out for 52 Posts - Eligibility, Syllabus & Apply Online",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "22/12/2026",
+              "deadline": "18/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "52 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-24T01:53:39",
+              "publishedAtLabel": "24 Dec 2026, 07:23 am",
+              "addedAt": 1798076299796,
+              "addedDate": "24 Dec",
+              "addedTime": "07:08 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=HPPSC%20Allied%20Services%20Recruitment%202026%20Notification%20Out%20for%2052%20Posts%20-%20Eligibility%2C%20Syllabus%20%26%20Apply%20Online",
+              "detailsUrl": "https://sarkarirojgar.com.in/hppsc-allied-services-recruitment-2026/",
+              "applyUrl": "https://hppsconline.hp.gov.in/HPPSC/ApplicantRegistration/Home/Login",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 24/12/2026"
+            },
+            {
               "id": "live-jbohrm",
               "title": "HPRCA Assistant Craft Instructor Online Form",
               "month": "DEC26",
@@ -5699,9 +5728,92 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkariresult.com.cm/up-saharanpur-ecce-educator-2026/",
               "applyUrl": "https://sewayojan.up.nic.in/",
               "videoUrl": "https://www.youtube.com/results?search_query=UP%20Saharanpur%20ECCE%20Educator%20Online%20Form%202026"
+            },
+            "live-s3hot1": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/hppsc-allied-services-recruitment-2026/",
+              "applyUrl": "https://hppsconline.hp.gov.in/HPPSC/ApplicantRegistration/Home/Login",
+              "videoUrl": "https://www.youtube.com/results?search_query=HPPSC%20Allied%20Services%20Recruitment%202026%20Notification%20Out%20for%2052%20Posts%20-%20Eligibility%2C%20Syllabus%20%26%20Apply%20Online"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798076299803,
+              "date": "24 Dec",
+              "time": "07:08 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798076299802,
+              "date": "24 Dec",
+              "time": "07:08 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798076299801,
+              "date": "24 Dec",
+              "time": "07:08 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 1,
+              "updated": 0,
+              "detail": "25 scanned, +1 new, ~0 updated"
+            },
+            {
+              "ts": 1798076299800,
+              "date": "24 Dec",
+              "time": "07:08 AM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798076299799,
+              "date": "24 Dec",
+              "time": "07:08 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798076299798,
+              "date": "24 Dec",
+              "time": "07:08 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798076299797,
+              "date": "24 Dec",
+              "time": "07:08 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798053159357,
               "date": "24 Dec",
@@ -6020,82 +6132,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 1,
               "detail": "14 scanned, +0 new, ~1 updated"
-            },
-            {
-              "ts": 1797935745826,
-              "date": "22 Dec",
-              "time": "04:05 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 3,
-              "updated": 1,
-              "detail": "14 scanned, +3 new, ~1 updated"
-            },
-            {
-              "ts": 1797935745825,
-              "date": "22 Dec",
-              "time": "04:05 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797935745824,
-              "date": "22 Dec",
-              "time": "04:05 PM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797935745823,
-              "date": "22 Dec",
-              "time": "04:05 PM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1797935745822,
-              "date": "22 Dec",
-              "time": "04:05 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797907650018,
-              "date": "22 Dec",
-              "time": "08:17 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 13,
-              "added": 0,
-              "updated": 0,
-              "detail": "13 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1797907650017,
-              "date": "22 Dec",
-              "time": "08:17 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 13,
-              "added": 0,
-              "updated": 0,
-              "detail": "13 scanned, +0 new, ~0 updated"
             }
           ];

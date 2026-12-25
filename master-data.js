@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-gnunps",
+              "title": "CSIR-NEIST Technician Vacancy Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "28/12/2026",
+              "deadline": "26/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "₹500 / ₹0",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-25T20:03:41",
+              "publishedAtLabel": "26 Dec 2026, 01:33 am",
+              "addedAt": 1798224842580,
+              "addedDate": "26 Dec",
+              "addedTime": "12:24 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=CSIR-NEIST%20Technician%20Vacancy%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/csir-neist-technician-recruitment-2026/",
+              "applyUrl": "https://www.neist.res.in/notification",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 26/12/2026"
+            },
+            {
+              "id": "live-1wlyv1j",
+              "title": "MPPSC State Forest Service 2027 Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "26/12/2026",
+              "deadline": "-",
+              "deadlineTime": "-",
+              "exam": "07/02/2027",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "08 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-25T18:50:57",
+              "publishedAtLabel": "26 Dec 2026, 12:20 am",
+              "addedAt": 1798224842580,
+              "addedDate": "26 Dec",
+              "addedTime": "12:24 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=MPPSC%20State%20Forest%20Service%202027%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/mppsc-state-forest-service-exam-2027/",
+              "applyUrl": "https://mppsc.mp.gov.in/Advertisement",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 26/12/2026"
+            },
+            {
               "id": "live-1b02ols",
               "title": "KVS Class 1st Admission 2027 Online Form",
               "month": "DEC26",
@@ -2394,7 +2452,7 @@ var MASTER_RECORDS = [
               "vacancy": "-",
               "selection": "VIA CBT",
               "experience": "Fresher",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI NETWORK",
               "publishedAt": "2026-12-16T15:23:46",
               "publishedAtLabel": "16 Dec 2026, 08:53 pm",
@@ -3501,7 +3559,7 @@ var MASTER_RECORDS = [
               "vacancy": "-",
               "selection": "VIA CBT",
               "experience": "Fresher",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI ROJGAR",
               "videoUrl": "https://www.youtube.com/results?search_query=IFFCO+Management+Trainee+Recruitment+2026",
               "detailsUrl": "https://sarkarirojgar.com.in/iffco-management-trainee-recruitment-2026/",
@@ -4098,7 +4156,7 @@ var MASTER_RECORDS = [
               "fees": "₹750 / ₹150",
               "vacancy": "7",
               "selection": "VIA INTERVIEW",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI NETWORK",
               "videoUrl": "https://www.youtube.com/results?search_query=IPPB+Cyber+Security+Expert+Recruitment+2026+Form+Fill+Up",
               "detailsUrl": "https://sarkarinetwork.com/ippb-cyber-security-expert-recruitment-2026/",
@@ -4270,7 +4328,9 @@ var MASTER_RECORDS = [
               "applyUrl": "https://ibpsreg.ibps.in/uiicljul26/",
               "remarks": "Generalist & Specialist Officers",
               "linkVerified": true,
-              "experience": "Fresher"
+              "experience": "Fresher",
+              "publishedAt": "2026-12-25T18:26:39",
+              "publishedAtLabel": "25 Dec 2026, 11:56 pm"
             },
             {
               "id": "sep26-13",
@@ -6473,9 +6533,98 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkariresult.com.cm/mppsc-pre-2027/",
               "applyUrl": "https://mppsc.mp.gov.in/",
               "videoUrl": "https://www.youtube.com/results?search_query=MPPSC%20Pre%202027%20Online%20Form"
+            },
+            "live-gnunps": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/csir-neist-technician-recruitment-2026/",
+              "applyUrl": "https://www.neist.res.in/notification",
+              "videoUrl": "https://www.youtube.com/results?search_query=CSIR-NEIST%20Technician%20Vacancy%20Online%20Form"
+            },
+            "live-1wlyv1j": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/mppsc-state-forest-service-exam-2027/",
+              "applyUrl": "https://mppsc.mp.gov.in/Advertisement",
+              "videoUrl": "https://www.youtube.com/results?search_query=MPPSC%20State%20Forest%20Service%202027%20Online%20Form"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798224842587,
+              "date": "26 Dec",
+              "time": "12:24 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 14,
+              "added": 2,
+              "updated": 1,
+              "detail": "14 scanned, +2 new, ~1 updated"
+            },
+            {
+              "ts": 1798224842586,
+              "date": "26 Dec",
+              "time": "12:24 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (Timeout)"
+            },
+            {
+              "ts": 1798224842585,
+              "date": "26 Dec",
+              "time": "12:24 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 0,
+              "updated": 0,
+              "detail": "25 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798224842584,
+              "date": "26 Dec",
+              "time": "12:24 AM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798224842583,
+              "date": "26 Dec",
+              "time": "12:24 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798224842582,
+              "date": "26 Dec",
+              "time": "12:24 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798224842581,
+              "date": "26 Dec",
+              "time": "12:24 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798196106364,
               "date": "25 Dec",
@@ -6794,82 +6943,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 0,
               "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798076299802,
-              "date": "24 Dec",
-              "time": "07:08 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798076299801,
-              "date": "24 Dec",
-              "time": "07:08 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 1,
-              "updated": 0,
-              "detail": "25 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1798076299800,
-              "date": "24 Dec",
-              "time": "07:08 AM",
-              "portal": "CAREERPOWER",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798076299799,
-              "date": "24 Dec",
-              "time": "07:08 AM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798076299798,
-              "date": "24 Dec",
-              "time": "07:08 AM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798076299797,
-              "date": "24 Dec",
-              "time": "07:08 AM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798053159357,
-              "date": "24 Dec",
-              "time": "12:42 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 3,
-              "updated": 1,
-              "detail": "15 scanned, +3 new, ~1 updated"
             }
           ];

@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-t2yggd",
+              "title": "NABARD Grade A Recruitment 2027 Notification Out for 158 Assistant Manager Posts",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "23/12/2026",
+              "deadline": "11/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "158 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-26T01:17:24",
+              "publishedAtLabel": "26 Dec 2026, 06:47 am",
+              "addedAt": 1798248427587,
+              "addedDate": "26 Dec",
+              "addedTime": "06:57 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=NABARD%20Grade%20A%20Recruitment%202027%20Notification%20Out%20for%20158%20Assistant%20Manager%20Posts",
+              "detailsUrl": "https://sarkarirojgar.com.in/nabard-grade-a-recruitment-2027/",
+              "applyUrl": "https://ibpsreg.ibps.in/nabrdamdec26/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 26/12/2026"
+            },
+            {
+              "id": "live-19kgzje",
+              "title": "HPRCA Forest Guard Recruitment 2026: Notification Out for 468 Assistant Forest Guard Posts",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "26/12/2026",
+              "deadline": "27/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "468 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-26T00:42:54",
+              "publishedAtLabel": "26 Dec 2026, 06:12 am",
+              "addedAt": 1798248427587,
+              "addedDate": "26 Dec",
+              "addedTime": "06:57 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=HPRCA%20Forest%20Guard%20Recruitment%202026%3A%20Notification%20Out%20for%20468%20Assistant%20Forest%20Guard%20Posts",
+              "detailsUrl": "https://sarkarirojgar.com.in/hprca-forest-guard-recruitment-2026/",
+              "applyUrl": "https://hprca.hp.gov.in/homepage",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 26/12/2026"
+            },
+            {
               "id": "live-gnunps",
               "title": "CSIR-NEIST Technician Vacancy Online Form",
               "month": "DEC26",
@@ -6545,9 +6603,98 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarinetwork.com/mppsc-state-forest-service-exam-2027/",
               "applyUrl": "https://mppsc.mp.gov.in/Advertisement",
               "videoUrl": "https://www.youtube.com/results?search_query=MPPSC%20State%20Forest%20Service%202027%20Online%20Form"
+            },
+            "live-t2yggd": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/nabard-grade-a-recruitment-2027/",
+              "applyUrl": "https://ibpsreg.ibps.in/nabrdamdec26/",
+              "videoUrl": "https://www.youtube.com/results?search_query=NABARD%20Grade%20A%20Recruitment%202027%20Notification%20Out%20for%20158%20Assistant%20Manager%20Posts"
+            },
+            "live-19kgzje": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/hprca-forest-guard-recruitment-2026/",
+              "applyUrl": "https://hprca.hp.gov.in/homepage",
+              "videoUrl": "https://www.youtube.com/results?search_query=HPRCA%20Forest%20Guard%20Recruitment%202026%3A%20Notification%20Out%20for%20468%20Assistant%20Forest%20Guard%20Posts"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798248427594,
+              "date": "26 Dec",
+              "time": "06:57 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798248427593,
+              "date": "26 Dec",
+              "time": "06:57 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798248427592,
+              "date": "26 Dec",
+              "time": "06:57 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 2,
+              "updated": 0,
+              "detail": "25 scanned, +2 new, ~0 updated"
+            },
+            {
+              "ts": 1798248427591,
+              "date": "26 Dec",
+              "time": "06:57 AM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798248427590,
+              "date": "26 Dec",
+              "time": "06:57 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798248427589,
+              "date": "26 Dec",
+              "time": "06:57 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798248427588,
+              "date": "26 Dec",
+              "time": "06:57 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798224842587,
               "date": "26 Dec",
@@ -6866,82 +7013,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 4,
               "updated": 1,
               "detail": "14 scanned, +4 new, ~1 updated"
-            },
-            {
-              "ts": 1798109153596,
-              "date": "24 Dec",
-              "time": "04:15 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 2,
-              "updated": 0,
-              "detail": "14 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1798109153595,
-              "date": "24 Dec",
-              "time": "04:15 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 0,
-              "updated": 0,
-              "detail": "25 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798109153594,
-              "date": "24 Dec",
-              "time": "04:15 PM",
-              "portal": "CAREERPOWER",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798109153593,
-              "date": "24 Dec",
-              "time": "04:15 PM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798109153592,
-              "date": "24 Dec",
-              "time": "04:15 PM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798109153591,
-              "date": "24 Dec",
-              "time": "04:15 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798076299803,
-              "date": "24 Dec",
-              "time": "07:08 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
             }
           ];

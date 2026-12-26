@@ -1002,7 +1002,7 @@ var MASTER_RECORDS = [
               "vacancy": "120 Posts",
               "selection": "VIA CBT",
               "experience": "Fresher",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI RESULT CM",
               "publishedAt": "2026-12-23T17:01:43",
               "publishedAtLabel": "23 Dec 2026, 10:31 pm",
@@ -1031,7 +1031,7 @@ var MASTER_RECORDS = [
               "vacancy": "120 Posts",
               "selection": "VIA CBT",
               "experience": "Fresher",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI RESULT CM",
               "publishedAt": "2026-12-23T16:56:09",
               "publishedAtLabel": "23 Dec 2026, 10:26 pm",
@@ -6763,6 +6763,83 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
           };
 var PORTAL_SYNC_HISTORY = [
             {
+              "ts": 1798323183519,
+              "date": "27 Dec",
+              "time": "03:43 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (FetchError)"
+            },
+            {
+              "ts": 1798323183518,
+              "date": "27 Dec",
+              "time": "03:43 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 13,
+              "added": 0,
+              "updated": 0,
+              "detail": "13 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798323183517,
+              "date": "27 Dec",
+              "time": "03:43 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (FetchError)"
+            },
+            {
+              "ts": 1798323183516,
+              "date": "27 Dec",
+              "time": "03:43 AM",
+              "portal": "CAREERPOWER",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798323183515,
+              "date": "27 Dec",
+              "time": "03:43 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798323183514,
+              "date": "27 Dec",
+              "time": "03:43 AM",
+              "portal": "ADDA247",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798323183513,
+              "date": "27 Dec",
+              "time": "03:43 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
               "ts": 1798307202934,
               "date": "26 Dec",
               "time": "11:16 PM",
@@ -7080,82 +7157,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 7,
               "updated": 0,
               "detail": "14 scanned, +7 new, ~0 updated"
-            },
-            {
-              "ts": 1798196106363,
-              "date": "25 Dec",
-              "time": "04:25 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 4,
-              "updated": 0,
-              "detail": "14 scanned, +4 new, ~0 updated"
-            },
-            {
-              "ts": 1798196106362,
-              "date": "25 Dec",
-              "time": "04:25 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 0,
-              "updated": 0,
-              "detail": "25 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798196106361,
-              "date": "25 Dec",
-              "time": "04:25 PM",
-              "portal": "CAREERPOWER",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798196106360,
-              "date": "25 Dec",
-              "time": "04:25 PM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798196106359,
-              "date": "25 Dec",
-              "time": "04:25 PM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798196106358,
-              "date": "25 Dec",
-              "time": "04:25 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798162194262,
-              "date": "25 Dec",
-              "time": "06:59 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
             }
           ];

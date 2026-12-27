@@ -1,6 +1,35 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-9dblv4",
+              "title": "MPPSC State Forest Service Recruitment 2027 Notification Out: Apply Online for 36 ACF & Forest Ranger Posts",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "26/12/2027",
+              "deadline": "08/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "36 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-27T21:32:02",
+              "publishedAtLabel": "28 Dec 2026, 03:02 am",
+              "addedAt": 1798401291517,
+              "addedDate": "28 Dec",
+              "addedTime": "01:24 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=MPPSC%20State%20Forest%20Service%20Recruitment%202027%20Notification%20Out%3A%20Apply%20Online%20for%2036%20ACF%20%26%20Forest%20Ranger%20Posts",
+              "detailsUrl": "https://sarkarirojgar.com.in/mppsc-state-forest-service-recruitment-2027/",
+              "applyUrl": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/Attestation/Home/Home.aspx",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 28/12/2026"
+            },
+            {
               "id": "live-1bulenx",
               "title": "Madras High Court Various Posts Online Form",
               "month": "DEC26",
@@ -3245,7 +3274,7 @@ var MASTER_RECORDS = [
               "vacancy": "170",
               "selection": "CGCAT + PSB / FSB",
               "experience": "Fresher",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI RESULT CM",
               "videoUrl": "https://www.youtube.com/results?search_query=Coast+Guard+Assistant+Commandant+2026",
               "detailsUrl": "https://sarkariresult.com.cm/indian-coast-guard-01-2028-batch/",
@@ -6866,9 +6895,92 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarinetwork.com/jkssb-sub-inspector-recruitment-2026/",
               "applyUrl": "https://jkssb.nic.in/",
               "videoUrl": "https://www.youtube.com/results?search_query=JKSSB%20Sub-Inspector%2C%20SI%20(Telecom.)%20Online%20Form"
+            },
+            "live-9dblv4": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/mppsc-state-forest-service-recruitment-2027/",
+              "applyUrl": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/Attestation/Home/Home.aspx",
+              "videoUrl": "https://www.youtube.com/results?search_query=MPPSC%20State%20Forest%20Service%20Recruitment%202027%20Notification%20Out%3A%20Apply%20Online%20for%2036%20ACF%20%26%20Forest%20Ranger%20Posts"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798401291524,
+              "date": "28 Dec",
+              "time": "01:24 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 12,
+              "added": 0,
+              "updated": 0,
+              "detail": "12 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798401291523,
+              "date": "28 Dec",
+              "time": "01:24 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 13,
+              "added": 0,
+              "updated": 0,
+              "detail": "13 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798401291522,
+              "date": "28 Dec",
+              "time": "01:24 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 1,
+              "updated": 0,
+              "detail": "25 scanned, +1 new, ~0 updated"
+            },
+            {
+              "ts": 1798401291521,
+              "date": "28 Dec",
+              "time": "01:24 AM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798401291520,
+              "date": "28 Dec",
+              "time": "01:24 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798401291519,
+              "date": "28 Dec",
+              "time": "01:24 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798401291518,
+              "date": "28 Dec",
+              "time": "01:24 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798379152380,
               "date": "27 Dec",
@@ -7187,82 +7299,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 0,
               "detail": "Retry scheduled (FetchError)"
-            },
-            {
-              "ts": 1798280756864,
-              "date": "26 Dec",
-              "time": "03:55 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 13,
-              "added": 0,
-              "updated": 0,
-              "detail": "13 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798280756863,
-              "date": "26 Dec",
-              "time": "03:55 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (FetchError)"
-            },
-            {
-              "ts": 1798280756862,
-              "date": "26 Dec",
-              "time": "03:55 PM",
-              "portal": "CAREERPOWER",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798280756861,
-              "date": "26 Dec",
-              "time": "03:55 PM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798280756860,
-              "date": "26 Dec",
-              "time": "03:55 PM",
-              "portal": "ADDA247",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798280756859,
-              "date": "26 Dec",
-              "time": "03:55 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798248427594,
-              "date": "26 Dec",
-              "time": "06:57 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
             }
           ];

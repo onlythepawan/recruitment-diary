@@ -1,6 +1,35 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-e3ybvu",
+              "title": "Indian Navy SSC Officer Recruitment 2027 (Jan 2028 Course): 270 Vacancies, Eligibility & Apply Online",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "01/01/2027",
+              "deadline": "04/02/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "270 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-27T01:14:35",
+              "publishedAtLabel": "27 Dec 2026, 06:44 am",
+              "addedAt": 1798351963178,
+              "addedDate": "27 Dec",
+              "addedTime": "11:42 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Indian%20Navy%20SSC%20Officer%20Recruitment%202027%20(Jan%202028%20Course)%3A%20270%20Vacancies%2C%20Eligibility%20%26%20Apply%20Online",
+              "detailsUrl": "https://sarkarirojgar.com.in/indian-navy-ssc-officer-recruitment-2027/",
+              "applyUrl": "http://joinindiannavy.gov.in/en/account/account/state",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 27/12/2026"
+            },
+            {
               "id": "live-1p1flhm",
               "title": "DGE NCS Young Professional Online Form 2026",
               "month": "DEC26",
@@ -6759,9 +6788,92 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarirojgar.com.in/uiic-assistant-recruitment-2026/",
               "applyUrl": "https://uiic.co.in",
               "videoUrl": "https://www.youtube.com/results?search_query=UIIC%20Assistant%20Recruitment%202026%20Notification%20Out%20for%20400%20Vacancies%20%E2%80%93%20Eligibility%2C%20Dates%2C%20Salary%20%26%20Apply%20Online"
+            },
+            "live-e3ybvu": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/indian-navy-ssc-officer-recruitment-2027/",
+              "applyUrl": "http://joinindiannavy.gov.in/en/account/account/state",
+              "videoUrl": "https://www.youtube.com/results?search_query=Indian%20Navy%20SSC%20Officer%20Recruitment%202027%20(Jan%202028%20Course)%3A%20270%20Vacancies%2C%20Eligibility%20%26%20Apply%20Online"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798351963185,
+              "date": "27 Dec",
+              "time": "11:42 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798351963184,
+              "date": "27 Dec",
+              "time": "11:42 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 13,
+              "added": 0,
+              "updated": 0,
+              "detail": "13 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798351963183,
+              "date": "27 Dec",
+              "time": "11:42 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 1,
+              "updated": 0,
+              "detail": "25 scanned, +1 new, ~0 updated"
+            },
+            {
+              "ts": 1798351963182,
+              "date": "27 Dec",
+              "time": "11:42 AM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798351963181,
+              "date": "27 Dec",
+              "time": "11:42 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798351963180,
+              "date": "27 Dec",
+              "time": "11:42 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798351963179,
+              "date": "27 Dec",
+              "time": "11:42 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798323183519,
               "date": "27 Dec",
@@ -7080,82 +7192,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 2,
               "updated": 1,
               "detail": "14 scanned, +2 new, ~1 updated"
-            },
-            {
-              "ts": 1798224842586,
-              "date": "26 Dec",
-              "time": "12:24 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (Timeout)"
-            },
-            {
-              "ts": 1798224842585,
-              "date": "26 Dec",
-              "time": "12:24 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 0,
-              "updated": 0,
-              "detail": "25 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798224842584,
-              "date": "26 Dec",
-              "time": "12:24 AM",
-              "portal": "CAREERPOWER",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798224842583,
-              "date": "26 Dec",
-              "time": "12:24 AM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798224842582,
-              "date": "26 Dec",
-              "time": "12:24 AM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798224842581,
-              "date": "26 Dec",
-              "time": "12:24 AM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798196106364,
-              "date": "25 Dec",
-              "time": "04:25 PM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 14,
-              "added": 7,
-              "updated": 0,
-              "detail": "14 scanned, +7 new, ~0 updated"
             }
           ];

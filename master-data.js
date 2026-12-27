@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-1bulenx",
+              "title": "Madras High Court Various Posts Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "27/12/2026",
+              "deadline": "27/01/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Experienced",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-27T16:58:51",
+              "publishedAtLabel": "27 Dec 2026, 10:28 pm",
+              "addedAt": 1798379152373,
+              "addedDate": "27 Dec",
+              "addedTime": "07:15 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Madras%20High%20Court%20Various%20Posts%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/madras-high-court-recruitment-2026/",
+              "applyUrl": "https://www.mhc.tn.gov.in/recruitment/login",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 27/12/2026"
+            },
+            {
+              "id": "live-edp61q",
+              "title": "JKSSB Sub-Inspector, SI (Telecom.) Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "22/01/2027",
+              "deadline": "20/02/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-27T11:57:34",
+              "publishedAtLabel": "27 Dec 2026, 05:27 pm",
+              "addedAt": 1798379152373,
+              "addedDate": "27 Dec",
+              "addedTime": "07:15 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=JKSSB%20Sub-Inspector%2C%20SI%20(Telecom.)%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/jkssb-sub-inspector-recruitment-2026/",
+              "applyUrl": "https://jkssb.nic.in/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 27/12/2026"
+            },
+            {
               "id": "live-e3ybvu",
               "title": "Indian Navy SSC Officer Recruitment 2027 (Jan 2028 Course): 270 Vacancies, Eligibility & Apply Online",
               "month": "DEC26",
@@ -4927,7 +4985,7 @@ var MASTER_RECORDS = [
               "start": "01/04/2026",
               "deadline": "30/04/2026",
               "deadlineTime": "11:50 PM",
-              "exam": "-",
+              "exam": "19/11/2026",
               "resultDate": "-",
               "fees": "₹1150 / ₹325",
               "vacancy": "-",
@@ -4939,7 +4997,9 @@ var MASTER_RECORDS = [
               "applyUrl": "https://examinationservices.nic.in/AdmitCardServicex27/Admitcardview/Login?enc=LH/Iqy2lIvm6yfwjd7BOsFwajUDamFOqMZTiUcfMqmg=",
               "remarks": "UGC NET Computer Science & Applications",
               "linkVerified": true,
-              "experience": "Fresher"
+              "experience": "Fresher",
+              "publishedAt": "2026-12-27T16:38:15",
+              "publishedAtLabel": "27 Dec 2026, 10:08 pm"
             },
             {
               "id": "apr26-03",
@@ -6794,9 +6854,98 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarirojgar.com.in/indian-navy-ssc-officer-recruitment-2027/",
               "applyUrl": "http://joinindiannavy.gov.in/en/account/account/state",
               "videoUrl": "https://www.youtube.com/results?search_query=Indian%20Navy%20SSC%20Officer%20Recruitment%202027%20(Jan%202028%20Course)%3A%20270%20Vacancies%2C%20Eligibility%20%26%20Apply%20Online"
+            },
+            "live-1bulenx": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/madras-high-court-recruitment-2026/",
+              "applyUrl": "https://www.mhc.tn.gov.in/recruitment/login",
+              "videoUrl": "https://www.youtube.com/results?search_query=Madras%20High%20Court%20Various%20Posts%20Online%20Form"
+            },
+            "live-edp61q": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/jkssb-sub-inspector-recruitment-2026/",
+              "applyUrl": "https://jkssb.nic.in/",
+              "videoUrl": "https://www.youtube.com/results?search_query=JKSSB%20Sub-Inspector%2C%20SI%20(Telecom.)%20Online%20Form"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798379152380,
+              "date": "27 Dec",
+              "time": "07:15 PM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 12,
+              "added": 2,
+              "updated": 1,
+              "detail": "12 scanned, +2 new, ~1 updated"
+            },
+            {
+              "ts": 1798379152379,
+              "date": "27 Dec",
+              "time": "07:15 PM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 13,
+              "added": 0,
+              "updated": 0,
+              "detail": "13 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798379152378,
+              "date": "27 Dec",
+              "time": "07:15 PM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 0,
+              "updated": 0,
+              "detail": "25 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798379152377,
+              "date": "27 Dec",
+              "time": "07:15 PM",
+              "portal": "CAREERPOWER",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798379152376,
+              "date": "27 Dec",
+              "time": "07:15 PM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798379152375,
+              "date": "27 Dec",
+              "time": "07:15 PM",
+              "portal": "ADDA247",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798379152374,
+              "date": "27 Dec",
+              "time": "07:15 PM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798351963185,
               "date": "27 Dec",
@@ -7115,82 +7264,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 0,
               "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798248427593,
-              "date": "26 Dec",
-              "time": "06:57 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798248427592,
-              "date": "26 Dec",
-              "time": "06:57 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 2,
-              "updated": 0,
-              "detail": "25 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1798248427591,
-              "date": "26 Dec",
-              "time": "06:57 AM",
-              "portal": "CAREERPOWER",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798248427590,
-              "date": "26 Dec",
-              "time": "06:57 AM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798248427589,
-              "date": "26 Dec",
-              "time": "06:57 AM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798248427588,
-              "date": "26 Dec",
-              "time": "06:57 AM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798224842587,
-              "date": "26 Dec",
-              "time": "12:24 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 14,
-              "added": 2,
-              "updated": 1,
-              "detail": "14 scanned, +2 new, ~1 updated"
             }
           ];

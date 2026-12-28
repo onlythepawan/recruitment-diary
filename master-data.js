@@ -1,6 +1,35 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-1wc8fz2",
+              "title": "Railway RRB Group D Recruitment 2027 (CEN 10/2026): 35,600 Level 1 Vacancies, Dates, Eligibility & Apply Online",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "05/01/2027",
+              "deadline": "03/02/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "35,600 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI ROJGAR",
+              "publishedAt": "2026-12-28T23:46:12",
+              "publishedAtLabel": "29 Dec 2026, 05:16 am",
+              "addedAt": 1798498163905,
+              "addedDate": "29 Dec",
+              "addedTime": "04:19 AM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Railway%20RRB%20Group%20D%20Recruitment%202027%20(CEN%2010%2F2026)%3A%2035%2C600%20Level%201%20Vacancies%2C%20Dates%2C%20Eligibility%20%26%20Apply%20Online",
+              "detailsUrl": "https://sarkarirojgar.com.in/railway-rrb-group-d-recruitment-2027/",
+              "applyUrl": "https://indianrailways.gov.in/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI ROJGAR) on 29/12/2026"
+            },
+            {
               "id": "live-1mq4qvl",
               "title": "RRB Group D 35600 Vacancy Online Form",
               "month": "DEC26",
@@ -4440,7 +4469,7 @@ var MASTER_RECORDS = [
               "fees": "₹1072 / ₹472",
               "vacancy": "415",
               "selection": "VIA CBT",
-              "status": "Pending",
+              "status": "Skipped",
               "portal": "SARKARI NETWORK",
               "videoUrl": "https://www.youtube.com/results?search_query=BHEL+Engineer+Trainee+Recruitment+2026+Form+Fill+Up",
               "detailsUrl": "https://sarkarinetwork.com/bhel-engineer-trainee-and-supervisor-trainee-recruitment-2026/",
@@ -4950,7 +4979,9 @@ var MASTER_RECORDS = [
               "applyUrl": "https://ssc.gov.in/login",
               "remarks": "Matric, Inter & Graduate Level Selection Posts",
               "linkVerified": true,
-              "experience": "Fresher"
+              "experience": "Fresher",
+              "publishedAt": "2026-12-28T18:47:08",
+              "publishedAtLabel": "29 Dec 2026, 12:17 am"
             },
             {
               "id": "apr26-01",
@@ -6896,9 +6927,92 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarirojgar.com.in/mppsc-state-service-examination-2027/",
               "applyUrl": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/Attestation/Home/Home.aspx",
               "videoUrl": "https://www.youtube.com/results?search_query=MPPSC%20State%20Service%20Examination%202027%20Notification%20Out%20for%20361%20Posts%3A%20Dates%2C%20Vacancy%2C%20Eligibility%20%26%20Apply%20Online"
+            },
+            "live-1wc8fz2": {
+              "portal": "SARKARI ROJGAR",
+              "detailsUrl": "https://sarkarirojgar.com.in/railway-rrb-group-d-recruitment-2027/",
+              "applyUrl": "https://indianrailways.gov.in/",
+              "videoUrl": "https://www.youtube.com/results?search_query=Railway%20RRB%20Group%20D%20Recruitment%202027%20(CEN%2010%2F2026)%3A%2035%2C600%20Level%201%20Vacancies%2C%20Dates%2C%20Eligibility%20%26%20Apply%20Online"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798498163912,
+              "date": "29 Dec",
+              "time": "04:19 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 1,
+              "detail": "14 scanned, +0 new, ~1 updated"
+            },
+            {
+              "ts": 1798498163911,
+              "date": "29 Dec",
+              "time": "04:19 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798498163910,
+              "date": "29 Dec",
+              "time": "04:19 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 1,
+              "updated": 0,
+              "detail": "25 scanned, +1 new, ~0 updated"
+            },
+            {
+              "ts": 1798498163909,
+              "date": "29 Dec",
+              "time": "04:19 AM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798498163908,
+              "date": "29 Dec",
+              "time": "04:19 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798498163907,
+              "date": "29 Dec",
+              "time": "04:19 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798498163906,
+              "date": "29 Dec",
+              "time": "04:19 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798459295912,
               "date": "28 Dec",
@@ -7217,82 +7331,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 0,
               "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798351963184,
-              "date": "27 Dec",
-              "time": "11:42 AM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 13,
-              "added": 0,
-              "updated": 0,
-              "detail": "13 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798351963183,
-              "date": "27 Dec",
-              "time": "11:42 AM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 1,
-              "updated": 0,
-              "detail": "25 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1798351963182,
-              "date": "27 Dec",
-              "time": "11:42 AM",
-              "portal": "CAREERPOWER",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798351963181,
-              "date": "27 Dec",
-              "time": "11:42 AM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798351963180,
-              "date": "27 Dec",
-              "time": "11:42 AM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798351963179,
-              "date": "27 Dec",
-              "time": "11:42 AM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798323183519,
-              "date": "27 Dec",
-              "time": "03:43 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (FetchError)"
             }
           ];

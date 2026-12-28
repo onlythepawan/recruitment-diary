@@ -4134,16 +4134,8 @@
     }
 
     function purgeLegacyAppLocalStorageData() {
-      try {
-        const keysToDelete = [];
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i) || "";
-          if (k.startsWith("rd_pro_") && k !== "rd_pro_supabase_auth_v1") {
-            keysToDelete.push(k);
-          }
-        }
-        keysToDelete.forEach(k => localStorage.removeItem(k));
-      } catch (_err) {}
+      // Disabled: rd_pro_* keys now store persistent local notifications, read state, and trash bin state.
+      return;
     }
 
     function autoExpireClosedPendingRecords() {

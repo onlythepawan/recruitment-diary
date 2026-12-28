@@ -2673,6 +2673,15 @@
       if (!Array.isArray(dismissedNotificationIds)) dismissedNotificationIds = [];
 
       const readSet = loadReadNotifIdSet();
+      const bootTodayKey = typeof getTodayIsoKey === "function" ? getTodayIsoKey() : "";
+      if (bootTodayKey) {
+        appNotifications = appNotifications.filter(n => {
+          if (!n) return false;
+          const isCountdown = n.type === "deadline" || /^(CLOSES?\s*TODAY|TODAY|\d+\s*DAYS?\s*LEFT)$/i.test(String(n.tag || "").trim());
+          if (isCountdown && n.dayKey !== bootTodayKey) return false;
+          return true;
+        });
+      }
       appNotifications.forEach(n => {
         if (n && readSet.has(n.id)) n.read = true;
       });

@@ -4173,9 +4173,17 @@
 
     function saveLocalEditsSnapshot() {
       try {
-        const edits = {};
+        let existingEdits = {};
+        try {
+          const prevRaw = localStorage.getItem(LOCAL_EDITS_KEY);
+          const prevParsed = prevRaw ? JSON.parse(prevRaw) : null;
+          if (prevParsed && prevParsed.edits && typeof prevParsed.edits === "object") {
+            existingEdits = prevParsed.edits;
+          }
+        } catch (_e) {}
+        const edits = { ...existingEdits };
         records.forEach(r => {
-          if (r && r.userEdited) {
+          if (r && r.userEdited && r.id) {
             edits[r.id] = {
               ...r,
               pinned: Boolean(r.pinned),
@@ -4189,7 +4197,9 @@
           trashedIds: Array.isArray(trashedRecords) ? trashedRecords.map(t => t && t.id).filter(Boolean) : [],
           deletedKeys: Array.isArray(permanentlyDeletedKeys) ? permanentlyDeletedKeys.slice(-500) : []
         }));
-      } catch (_err) {}
+      } catch (_err) {
+        console.error("[RD] saveLocalEditsSnapshot failed:", _err);
+      }
     }
 
     function applyLocalEditsSnapshot() {

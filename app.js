@@ -4193,11 +4193,20 @@
           permanentlyDeletedKeys = [...new Set([...permanentlyDeletedKeys, ...parsed.deletedKeys])].slice(-500);
         }
         const edits = parsed.edits && typeof parsed.edits === "object" ? parsed.edits : {};
+        const seenIds = new Set();
         records.forEach((r, i) => {
+          seenIds.add(r.id);
           const e = edits[r.id];
           if (e && e.userEdited) {
             records[i] = { ...r, ...e, pinned: Boolean(e.pinned), userEdited: true };
           }
+        });
+        Object.keys(edits).forEach((editId) => {
+          if (seenIds.has(editId)) return;
+          const e = edits[editId];
+          if (!e || !e.userEdited || !e.title) return;
+          if (isRecordTrashedOrDeleted(e)) return;
+          records.unshift({ ...e, pinned: Boolean(e.pinned), userEdited: true });
         });
       } catch (_err) {}
     }

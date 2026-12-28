@@ -63,7 +63,7 @@
         .replace(/\b202[4-9](?:\s*[-–]\s*\d{2,4})?\b/g, " ")
         .replace(/\s*(?:[-–—]\s*)?\b(?:last\s+date\s+today|closing\s+today|closing\s+soon|last\s+date\s+extended|date\s+extended|today\s+last\s+date|apply\s+now|apply\s+online)\b/gi, " ")
         .replace(/\b(?:recruitment|online\s+form|notification|vacancy|vacancies|admission|syllabus|final\s+notice|short\s+notice|notice|result|merit\s*list|scorecard|admit\s*card|hall\s*ticket|answer\s*key|exam\s*date\s*sheet|time\s*table|datesheet|schedule|examination|released|release|exam|notes|out|form)\b/gi, " ")
-        .replace(/[\s,:\-–—]+$/g, "")
+        .replace(/[\s,:\-–—\/]+$/g, "")
         .replace(/\s{2,}/g, " ")
         .trim();
 

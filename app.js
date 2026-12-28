@@ -4175,7 +4175,7 @@
         records.forEach(r => {
           if (r && r.userEdited) {
             edits[r.id] = {
-              status: r.status,
+              ...r,
               pinned: Boolean(r.pinned),
               statusUpdatedAt: Number(r.statusUpdatedAt) || 0,
               userEdited: true
@@ -4200,13 +4200,10 @@
           permanentlyDeletedKeys = [...new Set([...permanentlyDeletedKeys, ...parsed.deletedKeys])].slice(-500);
         }
         const edits = parsed.edits && typeof parsed.edits === "object" ? parsed.edits : {};
-        records.forEach(r => {
+        records.forEach((r, i) => {
           const e = edits[r.id];
           if (e && e.userEdited) {
-            if (e.status) r.status = e.status;
-            r.pinned = Boolean(e.pinned);
-            if (e.statusUpdatedAt) r.statusUpdatedAt = e.statusUpdatedAt;
-            r.userEdited = true;
+            records[i] = { ...r, ...e, pinned: Boolean(e.pinned), userEdited: true };
           }
         });
       } catch (_err) {}

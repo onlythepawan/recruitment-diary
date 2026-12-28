@@ -1,4 +1,4 @@
-const CACHE_NAME = "rd-swr-v26";
+const CACHE_NAME = "rd-swr-v27";
 const STATIC_ASSETS = new Set([
   "/",
   "/index.html",

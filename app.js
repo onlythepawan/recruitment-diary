@@ -2708,8 +2708,15 @@
     function getCoreApplicationFingerprint(title) {
       return normalizeRecruitmentTitle(title || "")
         .toLowerCase()
-        .replace(/\b(2025|2026|2027|recruitment|vacancy|vacancies|notification|online\s*form|online|form|apply|last\s*date|direct\s*link|pdf|short\s*notice|notice|post|posts|admission|exam|examination|admit\s*card|hall\s*ticket|result|declared|out|answer\s*key|cut\s*off|date|extended|latest\s*update|update)\b/gi, " ")
+        .replace(/\bd\.?\s*el\.?\s*ed\.?\b/gi, "deled")
+        .replace(/\bb\.?\s*ed\.?\b/gi, "bed")
+        .replace(/\bm\.?\s*tech\.?\b/gi, "mtech")
+        .replace(/\bb\.?\s*tech\.?\b/gi, "btech")
+        .replace(/\b(?:bseb|bihar\s*board)\b/gi, " ")
+        .replace(/\b(202[4-9]|recruitment|vacancy|vacancies|notification|online\s*form|online|form|apply|last\s*date|direct\s*link|pdf|short\s*notice|final\s*notice|notice|post|posts|various|bharti|jobs?|openings?|seats?|total|expected|admission|exam|examination|admit\s*card|hall\s*ticket|call\s*letter|result|merit\s*list|scorecard|declared|out|answer\s*key|cut\s*off|date\s*sheet|datesheet|time\s*table|schedule|date|extended|reopen|correction|registration|latest\s*update|update|for|of|the|and|in|to)\b/gi, " ")
+        .replace(/\b\d+\+?\b/g, " ")
         .replace(/[^a-z0-9]+/g, " ")
+        .replace(/\s+/g, " ")
         .trim();
     }
 

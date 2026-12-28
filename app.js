@@ -1429,12 +1429,31 @@
     }
 
     function loadTrashState() {
+      try {
+        const rawRec = localStorage.getItem(TRASH_RECORDS_STORAGE_KEY);
+        const parsedRec = rawRec ? JSON.parse(rawRec) : null;
+        if (Array.isArray(parsedRec)) trashedRecords = parsedRec;
+
+        const rawNews = localStorage.getItem(TRASH_NEWS_STORAGE_KEY);
+        const parsedNews = rawNews ? JSON.parse(rawNews) : null;
+        if (Array.isArray(parsedNews)) trashedNews = parsedNews;
+
+        const rawDel = localStorage.getItem(DELETED_KEYS_STORAGE_KEY);
+        const parsedDel = rawDel ? JSON.parse(rawDel) : null;
+        if (Array.isArray(parsedDel)) permanentlyDeletedKeys = parsedDel;
+      } catch (_e) {}
+
       if (!Array.isArray(trashedRecords)) trashedRecords = [];
       if (!Array.isArray(trashedNews)) trashedNews = [];
       if (!Array.isArray(permanentlyDeletedKeys)) permanentlyDeletedKeys = [];
     }
 
     function persistTrashState() {
+      try {
+        localStorage.setItem(TRASH_RECORDS_STORAGE_KEY, JSON.stringify(trashedRecords));
+        localStorage.setItem(TRASH_NEWS_STORAGE_KEY, JSON.stringify(trashedNews));
+        localStorage.setItem(DELETED_KEYS_STORAGE_KEY, JSON.stringify(permanentlyDeletedKeys));
+      } catch (_e) {}
       if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 

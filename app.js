@@ -20,6 +20,7 @@
     function formatCleanDisplayTitle(rawTitle, rec = null) {
       let clean = normalizeRecruitmentTitle(rawTitle || "");
       if (!clean) return "";
+      if (rec && rec.userEdited) return clean;
 
       // Strip ANY SEO/blog suffix after colon when preceded by a year or common recruitment noun
       clean = clean.replace(/(\b202[4-9](?:\s*[-–]\s*\d{2,4})?)\s*:\s*.*$/i, "$1");

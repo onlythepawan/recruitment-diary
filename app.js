@@ -2715,6 +2715,7 @@
         .replace(/\bofficers\b/gi, "officer")
         .replace(/\bindian\s+air\s+force\s+(?=afcat)/gi, "")
         .replace(/\b(?:bseb|bihar\s*board|batch|bank|general)\b/gi, " ")
+        .replace(/\b(i|ii|iii)\b/gi, (m) => ({ i: "1", ii: "2", iii: "3" }[m.toLowerCase()] || m))
         .replace(/\b(202[4-9]|recruitment|vacancy|vacancies|notification|online\s*form|online|form|apply|last\s*date|direct\s*link|pdf|short\s*notice|final\s*notice|notice|post|posts|various|bharti|jobs?|openings?|seats?|total|expected|admission|exam|examination|admit\s*card|hall\s*ticket|call\s*letter|result|merit\s*list|scorecard|declared|out|answer\s*key|cut\s*off|date\s*sheet|datesheet|time\s*table|schedule|date|extended|reopen|correction|registration|latest\s*update|update|for|of|the|and|in|to)\b/gi, " ")
         .replace(/\b\d+\+?\b/g, " ")
         .replace(/[^a-z0-9]+/g, " ")
@@ -2980,7 +2981,11 @@
           match.applyUrl = rec.applyUrl;
         }
         if (rec.pinned) match.pinned = true;
-        if (rec.status !== "Pending" && match.status === "Pending") {
+        if (rec.userEdited && (!match.userEdited || (Number(rec.statusUpdatedAt) || 0) > (Number(match.statusUpdatedAt) || 0))) {
+          match.status = rec.status;
+          match.statusUpdatedAt = rec.statusUpdatedAt;
+          match.userEdited = true;
+        } else if (!match.userEdited && rec.status !== "Pending" && match.status === "Pending" && (rec.status === "Submitted" || rec.status === "Qualified")) {
           match.status = rec.status;
         }
       }

@@ -3306,8 +3306,8 @@
           lines: dlLines,
           message: msg,
           url: rec.detailsUrl,
-          timestampMs: resolvePortalNotificationTimestamp(rec),
-          createdAt: resolvePortalNotificationDateLabel(rec),
+          timestampMs: Date.now(),
+          createdAt: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
           read: false,
           starred: false
         })) {

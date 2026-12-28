@@ -3249,6 +3249,15 @@
       syncMilestoneNotifications();
       const todayKey = getTodayIsoKey();
 
+      // Keep ONLY today's countdown ("deadline") notifications; auto-remove previous days' countdown alerts
+      const beforeDlCount = appNotifications.length;
+      appNotifications = appNotifications.filter(n => {
+        if (!n) return false;
+        if (n.type === "deadline" && n.dayKey && n.dayKey !== todayKey) return false;
+        return true;
+      });
+      if (appNotifications.length !== beforeDlCount) changed = true;
+
       const validWithinWeekPendingIds = new Set();
       records.forEach(rec => {
         if (!isComputerScienceEligibleRecord(rec)) return;

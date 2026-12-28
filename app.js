@@ -6837,7 +6837,15 @@
         selection: document.getElementById("f-selection").value,
         eligibility: document.getElementById("f-eligibility").value.trim(),
         portal: document.getElementById("f-portal").value,
-        status: document.getElementById("f-status").value,
+        status: (() => {
+          const picked = document.getElementById("f-status").value;
+          const daysLeft = getDaysRemaining(cleanDate);
+          if (editId && picked === "Skipped" && daysLeft !== null && daysLeft >= 0) {
+            return "Pending";
+          }
+          return picked;
+        })(),
+        statusUpdatedAt: Date.now(),
         detailsUrl: safeDetailsUrl,
         applyUrl: safeApplyUrl,
         videoUrl: document.getElementById("f-videoUrl").value.trim(),

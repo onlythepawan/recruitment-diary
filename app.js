@@ -3230,6 +3230,14 @@
         }
       });
 
+      const readSet = loadReadNotifIdSet();
+      appNotifications.forEach(n => {
+        if (n && n.id && readSet.has(n.id) && !n.read) {
+          n.read = true;
+          changed = true;
+        }
+      });
+
       if (changed) {
         persistNotificationsState();
       }
@@ -3291,6 +3299,14 @@
           read: false,
           starred: false
         })) {
+          changed = true;
+        }
+      });
+
+      const readSet = loadReadNotifIdSet();
+      appNotifications.forEach(n => {
+        if (n && n.id && readSet.has(n.id) && !n.read) {
+          n.read = true;
           changed = true;
         }
       });

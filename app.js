@@ -3250,11 +3250,12 @@
       syncMilestoneNotifications();
       const todayKey = getTodayIsoKey();
 
-      // Keep ONLY today's countdown ("deadline") notifications; auto-remove previous days' countdown alerts
+      // Keep ONLY today's countdown notifications; auto-remove any previous day's countdown alerts (even if dayKey is missing)
       const beforeDlCount = appNotifications.length;
       appNotifications = appNotifications.filter(n => {
         if (!n) return false;
-        if (n.type === "deadline" && n.dayKey && n.dayKey !== todayKey) return false;
+        const isCountdown = n.type === "deadline" || /^(CLOSES?\s*TODAY|TODAY|\d+\s*DAYS?\s*LEFT)$/i.test(String(n.tag || "").trim());
+        if (isCountdown && n.dayKey !== todayKey) return false;
         return true;
       });
       if (appNotifications.length !== beforeDlCount) changed = true;

@@ -4197,10 +4197,10 @@
 
     function loadInitialData() {
       records = MASTER_RECORDS.filter(r => isComputerScienceEligibleRecord(r) && !isRecordTrashedOrDeleted(r) && hasAnnouncedDateOrMilestone(r)).map(r => ({ ...r }));
-      applyLocalEditsSnapshot();
       sanitizeLegacyMilestoneRecords(records);
       consolidateDuplicateRecordsByPriority();
       autoExpireClosedPendingRecords();
+      applyLocalEditsSnapshot();
       renderStorageCapacityIndicator();
     }
 

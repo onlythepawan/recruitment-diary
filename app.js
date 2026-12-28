@@ -2715,6 +2715,7 @@
         .replace(/\bb\.?\s*tech\.?\b/gi, "btech")
         .replace(/\bofficers\b/gi, "officer")
         .replace(/\bindian\s+air\s+force\s+(?=afcat)/gi, "")
+        .replace(/\bbank\s+of\s+maharashtra\b/gi, "bom")
         .replace(/\b(?:bseb|bihar\s*board|batch|bank|general)\b/gi, " ")
         .replace(/\b(i|ii|iii)\b/gi, (m) => ({ i: "1", ii: "2", iii: "3" }[m.toLowerCase()] || m))
         .replace(/\b(202[4-9]|recruitment|vacancy|vacancies|notification|online\s*form|online|form|apply|last\s*date|direct\s*link|pdf|short\s*notice|final\s*notice|notice|post|posts|various|bharti|jobs?|openings?|seats?|total|expected|admission|exam|examination|admit\s*card|hall\s*ticket|call\s*letter|result|merit\s*list|scorecard|declared|out|answer\s*key|cut\s*off|date\s*sheet|datesheet|time\s*table|schedule|date|extended|reopen|correction|registration|latest\s*update|update|for|of|the|and|in|to)\b/gi, " ")

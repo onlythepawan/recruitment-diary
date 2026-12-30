@@ -7464,6 +7464,83 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
           };
 var PORTAL_SYNC_HISTORY = [
             {
+              "ts": 1798674730619,
+              "date": "31 Dec",
+              "time": "05:22 AM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798674730618,
+              "date": "31 Dec",
+              "time": "05:22 AM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798674730617,
+              "date": "31 Dec",
+              "time": "05:22 AM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 0,
+              "updated": 0,
+              "detail": "25 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798674730616,
+              "date": "31 Dec",
+              "time": "05:22 AM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798674730615,
+              "date": "31 Dec",
+              "time": "05:22 AM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798674730614,
+              "date": "31 Dec",
+              "time": "05:22 AM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798674730613,
+              "date": "31 Dec",
+              "time": "05:22 AM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
               "ts": 1798665911379,
               "date": "31 Dec",
               "time": "02:55 AM",
@@ -7781,82 +7858,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 2,
               "updated": 0,
               "detail": "14 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1798529439773,
-              "date": "29 Dec",
-              "time": "01:00 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 1,
-              "updated": 0,
-              "detail": "14 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1798529439772,
-              "date": "29 Dec",
-              "time": "01:00 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 0,
-              "updated": 0,
-              "detail": "25 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798529439771,
-              "date": "29 Dec",
-              "time": "01:00 PM",
-              "portal": "CAREERPOWER",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798529439770,
-              "date": "29 Dec",
-              "time": "01:00 PM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798529439769,
-              "date": "29 Dec",
-              "time": "01:00 PM",
-              "portal": "ADDA247",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798529439768,
-              "date": "29 Dec",
-              "time": "01:00 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798498163912,
-              "date": "29 Dec",
-              "time": "04:19 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 1,
-              "detail": "14 scanned, +0 new, ~1 updated"
             }
           ];

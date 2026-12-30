@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-1460x88",
+              "title": "PSTCL ASSA, JE, LDC, Electrician, AM Online Form",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "05/01/2027",
+              "deadline": "04/02/2027",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "₹1416 / ₹0",
+              "vacancy": "14 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI NETWORK",
+              "publishedAt": "2026-12-30T11:06:24",
+              "publishedAtLabel": "30 Dec 2026, 04:36 pm",
+              "addedAt": 1798613844119,
+              "addedDate": "30 Dec",
+              "addedTime": "12:27 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=PSTCL%20ASSA%2C%20JE%2C%20LDC%2C%20Electrician%2C%20AM%20Online%20Form",
+              "detailsUrl": "https://sarkarinetwork.com/pstcl-recruitment-2026/",
+              "applyUrl": "https://pstcl.org/recruitindex_rec.aspx",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI NETWORK) on 30/12/2026"
+            },
+            {
+              "id": "live-fq5p81",
+              "title": "UKSSSC Constable Various Post Online Form 2026 - Last Date Today",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "08/12/2026",
+              "deadline": "30/12/2026",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "1694 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI RESULT CM",
+              "publishedAt": "2026-12-30T11:15:34",
+              "publishedAtLabel": "30 Dec 2026, 04:45 pm",
+              "addedAt": 1798613844119,
+              "addedDate": "30 Dec",
+              "addedTime": "12:27 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=UKSSSC%20Constable%20Various%20Post%20Online%20Form%202026%20-%20Last%20Date%20Today",
+              "detailsUrl": "https://sarkariresult.com.cm/uksssc-police-constable-2026/",
+              "applyUrl": "https://sssc.uk.gov.in/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI RESULT CM) on 30/12/2026"
+            },
+            {
               "id": "live-1r6rqxs",
               "title": "CGSSB 5659 Constable Vacancy Online Form",
               "month": "DEC26",
@@ -7180,9 +7238,98 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "detailsUrl": "https://sarkarirojgar.com.in/ncs-young-professional-recruitment-2027/",
               "applyUrl": "https://ncs.gov.in/yp-registration",
               "videoUrl": "https://www.youtube.com/results?search_query=NCS%20Young%20Professional%20Recruitment%202027%3A%20Check%20140%20State-Wise%20Vacancies%20%26%20Eligibility"
+            },
+            "live-1460x88": {
+              "portal": "SARKARI NETWORK",
+              "detailsUrl": "https://sarkarinetwork.com/pstcl-recruitment-2026/",
+              "applyUrl": "https://pstcl.org/recruitindex_rec.aspx",
+              "videoUrl": "https://www.youtube.com/results?search_query=PSTCL%20ASSA%2C%20JE%2C%20LDC%2C%20Electrician%2C%20AM%20Online%20Form"
+            },
+            "live-fq5p81": {
+              "portal": "SARKARI RESULT CM",
+              "detailsUrl": "https://sarkariresult.com.cm/uksssc-police-constable-2026/",
+              "applyUrl": "https://sssc.uk.gov.in/",
+              "videoUrl": "https://www.youtube.com/results?search_query=UKSSSC%20Constable%20Various%20Post%20Online%20Form%202026%20-%20Last%20Date%20Today"
             }
           };
 var PORTAL_SYNC_HISTORY = [
+            {
+              "ts": 1798613844126,
+              "date": "30 Dec",
+              "time": "12:27 PM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 14,
+              "added": 1,
+              "updated": 0,
+              "detail": "14 scanned, +1 new, ~0 updated"
+            },
+            {
+              "ts": 1798613844125,
+              "date": "30 Dec",
+              "time": "12:27 PM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 1,
+              "updated": 0,
+              "detail": "14 scanned, +1 new, ~0 updated"
+            },
+            {
+              "ts": 1798613844124,
+              "date": "30 Dec",
+              "time": "12:27 PM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 0,
+              "updated": 0,
+              "detail": "25 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798613844123,
+              "date": "30 Dec",
+              "time": "12:27 PM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798613844122,
+              "date": "30 Dec",
+              "time": "12:27 PM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798613844121,
+              "date": "30 Dec",
+              "time": "12:27 PM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798613844120,
+              "date": "30 Dec",
+              "time": "12:27 PM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
             {
               "ts": 1798588167085,
               "date": "30 Dec",
@@ -7501,82 +7648,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 1,
               "updated": 0,
               "detail": "12 scanned, +1 new, ~0 updated"
-            },
-            {
-              "ts": 1798459295911,
-              "date": "28 Dec",
-              "time": "05:31 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 1,
-              "updated": 1,
-              "detail": "14 scanned, +1 new, ~1 updated"
-            },
-            {
-              "ts": 1798459295910,
-              "date": "28 Dec",
-              "time": "05:31 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "synced",
-              "scanned": 25,
-              "added": 2,
-              "updated": 0,
-              "detail": "25 scanned, +2 new, ~0 updated"
-            },
-            {
-              "ts": 1798459295909,
-              "date": "28 Dec",
-              "time": "05:31 PM",
-              "portal": "CAREERPOWER",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798459295908,
-              "date": "28 Dec",
-              "time": "05:31 PM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798459295907,
-              "date": "28 Dec",
-              "time": "05:31 PM",
-              "portal": "ADDA247",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798459295906,
-              "date": "28 Dec",
-              "time": "05:31 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798421206179,
-              "date": "28 Dec",
-              "time": "06:56 AM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 12,
-              "added": 0,
-              "updated": 0,
-              "detail": "12 scanned, +0 new, ~0 updated"
             }
           ];

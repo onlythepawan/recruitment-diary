@@ -1,6 +1,64 @@
 /* Static Verified Dataset for Recruitment Diary */
 var MASTER_RECORDS = [
             {
+              "id": "live-q8nb7i",
+              "title": "Bihar BSEB DElEd 2027 Online Form - Last Date Today",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "01/12/2026",
+              "deadline": "31/12/2026",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "-",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI RESULT CM",
+              "publishedAt": "2026-12-31T10:26:41",
+              "publishedAtLabel": "31 Dec 2026, 03:56 pm",
+              "addedAt": 1798700324841,
+              "addedDate": "31 Dec",
+              "addedTime": "12:28 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bihar%20BSEB%20DElEd%202027%20Online%20Form%20-%20Last%20Date%20Today",
+              "detailsUrl": "https://sarkariresult.com.cm/bseb-deled-2027/",
+              "applyUrl": "http://biharboardonline.bihar.gov.in/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI RESULT CM) on 31/12/2026"
+            },
+            {
+              "id": "live-ijynwx",
+              "title": "Bank of Maharashtra Generalist Officer Online Form 2026 - Last Date Today",
+              "month": "DEC26",
+              "category": "JOB",
+              "stream": "NON-TECH",
+              "eligibility": "Graduate / 10+2 Eligible",
+              "start": "16/12/2026",
+              "deadline": "31/12/2026",
+              "deadlineTime": "11:59 PM",
+              "exam": "-",
+              "resultDate": "-",
+              "fees": "-",
+              "vacancy": "500 Posts",
+              "selection": "VIA CBT",
+              "experience": "Fresher",
+              "status": "Pending",
+              "portal": "SARKARI RESULT CM",
+              "publishedAt": "2026-12-31T10:25:26",
+              "publishedAtLabel": "31 Dec 2026, 03:55 pm",
+              "addedAt": 1798700324841,
+              "addedDate": "31 Dec",
+              "addedTime": "12:28 PM",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bank%20of%20Maharashtra%20Generalist%20Officer%20Online%20Form%202026%20-%20Last%20Date%20Today",
+              "detailsUrl": "https://sarkariresult.com.cm/bank-of-maharashtra-generalist-officer-2026/",
+              "applyUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
+              "linkVerified": true,
+              "remarks": "Auto-Verified via GitHub Sync (SARKARI RESULT CM) on 31/12/2026"
+            },
+            {
               "id": "live-16sovk",
               "title": "JKSSB (Advt 18/2026) Various Posts Online Form",
               "month": "DEC26",
@@ -3915,7 +3973,9 @@ var MASTER_RECORDS = [
               "detailsUrl": "https://sarkariresult.com.cm/uksssc-si-other-post-2026/",
               "applyUrl": "https://sssc.uk.gov.in/",
               "linkVerified": true,
-              "remarks": "UKSSSC 200 SI & Other Posts — Apply Online till 31/12/2026"
+              "remarks": "UKSSSC 200 SI & Other Posts — Apply Online till 31/12/2026",
+              "publishedAt": "2026-12-31T10:26:03",
+              "publishedAtLabel": "31 Dec 2026, 03:56 pm"
             },
             {
               "id": "dec26-40",
@@ -6751,7 +6811,7 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
               "portal": "SARKARI RESULT CM",
               "detailsUrl": "https://sarkariresult.com.cm/bank-of-maharashtra-generalist-officer-2026/",
               "applyUrl": "https://ibpsreg.ibps.in/bomgeooct26/",
-              "videoUrl": "https://www.youtube.com/results?search_query=Bank%20of%20Maharashtra%20Generalist%20Officer%20Online%20Form%202026"
+              "videoUrl": "https://www.youtube.com/results?search_query=Bank%20of%20Maharashtra%20Generalist%20Officer%20Online%20Form%202026%20-%20Last%20Date%20Today"
             },
             "live-8hzhv1": {
               "portal": "SARKARI ROJGAR",
@@ -7464,6 +7524,83 @@ var DIRECT_RECORD_VERIFIED_LINKS = {
           };
 var PORTAL_SYNC_HISTORY = [
             {
+              "ts": 1798700324848,
+              "date": "31 Dec",
+              "time": "12:28 PM",
+              "portal": "SARKARI NETWORK",
+              "status": "synced",
+              "scanned": 14,
+              "added": 0,
+              "updated": 0,
+              "detail": "14 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798700324847,
+              "date": "31 Dec",
+              "time": "12:28 PM",
+              "portal": "SARKARI RESULT CM",
+              "status": "synced",
+              "scanned": 14,
+              "added": 2,
+              "updated": 1,
+              "detail": "14 scanned, +2 new, ~1 updated"
+            },
+            {
+              "ts": 1798700324846,
+              "date": "31 Dec",
+              "time": "12:28 PM",
+              "portal": "SARKARI ROJGAR",
+              "status": "synced",
+              "scanned": 25,
+              "added": 0,
+              "updated": 0,
+              "detail": "25 scanned, +0 new, ~0 updated"
+            },
+            {
+              "ts": 1798700324845,
+              "date": "31 Dec",
+              "time": "12:28 PM",
+              "portal": "CAREERPOWER",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798700324844,
+              "date": "31 Dec",
+              "time": "12:28 PM",
+              "portal": "SARKARI HUB",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798700324843,
+              "date": "31 Dec",
+              "time": "12:28 PM",
+              "portal": "ADDA247",
+              "status": "skipped",
+              "scanned": 0,
+              "added": 0,
+              "updated": 0,
+              "detail": "Retry scheduled (status:403)"
+            },
+            {
+              "ts": 1798700324842,
+              "date": "31 Dec",
+              "time": "12:28 PM",
+              "portal": "MADE EASY",
+              "status": "synced",
+              "scanned": 15,
+              "added": 0,
+              "updated": 0,
+              "detail": "15 scanned, +0 new, ~0 updated"
+            },
+            {
               "ts": 1798674730619,
               "date": "31 Dec",
               "time": "05:22 AM",
@@ -7781,82 +7918,5 @@ var PORTAL_SYNC_HISTORY = [
               "added": 0,
               "updated": 0,
               "detail": "Retry scheduled (FetchError)"
-            },
-            {
-              "ts": 1798565307981,
-              "date": "29 Dec",
-              "time": "10:58 PM",
-              "portal": "SARKARI RESULT CM",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 1,
-              "detail": "14 scanned, +0 new, ~1 updated"
-            },
-            {
-              "ts": 1798565307980,
-              "date": "29 Dec",
-              "time": "10:58 PM",
-              "portal": "SARKARI ROJGAR",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (FetchError)"
-            },
-            {
-              "ts": 1798565307979,
-              "date": "29 Dec",
-              "time": "10:58 PM",
-              "portal": "CAREERPOWER",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798565307978,
-              "date": "29 Dec",
-              "time": "10:58 PM",
-              "portal": "SARKARI HUB",
-              "status": "skipped",
-              "scanned": 0,
-              "added": 0,
-              "updated": 0,
-              "detail": "Retry scheduled (status:403)"
-            },
-            {
-              "ts": 1798565307977,
-              "date": "29 Dec",
-              "time": "10:58 PM",
-              "portal": "ADDA247",
-              "status": "synced",
-              "scanned": 15,
-              "added": 0,
-              "updated": 0,
-              "detail": "15 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798565307976,
-              "date": "29 Dec",
-              "time": "10:58 PM",
-              "portal": "MADE EASY",
-              "status": "synced",
-              "scanned": 14,
-              "added": 0,
-              "updated": 0,
-              "detail": "14 scanned, +0 new, ~0 updated"
-            },
-            {
-              "ts": 1798529439774,
-              "date": "29 Dec",
-              "time": "01:00 PM",
-              "portal": "SARKARI NETWORK",
-              "status": "synced",
-              "scanned": 14,
-              "added": 2,
-              "updated": 0,
-              "detail": "14 scanned, +2 new, ~0 updated"
             }
           ];
